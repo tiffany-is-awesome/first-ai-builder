@@ -3111,7 +3111,10 @@ const CHP=[["😂","Tell me a joke","Joke",1],["😊","I'm happy","Happy",1],["�
 function chatUI(){const t=S.pre&&!PREFULL;return `<div class="pch">${CHP.map((c,i)=>t&&!c[3]?"":`<button class="ghost cb pcc" onclick="pickC(${i})" aria-label="${c[1]}">${c[0]}<small>${c[2]}</small></button>`).join("")}<button class="ghost cb pcc" id="mb" onclick="mic()" aria-label="Speak">🎤<small>Talk</small></button></div>`}
 function pickC(i){const e=$("#ci");if(e){e.value=CHP[i][1];sendC()}}
 /* offline: on the website (not inside Claude), keep a copy so it opens without internet */
-try{if(!SBX&&"serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost")&&window.top===window)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+/* newest first: always check for a newer offline helper, and if a newer one takes over right after opening, reload once so the visitor sees the latest version */
+try{if(!SBX&&"serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost")&&window.top===window){const had=!!navigator.serviceWorker.controller,t0=Date.now();
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{try{if(had&&Date.now()-t0<20000&&!sessionStorage.getItem("rt2up")){sessionStorage.setItem("rt2up","1");location.reload()}}catch(e){}});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}}catch(e){}
 /* ===== Reading Path: question makers, stages 1 to 3 ===== */
 const RPX={n:3,f:.5};                                  /* n = how many answers to show (2 when we are helping) */
 const OBJA=Object.keys(ART).filter(k=>!/^[gp]_/.test(k)),pa=n=>ART[n]||"";
