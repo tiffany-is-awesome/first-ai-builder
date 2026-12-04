@@ -11,3 +11,12 @@ Tiffany's watercolour illustrations, cut out on transparent backgrounds (WebP).
 The app embeds the pictures it uses directly in `v2/index.html`, so it still works as one file. The explorer's skin tone and shirt, and Biscuit's fur, are recoloured in the browser to match each child's choices.
 
 Cut-outs are matted against the white paper (no white fringe), the grass under each character fades out softly, and they are kept at full resolution.
+
+## Second batch (Dec 2026): loaded as files, not embedded
+
+These are used only by the new painted look (`index.html`); the classic look doesn't use them. They load from `art/` when a screen needs them.
+
+- `badges/<badge id>.webp`: 69 of the 116 badges (skills and fun groups). The reading-stage badges stay drawn in code: their sheet came out in a different (embroidered) style with words in the pictures.
+- `shop/<item id>.webp`: market shelf pictures. Also placed on the painted explorer and Biscuit when worn (`gearOn` in index.html: hats on the head, scarf and collars at the neck, compass and binoculars on the chest, packs and the vest beside them). No pictures yet for the beaded necklace and the dog's life jacket.
+- `care/`: pet care buttons and need bars. `games/`: camp games and Little Games. `icons/`: top bar, help sign, mango, menu. `trail/stage-01..10`: Reading Trail landmarks and quiz rows.
+- `biscuit/`: poses. Used: celebrate, hungry, sleep, fetch. Not used yet: bath, drink and shake show a different, floppy-eared dog (same for `characters/dog-eat` and `dog-walk`).
