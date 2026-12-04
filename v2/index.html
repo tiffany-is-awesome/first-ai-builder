@@ -136,7 +136,7 @@ window.RTI=k=>window.RTIMG&&RTIMG[k]?`<img class="rti" src="${RTIMG[k]}" alt="" 
 /* Tiffany's second batch of watercolour pictures live as files in art/ (loaded only when a screen needs them) */
 window.RTA=(p,c,a)=>`<img class="${c||"rta"}" src="art/${p}.webp" alt="${a||""}" draggable="false" loading="lazy">`;
 window.RTB=new Set(["ac0", "ac1", "ac2", "ac3", "bk0", "bk1", "bk2", "bk3", "cg1", "cg10", "cg11", "cg12", "cg13", "cg14", "cg2", "cg3", "cg4", "cg5", "cg6", "cg7", "cg8", "cg9", "cl0", "cl1", "cl2", "cr0", "cr1", "cr2", "cr3", "cr4", "da0", "da1", "da2", "dy0", "fd0", "fd1", "lg1", "lg2", "lg3", "lg4", "pc0", "pc1", "pl0", "qz0", "qz1", "qz2", "qz3", "qz4", "sh0", "sh1", "sh2", "sp0", "sp1", "sp2", "sp3", "st0", "st1", "st2", "st3", "tc0", "tc1", "tc2", "tc3", "tc4", "tc5", "wd0", "wd1", "wd2", "wd3"]);
-window.RTSHOP=new Set(["k_neck", "k_beanie", "k_lamp", "k_ranger", "k_fish", "k_compass", "k_pack", "k_bino", "k_vest", "d_collar", "d_scarf", "d_lamp", "d_ranger", "d_pack"]);
+window.RTSHOP=new Set(["k_beads","k_neck", "k_beanie", "k_lamp", "k_ranger", "k_fish", "k_compass", "k_pack", "k_bino", "k_vest", "d_collar", "d_scarf", "d_lamp", "d_ranger", "d_pack"]);
 if(window.CHR)Object.assign(CHR,{"dog-eat":"art/characters/dog-eat.webp","dog-walk":"art/characters/dog-walk.webp","dog-celebrate":"art/biscuit/celebrate.webp","dog-hungry":"art/biscuit/hungry.webp","dog-sleep":"art/biscuit/sleep.webp","dog-fetch":"art/biscuit/fetch.webp","dog-bath":"art/biscuit/bath.webp","dog-drink":"art/biscuit/drink.webp","dog-shake":"art/biscuit/shake.webp"});</script>
 <script src="https://class-data.questx-classroom.workers.dev/questx-data.js" data-site="tiffany-is-awesome"></script>
 <style>/* fonts are built into the page so ReadTrail 2 works with no internet */
@@ -2726,9 +2726,9 @@ bdg("dy0","Habits","First Day","You practiced for the first time!","Finish a les
 [[1,"Daily Adventurer","You finished a daily adventure!","⏱️"],[5,"Adventure Pro","You finished 5 daily adventures!","🧭"],[15,"Adventure Hero","You finished 15 daily adventures!","🦸"]].forEach((e,i)=>bdg("da"+i,"Habits",e[1],e[2],"Finish "+e[0]+" daily adventure"+(e[0]>1?"s":""),SHP[(i*2+1)%8],[BRZ,SLV,GLD][i],e[3],()=>(S.dl||0)>=e[0]));
 bdg("pl0","Climbing","Ready to Explore","You started your adventure!","Play your first games","pennant","#3f78b8","📍",()=>!!S.placed);
 [[3,"Foothills","You finished the letters and sounds stage!","⛺"],[6,"Halfway Hero","You finished the tricky words and sentences stage!","🥾"],[9,"Summit Seeker","You finished the words, grammar and meaning stage!","🧗"]].forEach((e,i)=>bdg("cl"+i,"Climbing",e[1],e[2],"Finish stage "+e[0],SHP[(i*2+4)%8],[BRZ,SLV,GLD][i],e[3],()=>SKILLS.filter(s=>s.st<=e[0]).every(s=>rpDone(s.id))));
-bdg("sh0","Friends","First Purchase","You bought your first item!","Buy something in the shop","gem",UC[2],"🛍️",()=>S.own.length>=1);
-bdg("sh1","Friends","Stylish","You own 5 items!","Own 5 shop items","rosette",UC[5],"👒",()=>S.own.length>=5);
-bdg("sh2","Friends","Fashion Star","You own 12 items!","Own 12 shop items","star",GLD,"👑",()=>S.own.length>=12);
+bdg("sh0","Friends","First Purchase","You bought your first item!","Buy something in the shop","gem",UC[2],"🛍️",()=>S.own.length+(S.dOwn||[]).length>=1);
+bdg("sh1","Friends","Stylish","You own 5 items!","Own 5 shop items","rosette",UC[5],"👒",()=>S.own.length+(S.dOwn||[]).length>=5);
+bdg("sh2","Friends","Fashion Star","You own 12 items!","Own 12 shop items","star",GLD,"👑",()=>S.own.length+(S.dOwn||[]).length>=12);
 bdg("fd0","Friends","Treat Time","You gave your dog a treat!","Give your dog a treat","medal",BRZ,"🦴",()=>(S.fed||0)>=1);
 bdg("pc0","Friends","Kind Friend","You took care of your dog 10 times!","Take care of your dog 10 times","rosette",UC[4],"🐾",()=>((S.pc||{}).acts||0)>=10);
 bdg("pc1","Friends","Good Manners","You chose the kind thing 10 times!","Get 10 Kind or not? questions right","star",GLD,"💛",()=>((S.pc||{}).kind||0)>=10);
@@ -4433,7 +4433,10 @@ const DECOR={
 const DGRP=[["camp","Camp","tent"],["sky","Sky","balloon"],["animals","Animals","giraffes"],["village","Village","hut"],["play","Play","slide"]];
 const dPrice=k=>{const h=DECOR[k][2];return h<=70?30:h<=130?50:h<=220?80:120};
 const DHOR=380,DFRONT=724;
-function dSt(){S.dOwn=S.dOwn||[];S.decor=S.decor||[];return S}
+const DOLD={mat:["mat",40],sign:["sign",40],garden:[0,50],star:[0,50],bridge:[0,80],tree:[0,100],hut:["hut",120],falls:[0,130],zebras:[0,150]};
+function dSt(){S.dOwn=S.dOwn||[];S.decor=S.decor||[];if(S.deco&&S.deco.length&&!S.decoMig){S.decoMig=1;
+ for(const id of S.deco){const o=DOLD[id];if(!o)continue;if(o[0]){if(!S.dOwn.includes(o[0]))S.dOwn.push(o[0]);const c=S.camp&&S.camp[id];if(c)S.decor.push({k:o[0],x:c[0],y:c[1]})}else S.coins+=o[1]}
+ try{save()}catch(e){}}return S}
 /* how big a decoration is where it stands: smaller further back, never bigger than its picture can stay sharp */
 function dBox(o){const d=DECOR[o.k],z=DSZ[o.k];if(!d||!z)return null;const s=d[3]?1:Math.max(.36,Math.min(1.2,(o.y-DHOR)/(DFRONT-DHOR)));
  const h=d[2]*s,w=h*z[0]/z[1];return {x:o.x-w/2,y:o.y-h,w,h}}
@@ -4516,7 +4519,7 @@ addEventListener("resize",()=>{if(document.getElementById("dec"))decorDraw()});
 
 /* ===== Painted backgrounds behind the Trail, Games, Stories and Pet care screens ===== */
 const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories",care:"care",shop:"games",set:"stories",awards:"trail",quizzes:"stories",athome:"stories"};
-{const r0=render;render=function(){const out=r0.apply(this,arguments);try{const b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";const c=document.body.classList;
+{const r0=render;render=function(){if(scr=="camp"){scr="shop";setTimeout(()=>decorOpen(),0)}const out=r0.apply(this,arguments);try{const b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";const c=document.body.classList;
  ["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b)}catch(e){}return out}}
 /* Pet care: Biscuit stands in his painted yard (the whole screen), the care buttons float above him like on the campfire screen */
 {const care0=care;const PCC=["#d96a3b","#4f97c2","#6f9c47","#8b6597","#f2a634","#e0457a"];
