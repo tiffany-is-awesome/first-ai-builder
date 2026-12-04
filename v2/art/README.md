@@ -20,3 +20,9 @@ These are used only by the new painted look (`index.html`); the classic look doe
 - `shop/<item id>.webp`: market shelf pictures. Also placed on the painted explorer and Biscuit when worn (`gearOn` in index.html: hats on the head, scarf and collars at the neck, compass and binoculars on the chest, packs and the vest beside them). No pictures yet for the beaded necklace and the dog's life jacket.
 - `care/`: pet care buttons and need bars. `games/`: camp games and Little Games. `icons/`: top bar, help sign, mango, menu. `trail/stage-01..10`: Reading Trail landmarks and quiz rows.
 - `biscuit/`: poses. Used: celebrate, hungry, sleep, fetch. Not used yet: bath, drink and shake show a different, floppy-eared dog (same for `characters/dog-eat` and `dog-walk`).
+
+## "As worn" gear (Dec 4)
+
+- `wear/k_*.webp`: Tiffany's front-view explorer gear, placed on the painted reading explorer (`GWR` in index.html). The beaded necklace is squashed and its back half removed so it reads as worn; the headlamp's back strap is removed.
+- `characters/boy-read-book.webp`, `girl-read-book.webp`: just the book, hands and front arm, drawn over vests and necklaces so they sit behind the book.
+- Biscuit shows only the bandana and saddle pack until his "as worn" sheet arrives.

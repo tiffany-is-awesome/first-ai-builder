@@ -136,7 +136,7 @@ window.RTI=k=>window.RTIMG&&RTIMG[k]?`<img class="rti" src="${RTIMG[k]}" alt="" 
 /* Tiffany's second batch of watercolour pictures live as files in art/ (loaded only when a screen needs them) */
 window.RTA=(p,c,a)=>`<img class="${c||"rta"}" src="art/${p}.webp" alt="${a||""}" draggable="false" loading="lazy">`;
 window.RTB=new Set(["ac0", "ac1", "ac2", "ac3", "bk0", "bk1", "bk2", "bk3", "cg1", "cg10", "cg11", "cg12", "cg13", "cg14", "cg2", "cg3", "cg4", "cg5", "cg6", "cg7", "cg8", "cg9", "cl0", "cl1", "cl2", "cr0", "cr1", "cr2", "cr3", "cr4", "da0", "da1", "da2", "dy0", "fd0", "fd1", "lg1", "lg2", "lg3", "lg4", "pc0", "pc1", "pl0", "qz0", "qz1", "qz2", "qz3", "qz4", "sh0", "sh1", "sh2", "sp0", "sp1", "sp2", "sp3", "st0", "st1", "st2", "st3", "tc0", "tc1", "tc2", "tc3", "tc4", "tc5", "wd0", "wd1", "wd2", "wd3"]);
-window.RTSHOP=new Set(["k_neck", "k_beanie", "k_lamp", "k_ranger", "k_fish", "k_compass", "k_pack", "k_bino", "k_vest", "d_collar", "d_scarf", "d_lamp", "d_ranger", "d_pack"]);
+window.RTSHOP=new Set(["k_beads","k_neck", "k_beanie", "k_lamp", "k_ranger", "k_fish", "k_compass", "k_pack", "k_bino", "k_vest", "d_collar", "d_scarf", "d_lamp", "d_ranger", "d_pack"]);
 if(window.CHR)Object.assign(CHR,{"dog-eat":"art/characters/dog-eat.webp","dog-walk":"art/characters/dog-walk.webp","dog-celebrate":"art/biscuit/celebrate.webp","dog-hungry":"art/biscuit/hungry.webp","dog-sleep":"art/biscuit/sleep.webp","dog-fetch":"art/biscuit/fetch.webp","dog-bath":"art/biscuit/bath.webp","dog-drink":"art/biscuit/drink.webp","dog-shake":"art/biscuit/shake.webp"});</script>
 <script src="https://class-data.questx-classroom.workers.dev/questx-data.js" data-site="tiffany-is-awesome"></script>
 <style>/* fonts are built into the page so ReadTrail 2 works with no internet */
@@ -4225,9 +4225,22 @@ const GAN={"boy-read":{head:[.455,.13],lamp:[.455,.13],neck:[.43,.37],chest:[.29
 const GIT={k_ranger:["head",.62,.66],k_fish:["head",.6,.68],k_beanie:["head",.5,.74],k_lamp:["lamp",.36,.5],k_neck:["neck",.34,.05],k_compass:["chest",.17,.12],k_bino:["chest",.27,.18],k_pack:["ground",.34,1],k_vest:["ground2",.3,1],
  d_ranger:["head",.5,.72],d_lamp:["lamp",.34,.5],d_collar:["neck",.36,.5],d_scarf:["neck",.42,.12],d_pack:["ground",.5,1]};
 const GORD=["ground","ground2","chest","neck","lamp","head"];
-function gearOn(t,n,b,nf){try{const sz=GSZ[n],an=GAN[n];if(!sz||!an||!S.eq||!S.eq[t])return"";const sc=Math.min(b.w/sz[0],b.h/sz[1]),cw=sz[0]*sc,x0=b.x+(b.w-cw)/2,y0=b.y+b.h-sz[1]*sc;
- return S.eq[t].filter(k=>GIT[k]&&GIZ[k]&&an[GIT[k][0]]).sort((a,c)=>GORD.indexOf(GIT[a][0])-GORD.indexOf(GIT[c][0])).map(k=>{const [spot,wf,al]=GIT[k],p=an[spot],w=cw*wf,h=w*GIZ[k][1]/GIZ[k][0];
-  return `<image class="gear" href="art/shop/${k}.webp" x="${(x0+p[0]*cw-w/2).toFixed(1)}" y="${(y0+p[1]*sz[1]*sc-h*al).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"${nf?"":' filter="url(#chAmb)"'}/>`}).join("")}catch(e){return""}}
+/* Tiffany's "as worn" explorer gear (front view): [x, y of the spot, width, how far down the item sits on the spot, height squash for sitting] as shares of the character picture */
+const GWZ={k_ranger:[310,192],k_fish:[286,183],k_beanie:[222,241],k_lamp:[230,62],k_neck:[204,291],k_beads:[283,65],k_vest:[273,306],k_compass:[137,284],k_bino:[146,322]};
+const GWR={"boy-read":{k_vest:[.41,.385,.44,0,.8],k_beads:[.43,.37,.37,.05],k_neck:[.43,.372,.3,.03],k_compass:[.355,.37,.13,0,.78],k_bino:[.33,.37,.17,0,.72],k_lamp:[.455,.155,.4,.5],k_beanie:[.455,.225,.42,.97],k_ranger:[.455,.175,.6,.84],k_fish:[.455,.18,.56,.86]},
+ "girl-read":{k_vest:[.45,.425,.44,0,.8],k_beads:[.485,.405,.37,.05],k_neck:[.485,.405,.3,.03],k_compass:[.4,.41,.13,0,.78],k_bino:[.37,.41,.17,0,.72],k_lamp:[.5,.2,.38,.5],k_beanie:[.505,.255,.42,.97],k_ranger:[.505,.205,.62,.84],k_fish:[.505,.21,.58,.86]}};
+const GWO=["k_vest","k_beads","k_neck","k_compass","k_bino","BOOK","k_lamp","k_beanie","k_fish","k_ranger"];
+if(window.CHR)Object.assign(CHR,{"boy-read-book":"art/characters/boy-read-book.webp","girl-read-book":"art/characters/girl-read-book.webp"});
+function gearOn(t,n,b,nf){try{const sz=GSZ[n],an=GAN[n];if(!sz||!an||!S.eq||!S.eq[t])return"";const sc=Math.min(b.w/sz[0],b.h/sz[1]),cw=sz[0]*sc,ch=sz[1]*sc,x0=b.x+(b.w-cw)/2,y0=b.y+b.h-ch,F=nf?"":' filter="url(#chAmb)"',W=GWR[n]||{};
+ const img=(src,x,y,w,h,ex)=>`<image class="gear"${ex||""} href="${src}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"${F}/>`;
+ const eq=S.eq[t].filter(k=>(GIZ[k]||GWZ[k])&&(t!="dog"||k=="d_scarf"||k=="d_pack")),worn=eq.filter(k=>W[k]),rest=eq.filter(k=>!W[k]&&GIT[k]&&an[GIT[k][0]]);
+ /* market pictures still used for what has no worn picture yet (packs, Biscuit's gear) */
+ let h=rest.sort((a,c)=>GORD.indexOf(GIT[a][0])-GORD.indexOf(GIT[c][0])).filter(k=>GIT[k][0].startsWith("ground")||!worn.length||t=="dog").map(k=>{const [spot,wf,al]=GIT[k],p=an[spot],w=cw*wf,hh=w*GIZ[k][1]/GIZ[k][0];return img(`art/shop/${k}.webp`,x0+p[0]*cw-w/2,y0+p[1]*ch-hh*al,w,hh)}).join("");
+ const body=worn.some(k=>GWO.indexOf(k)<GWO.indexOf("BOOK"));
+ GWO.forEach(k=>{if(k=="BOOK"){const bn=n+"-book";if(body&&CHR[bn]){h+=`<image data-ch="${bn}" href="${chHref(bn)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet"${F}/>`;
+   if(!nf)h+=`<mask id="mBk${t}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" style="mask-type:alpha"><image href="${CHR[bn]}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet"/></mask><rect class="firelit" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="url(#fireLt)" mask="url(#mBk${t})"/>`}return}
+  if(!worn.includes(k))return;const [px,py,wf,al,hf]=W[k],w=cw*wf,hh=w*GWZ[k][1]/GWZ[k][0]*(hf||1);h+=img(`art/wear/${k}.webp`,x0+px*cw-w/2,y0+py*ch-hh*al,w,hh)});
+ return h}catch(e){return""}}
 /* the market's "how it looks" card: the painted explorer and Biscuit wearing what is equipped */
 function shopPaint(){const kn=(S.girl?"girl-":"boy-")+"read",k={x:40,y:20,w:300,h:330},d={x:350,y:10,w:190,h:340},bx=(n,b)=>`<image data-ch="${n}" href="${chHref(n)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet"/>`;
  return `<svg viewBox="-30 -30 680 390" style="width:min(100%,340px)" role="img" aria-label="${esc(S.name)} and ${esc(S.pet)} wearing their gear">${bx(kn,k)}${gearOn("kid",kn,k,1)}${bx("dog-sit",d)}${gearOn("dog","dog-sit",d,1)}</svg>`}
