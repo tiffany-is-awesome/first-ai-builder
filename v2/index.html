@@ -2458,7 +2458,7 @@ try{await QuestXData.save("guestbook",{name,message});m.value="";await gbLoad();
 catch(e){gbMsg((e&&e.message)||"Something went wrong saving your note.")}
 finally{const bb=document.getElementById("gbs");if(bb)bb.disabled=false}}
 function set(){const sw=(a,k)=>a.map(c=>`<button class="sw" style="background:${c}" aria-label="color" onclick="S['${k}']='${c}';save();set()"></button>`).join("");
-app(bar(1)+`<h2>Settings</h2><div class="card"><div class="chips"><button class="btn" onclick="S.theme=S.theme=='night'?'day':S.theme=='day'?'sunset':'night';save();render()">${S.theme=="night"?"🌙 Night (campfire)":S.theme=="sunset"?"🌅 Sunset (baobab)":"☀️ Day (mountain walk)"}</button><button class="ghost" onclick="S.voice=!S.voice;save();set()">Voice: ${S.voice?"on":"off"}</button><button class="ghost" onclick="S.hov=S.hov===false;save();set()">Read buttons aloud: ${S.hov===false?"off":"on"}</button><button class="ghost" onclick="S.nosfx=!S.nosfx;save();set()">Sound effects: ${S.nosfx?"off":"on"}</button><button class="ghost" onclick="S.calm=!S.calm;save();render()">Calm mode: ${S.calm?"on":"off"}</button><button class="ghost" onclick="parentOpen()">👪 Parent area</button><button class="ghost" onclick="S.girl=!S.girl;save();set()">Explorer: ${S.girl?"Girl 👧":"Boy 👦"}</button><button class="ghost" onclick="S.pre=!S.pre;PREFULL=0;save();set()">🧸 Little reader mode (ages 4–5): ${S.pre?"on":"off"}</button></div><p>Reading voice</p><div class="row" style="flex-wrap:wrap"><select class="t" id="vsel" style="flex:1;min-width:200px" onchange="S.vname=this.value;save();pickV();vTest()"><option value="">Automatic (most natural voice)</option>${vOK().sort((a,b)=>vRk(b)-vRk(a)).map(v=>`<option value="${esc(v.name)}" ${S.vname==v.name?"selected":""}>${esc(v.name)}${VOX&&VOX.name==v.name&&!S.vname?" ✓":""}</option>`).join("")}</select><button class="ghost" onclick="vTest()">▶ Hear it</button></div><small>Voices come from this device. For a more natural voice on a Mac, iPhone or iPad, add one in the device’s Settings → Accessibility → Spoken Content → Voices (for example Ava or Zoe, Premium), then pick it here.</small><p>Skin</p><div class="chips">${sw(SK,"skin")}</div><p>Shirt</p><div class="chips">${sw(SH,"shirt")}</div><p>Hair</p><div class="chips">${sw(HAIRS,"hair")}</div><p>Dog fur</p><div class="chips">${sw(FU,"fur")}</div><p>Dog’s name</p><input class="t" id="pn" value="${esc(S.pet)}" maxlength="14"><button class="btn" onclick="S.pet=$('#pn').value.trim()||'Biscuit';save();set()">Save name</button> <button class="ghost" onclick="placeIntro()">Play the starting games again</button> <button class="ghost" onclick="if(confirm('Delete this explorer and all progress?')){(ALL.del=ALL.del||[]).push(ALL.cur);delete ALL.kids[ALL.cur];ALL.cur=null;save();render()}">Delete explorer</button> <button class="ghost" onclick="wipeAll()">Delete account</button></div>`+lookHTML()+gbHTML());if(GB_OPEN)gbLoad()}
+app(bar(1)+`<h2>Settings</h2><div class="card"><div class="chips"><button class="ghost" onclick="S.voice=!S.voice;save();set()">Voice: ${S.voice?"on":"off"}</button><button class="ghost" onclick="S.hov=S.hov===false;save();set()">Read buttons aloud: ${S.hov===false?"off":"on"}</button><button class="ghost" onclick="S.nosfx=!S.nosfx;save();set()">Sound effects: ${S.nosfx?"off":"on"}</button><button class="ghost" onclick="S.calm=!S.calm;save();render()">Calm mode: ${S.calm?"on":"off"}</button><button class="ghost" onclick="parentOpen()">👪 Parent area</button><button class="ghost" onclick="S.girl=!S.girl;save();set()">Explorer: ${S.girl?"Girl 👧":"Boy 👦"}</button><button class="ghost" onclick="S.pre=!S.pre;PREFULL=0;save();set()">🧸 Little reader mode (ages 4–5): ${S.pre?"on":"off"}</button></div><p>Reading voice</p><div class="row" style="flex-wrap:wrap"><select class="t" id="vsel" style="flex:1;min-width:200px" onchange="S.vname=this.value;save();pickV();vTest()"><option value="">Automatic (most natural voice)</option>${vOK().sort((a,b)=>vRk(b)-vRk(a)).map(v=>`<option value="${esc(v.name)}" ${S.vname==v.name?"selected":""}>${esc(v.name)}${VOX&&VOX.name==v.name&&!S.vname?" ✓":""}</option>`).join("")}</select><button class="ghost" onclick="vTest()">▶ Hear it</button></div><small>Voices come from this device. For a more natural voice on a Mac, iPhone or iPad, add one in the device’s Settings → Accessibility → Spoken Content → Voices (for example Ava or Zoe, Premium), then pick it here.</small><p>Skin</p><div class="chips">${sw(SK,"skin")}</div><p>Shirt</p><div class="chips">${sw(SH,"shirt")}</div><p>Hair</p><div class="chips">${sw(HAIRS,"hair")}</div><p>Dog fur</p><div class="chips">${sw(FU,"fur")}</div><p>Dog’s name</p><input class="t" id="pn" value="${esc(S.pet)}" maxlength="14"><button class="btn" onclick="S.pet=$('#pn').value.trim()||'Biscuit';save();set()">Save name</button> <button class="ghost" onclick="placeIntro()">Play the starting games again</button> <button class="ghost" onclick="if(confirm('Delete this explorer and all progress?')){(ALL.del=ALL.del||[]).push(ALL.cur);delete ALL.kids[ALL.cur];ALL.cur=null;save();render()}">Delete explorer</button> <button class="ghost" onclick="wipeAll()">Delete account</button></div>`+lookHTML()+gbHTML());if(GB_OPEN)gbLoad()}
 
 function onboard(){if(ob<3){const dpic=typeof CHR!="undefined"&&CHR["dog-sit"]?`<img src="${CHR["dog-sit"]}" alt="" style="width:170px;height:170px;object-fit:contain">`:`<svg class="mini" viewBox="-45 -110 90 125" style="width:140px">${dogG()}</svg>`,hi=/^Explorer( \d+)?$/.test(S.name)?"friend":S.name;
 app(`<div class="card nkc"><div class="row">${dpic}<div class="say" style="font-size:24px">Woof! Hi ${hi}! I’m your new puppy. My name is <b>Biscuit</b>. <button class="nksay" onclick="talk('Woof! I am your new puppy. My name is Biscuit. Tap the big button to play!')" aria-label="Hear this">🔊</button></div></div><button class="btn nkgo" onclick="S.pet=($('#pn').value.trim()||'Biscuit');save();ob=3;onboard()">🐾 Let’s play!</button><details style="margin-top:18px;font-size:18px"><summary style="cursor:pointer;padding:8px 0">Grown-ups: give the puppy another name</summary><input class="t" id="pn" maxlength="14" placeholder="Biscuit"></details></div>`);talk("Woof! I am your new puppy. My name is Biscuit. Tap the big button to play!")}else{S.toured=1;save();scr="home";home();setTimeout(()=>tour(0,()=>{ob=0;placeIntro()}),300)}}
@@ -4515,9 +4515,19 @@ function decorGrab(e){e.preventDefault();e.stopPropagation();const i=+e.target.d
 addEventListener("resize",()=>{if(document.getElementById("dec"))decorDraw()});
 
 /* ===== Painted backgrounds behind the Trail, Games, Stories and Pet care screens ===== */
-const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories",care:"care",shop:"games"};
+const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories",care:"care",shop:"games",set:"stories",awards:"trail",quizzes:"stories",athome:"stories"};
 {const r0=render;render=function(){const out=r0.apply(this,arguments);try{const b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";const c=document.body.classList;
  ["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b)}catch(e){}return out}}
+/* Pet care: Biscuit stands in his painted yard (the whole screen), the care buttons float above him like on the campfire screen */
+{const care0=care;const PCC=["#d96a3b","#4f97c2","#6f9c47","#8b6597","#f2a634","#e0457a"];
+care=function(){if(!(window.CHR&&CHR["dog-sit"]))return care0.apply(this,arguments);const p=pcGet();
+ const meter=([k,ic,lb])=>`<div class="pcb" aria-label="${lb}"><span>${RTA("care/"+({clean:"bath",fun:"happy"}[k]||k),"rtb")}<b>${lb}</b></span><div class="bar"><i style="width:${Math.round(p[k])}%;background:${p[k]<35?"linear-gradient(90deg,#e0453a,#ff7a1a)":"linear-gradient(90deg,#22b573,#7ed957)"}"></i></div></div>`;
+ app(bar(1)+`<div class="pcsc" id="pcsc"><div class="pcmeters">${PCN.map(meter).join("")}</div>
+<div class="pcfl">${PCA.map((a,i)=>`<button class="pcfb" style="--c:${PCC[i%6]};--d:${(i*.45%2.6).toFixed(2)}s" onclick="pcDo(${i})" aria-label="${a[2]}${a[3]?", "+a[3]+" mangoes":", free"}"><span class="pcfi">${RTA("care/"+a[0],"pci")}</span><b>${a[2]}</b><small>${a[3]?a[3]+" 🥭":"Free"}</small></button>`).join("")}</div>
+<div class="say pcsay" id="pcs">${pcMood()}</div>${pcPaint()}</div><div class="card" id="pck" style="text-align:center"></div>`);pcKind()}}
+/* one look only in the painted version: no day / night / sunset switch, and only the painted moon (Word of the day sits on it) */
+{const r1=render;render=function(){if(S&&S.theme!="night")S.theme="night";return r1.apply(this,arguments)}}
+{const cm=campMoon;campMoon=function(){cm.apply(this,arguments);const mb=document.getElementById("moonb");if(mb&&document.getElementById("bgmoon"))mb.style.display=mb.classList.contains("onpaint")?"":"none"}}
 /* painted Biscuit everywhere: he shows his talking picture while he speaks, and jumps for joy when the explorer does well */
 setInterval(()=>{let sp=false;try{sp=speechSynthesis.speaking}catch(x){}document.querySelectorAll("image.dogsit").forEach(e=>{const yay=e.closest(".dog-party,.dog-yay");
  const want=yay?"biscuit/celebrate":sp&&e.closest(".mini,.lgdog,#tour")?"dog-talk":"dog-sit";if(e.dataset.want!=want){e.dataset.want=want;e.setAttribute("href",want.includes("/")?"art/"+want+".webp":chHref(want))}})},250);
@@ -4602,10 +4612,44 @@ body:has(#app .lsn)::before{content:"";position:fixed;inset:0;z-index:-1;backgro
 #app .pcp #pcpose{position:relative;z-index:1;max-height:76%!important;max-width:58%!important;margin-bottom:10%!important;filter:saturate(.96) drop-shadow(0 2px 2px rgba(60,35,15,.18))}
 #app .pcp #pcprop{z-index:2;left:auto;right:4%;bottom:8%}
 #app .pcp #pcpt{z-index:3}
-body.pbg-care::before{filter:blur(7px) saturate(.9);opacity:.55;transform:scale(1.05)}
 
 body.pbg .pcd{flex:0 1 360px!important}
 body.pbg .pcd .say,body.pbg .pcw .say{background:var(--pp)!important;border:3px solid var(--mango)!important;color:var(--ink)!important}
+
+/* ===== Pet care in the painted yard ===== */
+body.pbg-care h2{display:none}
+.pcsc{position:relative;height:max(540px,calc(100vh - 86px));height:max(540px,calc(100dvh - 86px));display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
+.pcmeters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pcsc .pcb{background:rgba(253,246,231,.93)!important;border:2px solid var(--pline)!important;border-radius:999px!important;padding:4px 12px 6px!important;min-width:120px;box-shadow:0 3px 0 rgba(176,140,90,.4)!important}
+.pcsc .pcb span{display:flex;align-items:center;gap:6px;font-size:15px}.pcsc .pcb .rtb{height:22px;width:22px}.pcsc .pcb .bar{height:10px!important;margin-top:2px;background:#efe2c4!important}
+.pcfl{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 22px;max-width:760px}
+.pcfb{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:104px;padding:0;color:var(--ink);animation:pcBob 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.pcfi{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffdf6,#f6e9cc);border:5px solid var(--c);box-shadow:0 5px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .15s}
+.pcfi .pci,.pcfi img{width:62px;height:62px;object-fit:contain}
+.pcfb b{margin-top:-10px;background:var(--c);color:#fff;font-size:14px;line-height:1.1;padding:3px 9px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2);text-shadow:0 1px 0 rgba(0,0,0,.2);max-width:110px}
+.pcfb small{font-size:12px;font-weight:700;background:rgba(253,246,231,.9);border-radius:999px;padding:1px 7px;margin-top:3px}
+.pcfb:hover .pcfi,.pcfb:focus-visible .pcfi{transform:scale(1.08)}
+@keyframes pcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pcsc .pcsay{max-width:min(520px,92%);background:rgba(253,246,231,.95)!important;border:3px solid var(--mango)!important;color:var(--ink)!important;border-radius:20px;padding:8px 14px;font-size:18px;text-align:center}
+#app .pcsc .pcp{position:absolute!important;left:50%;bottom:2%;transform:translateX(-62%);width:min(46vw,300px)!important;height:min(40vh,330px)!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;justify-content:center!important;margin:0}
+#app .pcsc .pcp::after{left:18%;width:64%;bottom:3%;height:9%}
+#app .pcsc .pcp #pcpose{max-height:100%!important;max-width:100%!important;margin-bottom:4%!important}
+#app .pcsc .pcp #pcprop{right:-30%;bottom:4%;width:42%}
+@media(max-width:600px){.pcfl{gap:8px 10px}.pcfb{width:96px}.pcfi{width:72px;height:72px}.pcfi .pci,.pcfi img{width:50px;height:50px}.pcsc .pcb{min-width:0;padding:3px 9px 5px!important}.pcsc .pcb b{display:none}#app .pcsc .pcp{width:min(56vw,260px)!important;height:min(34vh,300px)!important}}
+@media (prefers-reduced-motion:reduce){.pcfb{animation:none}}
+body.pbg-care::before{background-position:62% 34%}
+.pcsc .pcsay{flex:0 0 auto!important;height:auto!important;min-height:0!important;width:auto!important;display:block!important;position:relative;z-index:1}
+#app .pcsc .pcp{z-index:2;position:relative!important;left:auto;bottom:auto;transform:translateX(-14%);flex:1 1 0;min-height:170px;height:auto!important;max-height:340px;width:min(70vw,320px)!important;display:flex!important;align-items:flex-end!important;margin-bottom:2vh}
+#app .pcsc .pcp #pcpose{height:100%;width:auto}
+/* the floating words (Crunch! Nom nom!) appear beside Biscuit, never on him */
+#app .pcsc #pcpt{position:absolute;inset:0;pointer-events:none}
+#app .pcsc #pcpt span:nth-child(odd){left:auto!important;right:calc(100% - 4%)!important;white-space:nowrap}
+#app .pcsc #pcpt span:nth-child(even){left:calc(100% - 10%)!important;white-space:nowrap}
+@media(max-width:600px){#app .pcsc #pcpt span:nth-child(odd){right:auto!important;left:calc(100% - 14%)!important}}
+#app .pcsc .pcp{margin-top:6px}
+
+body.pbg h3,body.pbg .bsec>b,body.pbg #app>b{display:inline-block;color:var(--ink)!important;background:rgba(253,246,231,.92);padding:4px 14px;border-radius:999px;box-shadow:0 2px 0 var(--pline);text-shadow:none!important}
+body.pbg #app small{text-shadow:none}
 </style>
 
 </body></html>
