@@ -17,12 +17,10 @@ Cut-outs are matted against the white paper (no white fringe), the grass under e
 These are used only by the new painted look (`index.html`); the classic look doesn't use them. They load from `art/` when a screen needs them.
 
 - `badges/<badge id>.webp`: 69 of the 116 badges (skills and fun groups). The reading-stage badges stay drawn in code: their sheet came out in a different (embroidered) style with words in the pictures.
-- `shop/<item id>.webp`: market shelf pictures. Also placed on the painted explorer and Biscuit when worn (`gearOn` in index.html: hats on the head, scarf and collars at the neck, compass and binoculars on the chest, packs and the vest beside them). No pictures yet for the beaded necklace and the dog's life jacket.
+- `shop/<item id>.webp`: market shelf pictures. Also laid on the grass beside the painted explorer and Biscuit when put on. No picture yet for the dog's life jacket.
 - `care/`: pet care buttons and need bars. `games/`: camp games and Little Games. `icons/`: top bar, help sign, mango, menu. `trail/stage-01..10`: Reading Trail landmarks and quiz rows.
 - `biscuit/`: poses. Used: celebrate, hungry, sleep, fetch. Not used yet: bath, drink and shake show a different, floppy-eared dog (same for `characters/dog-eat` and `dog-walk`).
 
-## "As worn" gear (Dec 4)
+## Camp decor (Dec 4)
 
-- `wear/k_*.webp`: Tiffany's front-view explorer gear, placed on the painted reading explorer (`GWR` in index.html). The beaded necklace is squashed and its back half removed so it reads as worn; the headlamp's back strap is removed.
-- `characters/boy-read-book.webp`, `girl-read-book.webp`: just the book, hands and front arm, drawn over vests and necklaces so they sit behind the book.
-- Biscuit shows only the bandana and saddle pack until his "as worn" sheet arrives.
+Gear is no longer drawn on the painted characters. The new look's Safari Market sells camp decorations instead, and children place them anywhere in the campfire painting on the "Decorate my camp" screen (scroll sideways, tap to add, drag to move, tap twice to take back). Positions are stored in the painting's own units in `S.camp`; decorations shrink further up the hills and keep clear of the campfire, the explorer and Biscuit. For now the decorations reuse Tiffany's pictures (trail stages, Little Games, the first sheet); her camp decor sheet will add more. `shop/k_beads.webp` came from her front-view gear sheet. The classic look keeps its gear shop.

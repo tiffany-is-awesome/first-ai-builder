@@ -1963,7 +1963,7 @@ function go(s){lgLeave();sfx.click();scr=s;cgStop();if(BK)bkStop();selfOff();BK=
 function render(){document.documentElement.dataset.theme=S.theme;document.body.classList.toggle("calm",!!S.calm);if(!ALL.cur||!ALL.kids[ALL.cur])return who();if(!S.placed&&!S.toured)return onboard();migShop();
 if(scr=="lesson"){return}
 /* screens like a story or the guestbook draw themselves; a redraw from a timer must not break them */
-const SCRN={home,map,shop,books,games,awards,quizzes,set,done,care,lgames,lgplay,parentarea:parentArea,cards,pmap,recsnd,athome:()=>ahShow(1)};if(SCRN[scr])SCRN[scr]()}
+const SCRN={home,map,shop,camp:campDeco,books,games,awards,quizzes,set,done,care,lgames,lgplay,parentarea:parentArea,cards,pmap,recsnd,athome:()=>ahShow(1)};if(SCRN[scr])SCRN[scr]()}
 function home(){if(S.pre&&!PREFULL)return preHome();DOGZ=0;
  const L=campChest().concat([
   {id:"n-map",ic:ICO.map,lb:"Trail",say:"Reading trail",c:"#2f8fd8",go:()=>go("map")},
@@ -2719,9 +2719,9 @@ bdg("dy0","Habits","First Day","You practiced for the first time!","Finish a les
 [[1,"Daily Adventurer","You finished a daily adventure!","⏱️"],[5,"Adventure Pro","You finished 5 daily adventures!","🧭"],[15,"Adventure Hero","You finished 15 daily adventures!","🦸"]].forEach((e,i)=>bdg("da"+i,"Habits",e[1],e[2],"Finish "+e[0]+" daily adventure"+(e[0]>1?"s":""),SHP[(i*2+1)%8],[BRZ,SLV,GLD][i],e[3],()=>(S.dl||0)>=e[0]));
 bdg("pl0","Climbing","Ready to Explore","You started your adventure!","Play your first games","pennant","#3f78b8","📍",()=>!!S.placed);
 [[3,"Foothills","You finished the letters and sounds stage!","⛺"],[6,"Halfway Hero","You finished the tricky words and sentences stage!","🥾"],[9,"Summit Seeker","You finished the words, grammar and meaning stage!","🧗"]].forEach((e,i)=>bdg("cl"+i,"Climbing",e[1],e[2],"Finish stage "+e[0],SHP[(i*2+4)%8],[BRZ,SLV,GLD][i],e[3],()=>SKILLS.filter(s=>s.st<=e[0]).every(s=>rpDone(s.id))));
-bdg("sh0","Friends","First Purchase","You bought your first item!","Buy something in the shop","gem",UC[2],"🛍️",()=>S.own.length>=1);
-bdg("sh1","Friends","Stylish","You own 5 items!","Own 5 shop items","rosette",UC[5],"👒",()=>S.own.length>=5);
-bdg("sh2","Friends","Fashion Star","You own 12 items!","Own 12 shop items","star",GLD,"👑",()=>S.own.length>=12);
+bdg("sh0","Friends","First Purchase","You bought your first item!","Buy something in the shop","gem",UC[2],"🛍️",()=>S.own.length+(S.deco||[]).length>=1);
+bdg("sh1","Friends","Stylish","You own 5 items!","Own 5 shop items","rosette",UC[5],"👒",()=>S.own.length+(S.deco||[]).length>=5);
+bdg("sh2","Friends","Fashion Star","You own 12 items!","Own 12 shop items","star",GLD,"👑",()=>S.own.length+(S.deco||[]).length>=12);
 bdg("fd0","Friends","Treat Time","You gave your dog a treat!","Give your dog a treat","medal",BRZ,"🦴",()=>(S.fed||0)>=1);
 bdg("pc0","Friends","Kind Friend","You took care of your dog 10 times!","Take care of your dog 10 times","rosette",UC[4],"🐾",()=>((S.pc||{}).acts||0)>=10);
 bdg("pc1","Friends","Good Manners","You chose the kind thing 10 times!","Get 10 Kind or not? questions right","star",GLD,"💛",()=>((S.pc||{}).kind||0)>=10);
@@ -4221,26 +4221,13 @@ ${sh(k)}${sh(d)}
 /* gear on the painted explorer and Biscuit: Tiffany's market pictures placed on the head, neck, chest or beside them.
    Anchor points are fractions of each character picture; item = [spot, width as a share of the character, how far down the item sits on the spot] */
 const GSZ={"boy-read":[547,607],"girl-read":[566,642],"dog-sit":[412,720]},GIZ={k_neck:[253,211],k_beanie:[215,224],k_lamp:[256,195],k_ranger:[256,171],k_fish:[256,169],k_compass:[208,237],k_pack:[219,245],k_bino:[224,237],k_vest:[231,239],d_collar:[237,179],d_scarf:[196,246],d_lamp:[256,195],d_ranger:[256,163],d_pack:[256,180]};
-const GAN={"boy-read":{head:[.455,.13],lamp:[.455,.13],neck:[.43,.37],chest:[.29,.47],ground:[.97,.97],ground2:[-.02,.97]},"girl-read":{head:[.5,.17],lamp:[.5,.185],neck:[.48,.405],chest:[.33,.5],ground:[.97,.97],ground2:[0,.97]},"dog-sit":{head:[.525,.115],lamp:[.525,.135],neck:[.525,.395],ground:[1.2,.99]}};
-const GIT={k_ranger:["head",.62,.66],k_fish:["head",.6,.68],k_beanie:["head",.5,.74],k_lamp:["lamp",.36,.5],k_neck:["neck",.34,.05],k_compass:["chest",.17,.12],k_bino:["chest",.27,.18],k_pack:["ground",.34,1],k_vest:["ground2",.3,1],
- d_ranger:["head",.5,.72],d_lamp:["lamp",.34,.5],d_collar:["neck",.36,.5],d_scarf:["neck",.42,.12],d_pack:["ground",.5,1]};
-const GORD=["ground","ground2","chest","neck","lamp","head"];
-/* Tiffany's "as worn" explorer gear (front view): [x, y of the spot, width, how far down the item sits on the spot, height squash for sitting] as shares of the character picture */
-const GWZ={k_ranger:[310,192],k_fish:[286,183],k_beanie:[222,241],k_lamp:[230,62],k_neck:[204,291],k_beads:[283,65],k_vest:[273,306],k_compass:[137,284],k_bino:[146,322]};
-const GWR={"boy-read":{k_vest:[.41,.385,.44,0,.8],k_beads:[.43,.37,.37,.05],k_neck:[.43,.372,.3,.03],k_compass:[.355,.37,.13,0,.78],k_bino:[.33,.37,.17,0,.72],k_lamp:[.455,.155,.4,.5],k_beanie:[.455,.225,.42,.97],k_ranger:[.455,.175,.6,.84],k_fish:[.455,.18,.56,.86]},
- "girl-read":{k_vest:[.45,.425,.44,0,.8],k_beads:[.485,.405,.37,.05],k_neck:[.485,.405,.3,.03],k_compass:[.4,.41,.13,0,.78],k_bino:[.37,.41,.17,0,.72],k_lamp:[.5,.2,.38,.5],k_beanie:[.505,.255,.42,.97],k_ranger:[.505,.205,.62,.84],k_fish:[.505,.21,.58,.86]}};
-const GWO=["k_vest","k_beads","k_neck","k_compass","k_bino","BOOK","k_lamp","k_beanie","k_fish","k_ranger"];
-if(window.CHR)Object.assign(CHR,{"boy-read-book":"art/characters/boy-read-book.webp","girl-read-book":"art/characters/girl-read-book.webp"});
-function gearOn(t,n,b,nf){try{const sz=GSZ[n],an=GAN[n];if(!sz||!an||!S.eq||!S.eq[t])return"";const sc=Math.min(b.w/sz[0],b.h/sz[1]),cw=sz[0]*sc,ch=sz[1]*sc,x0=b.x+(b.w-cw)/2,y0=b.y+b.h-ch,F=nf?"":' filter="url(#chAmb)"',W=GWR[n]||{};
- const img=(src,x,y,w,h,ex)=>`<image class="gear"${ex||""} href="${src}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"${F}/>`;
- const eq=S.eq[t].filter(k=>(GIZ[k]||GWZ[k])&&(t!="dog"||k=="d_scarf"||k=="d_pack")),worn=eq.filter(k=>W[k]),rest=eq.filter(k=>!W[k]&&GIT[k]&&an[GIT[k][0]]);
- /* market pictures still used for what has no worn picture yet (packs, Biscuit's gear) */
- let h=rest.sort((a,c)=>GORD.indexOf(GIT[a][0])-GORD.indexOf(GIT[c][0])).filter(k=>GIT[k][0].startsWith("ground")||!worn.length||t=="dog").map(k=>{const [spot,wf,al]=GIT[k],p=an[spot],w=cw*wf,hh=w*GIZ[k][1]/GIZ[k][0];return img(`art/shop/${k}.webp`,x0+p[0]*cw-w/2,y0+p[1]*ch-hh*al,w,hh)}).join("");
- const body=worn.some(k=>GWO.indexOf(k)<GWO.indexOf("BOOK"));
- GWO.forEach(k=>{if(k=="BOOK"){const bn=n+"-book";if(body&&CHR[bn]){h+=`<image data-ch="${bn}" href="${chHref(bn)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet"${F}/>`;
-   if(!nf)h+=`<mask id="mBk${t}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" style="mask-type:alpha"><image href="${CHR[bn]}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet"/></mask><rect class="firelit" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="url(#fireLt)" mask="url(#mBk${t})"/>`}return}
-  if(!worn.includes(k))return;const [px,py,wf,al,hf]=W[k],w=cw*wf,hh=w*GWZ[k][1]/GWZ[k][0]*(hf||1);h+=img(`art/wear/${k}.webp`,x0+px*cw-w/2,y0+py*ch-hh*al,w,hh)});
- return h}catch(e){return""}}
+/* Gear by the campfire: nothing is worn. What the explorer and Biscuit have put on lies on the grass beside them,
+   like camp kit laid out (Tiffany's market pictures already stand on a little tuft of grass). Front of the heap first. */
+const GHEAP=[[0,0],[-.62,-.06],[.6,-.08],[-.3,-.3],[.32,-.32],[-.9,-.28],[.9,-.3],[0,-.52],[-.6,-.5],[.6,-.52]];
+function gearOn(t,n,b,nf){try{if(!S.eq||!S.eq[t])return"";const it=S.eq[t].filter(k=>GIZ[k]||RTSHOP.has(k));if(!it.length)return"";
+ const z=b.h*.2,side=t=="dog"?1:-1,cx=t=="dog"?b.x+b.w+z*.55:b.x-z*.35,by=b.y+b.h-z*.05,F=nf?"":' filter="url(#chAmb)"';
+ return it.slice(0,GHEAP.length).map((k,i)=>{const [ox,oy]=GHEAP[i],s=z*(1+oy*.35),x=cx+ox*z*side*.9-s/2,y=by+oy*z-s;
+  return `<image class="gear" href="art/shop/${k}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" preserveAspectRatio="xMidYMax meet"${F}/>`}).reverse().join("")}catch(e){return""}}
 /* the market's "how it looks" card: the painted explorer and Biscuit wearing what is equipped */
 function shopPaint(){const kn=(S.girl?"girl-":"boy-")+"read",k={x:40,y:20,w:300,h:330},d={x:350,y:10,w:190,h:340},bx=(n,b)=>`<image data-ch="${n}" href="${chHref(n)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet"/>`;
  return `<svg viewBox="-30 -30 680 390" style="width:min(100%,340px)" role="img" aria-label="${esc(S.name)} and ${esc(S.pet)} wearing their gear">${bx(kn,k)}${gearOn("kid",kn,k,1)}${bx("dog-sit",d)}${gearOn("dog","dog-sit",d,1)}</svg>`}
@@ -4411,4 +4398,92 @@ if(scr=="home")try{render()}catch(e){}
 </script>
 </body></html>
 
+<script>
+/* ===== Camp decor (new painted look): children buy decorations in the Safari Market and place them anywhere in the campfire
+   painting. Positions are in the painting's own units (1376 x 768); each decoration stands on the spot where its base touches
+   the ground, and shrinks as it goes further back up the hills. Things lower than the explorer's feet are drawn in front. */
+const DECOR=[
+ {id:"mat",n:"Mango picnic mat",p:40,src:"games/lg-feed",w:150},
+ {id:"sign",n:"Trail signpost",p:40,src:"../art/signpost",w:120,raw:1},
+ {id:"garden",n:"Singing flower garden",p:50,src:"games/lg-garden",w:160},
+ {id:"star",n:"Lucky star",p:50,src:"../art/star",w:80,sky:1,raw:1},
+ {id:"bridge",n:"Little bridge and stream",p:80,src:"trail/stage-04",w:220},
+ {id:"tree",n:"Singing bird tree",p:100,src:"trail/stage-02",w:280},
+ {id:"hut",n:"Reading hut",p:120,src:"trail/stage-01",w:230},
+ {id:"falls",n:"Rainbow waterfall",p:130,src:"trail/stage-07",w:230},
+ {id:"zebras",n:"Zebra family",p:150,src:"trail/stage-05",w:230}];
+const DCI=Object.fromEntries(DECOR.map(d=>[d.id,d])),DFEET=724,DHOR=400;
+const dSrc=d=>d.raw?d.src.replace("../art/","art/")+".webp":"art/"+d.src+".webp";
+const dScale=(d,y)=>d.sky?1:Math.max(.32,Math.min(1.12,.32+(y-DHOR)/(DFEET-DHOR)*.68));
+function dState(){S.deco=S.deco||[];S.camp=S.camp||{};return S}
+/* one decoration as an SVG picture; its aspect ratio comes from the loaded picture, so the box is square and anchored at the base */
+function dImg(id,ex){const d=DCI[id],pos=S.camp[id];if(!d||!pos)return"";const s=d.w*dScale(d,pos[1]);
+ return `<image class="deco" data-d="${id}" href="${dSrc(d)}" x="${(pos[0]-s/2).toFixed(1)}" y="${(pos[1]-s).toFixed(1)}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" preserveAspectRatio="xMidYMax meet"${ex||""}/>`}
+const dPlaced=()=>{dState();return Object.keys(S.camp).filter(k=>DCI[k]&&S.deco.includes(k)).sort((a,b)=>S.camp[a][1]-S.camp[b][1])};
+/* the home campfire: decorations behind the explorer and Biscuit, then the ones in front */
+{const cp=campPaint;campPaint=function(){let h=cp.apply(this,arguments);try{const P=dPlaced(),bk=P.filter(k=>DCI[k].sky||S.camp[k][1]<DFEET-6).map(k=>dImg(k,' filter="url(#chAmb)"')).join(""),fr=P.filter(k=>!DCI[k].sky&&S.camp[k][1]>=DFEET-6).map(k=>dImg(k,' filter="url(#chAmb)"')).join("");
+ h=h.replace('<g id="ckid">',bk+'<g id="ckid">').replace('<circle id="bgmoon"',fr+'<circle id="bgmoon"')}catch(e){}return h}}
+/* gear is no longer drawn on the painted characters */
+gearOn=function(){return""};
+/* ---- Safari Market: camp decor ---- */
+function shop(){dState();const own=k=>S.deco.includes(k);
+ app(bar(1)+`<h2>Safari Market</h2><div class="card dmk"><div class="row" style="align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b style="font-size:20px">Decorate your camp!</b><p style="margin:4px 0 8px">Buy things for your campfire, then put them anywhere you like.</p>
+ <button class="btn" onclick="go('camp')">${RTA("icons/camp-games","rtb")} Decorate my camp</button></div></div>
+ <p style="margin:10px 0 0">${BISC} Dog biscuits: ${S.treats} <button class="ghost" onclick="buy('treat')">Buy biscuit (${TREATP} ${ACN})</button> <button class="ghost" onclick="feed()">Give one</button> <button class="ghost" onclick="go('care')">🐶 Take care of ${esc(S.pet)}</button></p><div id="sm"></div></div>
+ <div class="grid">${DECOR.map(d=>`<div class="card dcard"><button class="dpic" onclick="talk('${d.n.replace(/'/g,"")}')" aria-label="${esc(d.n)}"><img src="${dSrc(d)}" alt="" loading="lazy"></button><b>${esc(d.n)}</b><br>${own(d.id)?`<button class="ghost" onclick="dGo('${d.id}')">${S.camp[d.id]?"✓ In my camp":"Put it in my camp"}</button>`:`<button class="btn" onclick="dBuy('${d.id}')">Buy · ${d.p} ${ACN}</button>`}</div>`).join("")}</div>`)}
+function dBuy(id){const d=DCI[id];dState();if(!d||S.deco.includes(id))return;if(S.coins<d.p){sfx.no();return msg("Not enough mangoes yet. Keep learning to earn more!")}
+ S.coins-=d.p;S.deco.push(id);sfx.ok();save();talk(`You got the ${d.n}! Let's put it in your camp.`);DNEW=id;go("camp")}
+function dGo(id){DNEW=S.camp[id]?null:id;go("camp")}
+/* ---- Decorate my camp: the whole painting, scroll sideways, tap to add, drag to move, tap to take back ---- */
+let DNEW=null,DDR=null,DFOC=null,DFOCX=null,DKEEPS=null,DLAST=null;
+/* redraws keep the child's place; a new decoration brings it into view */
+function campDeco(){dState();const B=CHBG,kn=(S.girl?"girl-":"boy-")+"read",k=B.kid,d=B.dog,tray=S.deco.filter(x=>DCI[x]&&!S.camp[x]);
+ const im=(n,b)=>`<image data-ch="${n}" href="${chHref(n)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet" pointer-events="none"/>`;
+ const P=dPlaced(),bk=P.filter(x=>DCI[x].sky||S.camp[x][1]<DFEET-6),fr=P.filter(x=>!DCI[x].sky&&S.camp[x][1]>=DFEET-6);
+ app(bar(1)+`<h2>Decorate my camp</h2><p class="dhint">Swipe to look around. Tap a picture below to add it. Drag things to move them. Tap one to take it back.</p>
+ <div class="dsc" id="dsc"><svg id="dsv" viewBox="0 0 ${B.w} ${B.h}" role="img" aria-label="Your camp"><image href="${B.src}" width="${B.w}" height="${B.h}" pointer-events="none"/>
+ <g id="dbk">${bk.map(x=>dImg(x)).join("")}</g>${im(kn,k)}${im("dog-sit",d)}<g id="dfr">${fr.map(x=>dImg(x)).join("")}</g></svg></div>
+ <div class="dtray">${tray.length?tray.map(x=>`<button class="dtb" onclick="dAdd('${x}')" aria-label="Add ${esc(DCI[x].n)}"><img src="${dSrc(DCI[x])}" alt=""><small>${esc(DCI[x].n)}</small></button>`).join(""):`<p style="margin:6px 0">${S.deco.length?"Everything is in your camp!":"You don't have any decorations yet."}</p>`}
+ <button class="btn" onclick="go('shop')">${RTA("shop","rtb")} Safari Market</button></div>`);
+ const sc=$("#dsc");if(sc){const f=()=>{const sv=$("#dsv");if(!sv)return;dSize();const r=sv.getBoundingClientRect();sc.scrollLeft=tgt(r)};const fx=DFOC!=null?DFOC:B.fire[0],ks=DFOC==null?DKEEPS:null,tgt=r=>ks!=null?ks:Math.max(0,(fx/B.w)*r.width-sc.clientWidth/2);DFOC=null;DKEEPS=null;f();requestAnimationFrame(f);sc.addEventListener("scroll",()=>{DLAST=sc.scrollLeft},{passive:true})}
+ dWire();if(DNEW&&!S.camp[DNEW]){const id=DNEW;DNEW=null;setTimeout(()=>dAdd(id),350)}}
+/* where on the painting the middle of what's on screen is */
+function dSize(){const sc=$("#dsc"),sv=$("#dsv");if(!sc||!sv)return;let h=Math.min(innerHeight*.62,520),w=h*CHBG.w/CHBG.h;if(w<sc.clientWidth){w=sc.clientWidth;h=w*CHBG.h/CHBG.w}sv.style.width=w+"px";sv.style.height=h+"px"}
+addEventListener("resize",()=>{try{dSize()}catch(e){}});
+function dView(){const sc=$("#dsc"),sv=$("#dsv");if(!sc||!sv)return[CHBG.fire[0],660];const r=sv.getBoundingClientRect(),u=CHBG.w/r.width;return[(sc.scrollLeft+sc.clientWidth/2)*u,660]}
+const DKEEP=[[600,800,520,740],[440,665,480,735],[765,915,480,735]];
+/* nudge a ground decoration out of the campfire and off the explorer and Biscuit (to the nearest side) */
+function dClear(d,x,y){if(d.sky)return[x,y];const s=d.w*dScale(d,y)/2;for(const [l,r,t,b] of DKEEP){if(x+s>l&&x-s<r&&y>t&&y-2*s<b){x=x<(l+r)/2?l-s-4:r+s+4}}return[Math.max(20,Math.min(CHBG.w-20,x)),y]}
+function dAdd(id){const d=DCI[id];if(!d)return;dState();const sc=$("#dsc"),sv=$("#dsv");let l=0,r=CHBG.w;
+ if(sc&&sv){const u=CHBG.w/sv.getBoundingClientRect().width;l=sc.scrollLeft*u;r=(sc.scrollLeft+sc.clientWidth)*u}
+ const others=Object.keys(S.camp).filter(k=>k!==id).map(k=>S.camp[k]);let best=null,bs=-Infinity;
+ for(let i=0;i<40;i++){const y=d.sky?90+Math.random()*200:560+Math.random()*190;let [x,yy]=dClear(d,l+60+Math.random()*Math.max(10,r-l-120),y);
+  const sc2=Math.min(...others.map(o=>Math.hypot(o[0]-x,(o[1]-yy)*1.6)),400)-(x<l+40||x>r-40?300:0);if(sc2>bs){bs=sc2;best=[x,yy]}}
+ S.camp[id]=best.map(Math.round);save();sfx.ok();talk(d.n);DFOC=S.camp[id][0];campDeco()}
+function dPt(e){const sv=$("#dsv"),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+function dWire(){document.querySelectorAll("#dsv .deco").forEach(el=>{el.style.touchAction="none";el.style.cursor="grab";
+ el.addEventListener("pointerdown",e=>{e.preventDefault();const id=el.dataset.d,p=dPt(e),c=S.camp[id];DDR={id,el,dx:c[0]-p.x,dy:c[1]-p.y,x0:e.clientX,y0:e.clientY,mv:0};el.setPointerCapture(e.pointerId);el.classList.add("dgrab")});
+ el.addEventListener("pointermove",e=>{if(!DDR||DDR.el!==el)return;if(Math.hypot(e.clientX-DDR.x0,e.clientY-DDR.y0)>6)DDR.mv=1;if(!DDR.mv)return;const p=dPt(e),d=DCI[DDR.id];
+  let y=Math.max(d.sky?60:DHOR+10,Math.min(d.sky?DHOR:CHBG.h-4,p.y+DDR.dy)),x;[x,y]=dClear(d,Math.max(20,Math.min(CHBG.w-20,p.x+DDR.dx)),y);S.camp[DDR.id]=[Math.round(x),Math.round(y)];
+  const s=d.w*dScale(d,y);el.setAttribute("x",(x-s/2).toFixed(1));el.setAttribute("y",(y-s).toFixed(1));el.setAttribute("width",s.toFixed(1));el.setAttribute("height",s.toFixed(1))});
+ const up=e=>{if(!DDR||DDR.el!==el)return;const id=DDR.id,mv=DDR.mv;DDR=null;el.classList.remove("dgrab");
+  if(!mv){if(confirmBack(id))return}save();DKEEPS=DLAST;campDeco()};
+ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)})}
+/* a tap on a decoration asks once, with words and a voice, before taking it back to the tray */
+let DASK=null;
+function confirmBack(id){const d=DCI[id];if(DASK!==id){DASK=id;talk(`Tap the ${d.n} again to take it back.`);const el=document.querySelector(`#dsv .deco[data-d="${id}"]`);if(el)el.classList.add("dask");setTimeout(()=>{if(DASK===id){DASK=null;const e2=document.querySelector(`#dsv .deco[data-d="${id}"]`);if(e2)e2.classList.remove("dask")}},3000);return true}
+ DASK=null;delete S.camp[id];save();sfx.click();talk(`${d.n} is back in your box.`);DKEEPS=DLAST;campDeco();return true}
+</script>
+<style>
+.dhint{margin:2px 0 8px;font-size:15px;opacity:.9}
+.dsc{overflow-x:auto;overflow-y:hidden;border-radius:18px;border:3px solid #fffaf0;box-shadow:0 4px 0 rgba(0,0,0,.25);-webkit-overflow-scrolling:touch;touch-action:pan-x;background:#1a395e}
+.dsc svg{display:block;height:min(62vh,520px);width:auto;aspect-ratio:1376/768;max-width:none}
+#dsv .deco{transition:filter .2s}#dsv .deco.dgrab{filter:drop-shadow(0 8px 8px rgba(0,0,0,.45)) brightness(1.06)}
+#dsv .deco.dask{filter:drop-shadow(0 0 10px #ffd34d) drop-shadow(0 0 4px #fff);animation:dwig .5s ease-in-out 2}@keyframes dwig{25%{transform:translateY(-6px)}75%{transform:translateY(2px)}}
+#dsv .deco.dask{transform-box:fill-box;transform-origin:50% 100%}
+.dtray{display:flex;gap:10px;align-items:center;overflow-x:auto;padding:10px 2px 4px;flex-wrap:nowrap}
+.dtb{flex:none;width:104px;padding:6px;border-radius:16px;border:3px solid #ffd34d;background:#fffaf0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dtb img{width:84px;height:70px;object-fit:contain}.dtb small{font-size:12px;line-height:1.1;color:#14284b}
+.dcard{text-align:center}.dpic{border:0;background:none;padding:0;cursor:pointer;display:block;margin:4px auto}.dpic img{width:140px;height:120px;object-fit:contain}
+</style>
 </body></html>
