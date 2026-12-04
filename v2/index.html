@@ -1164,14 +1164,14 @@ const kidSit=()=>{const sc=S.shirt,dk=shade(sc,-.2),sk=S.skin;return `<g filter=
 <g transform="translate(0,-73)">${headG(1)}</g>
 <path d="M-27-30L0-25L27-30V-12L0-7L-27-12Z" fill="#b3202a"/><path d="M-25-31Q0-26 25-31L26-33Q0-29-26-33Z" fill="#fbf0cf"/><path d="M-27-30L0-25L27-30" stroke="#e0a93a" stroke-width="2" fill="none"/><path d="M0-25V-7" stroke="#7d1019" stroke-width="2"/><circle cx="-13" cy="-18" r="3" fill="#e0a93a" opacity=".8"/><circle cx="13" cy="-18" r="3" fill="#e0a93a" opacity=".8"/>
 <path d="M-19-47Q-34-34-27-15L-19-17Q-23-31-13-42Z" fill="${sc}"/><path d="M19-47Q34-34 27-15L19-17Q23-31 13-42Z" fill="${dk}"/><circle cx="-24" cy="-14" r="5" fill="${sk}"/><circle cx="24" cy="-14" r="5" fill="${sk}"/></g></g>`};
-const kidWalk=()=>{const sc=S.shirt,dk=shade(sc,-.2),sk=S.skin;return `<g filter="url(#vec)"><ellipse cy="2" rx="24" ry="4.5" fill="#000" opacity=".18"/><rect x="12" y="-64" width="15" height="30" rx="6" fill="#e8b23a"/><rect x="14" y="-50" width="11" height="9" rx="3" fill="#c8942a"/>
+const kidWalkV=()=>{const sc=S.shirt,dk=shade(sc,-.2),sk=S.skin;return `<g filter="url(#vec)"><ellipse cy="2" rx="24" ry="4.5" fill="#000" opacity=".18"/><rect x="12" y="-64" width="15" height="30" rx="6" fill="#e8b23a"/><rect x="14" y="-50" width="11" height="9" rx="3" fill="#c8942a"/>
 <g class="step"><rect x="-12" y="-32" width="10" height="29" rx="4.5" fill="${PANTS}"/><ellipse cx="-8" cy="-3" rx="9.5" ry="4.8" fill="${SHOE}"/></g><g class="step2"><rect x="3" y="-32" width="10" height="29" rx="4.5" fill="${shade(PANTS,.12)}"/><ellipse cx="9" cy="-3" rx="9.5" ry="4.8" fill="${SHOE}"/></g>
 <path d="M-18-32Q-21-64-9-68H9Q21-64 18-32Z" fill="${sc}"/><path d="M-18-32Q-21-64-9-68L-7-58Q-14-46-13-32Z" fill="${dk}" opacity=".45"/>
 <path d="M-17-60Q-31-48-25-34L-17-37Q-21-46-12-56Z" fill="${sc}"/><circle cx="-23" cy="-33" r="4.8" fill="${sk}"/>
 <path d="M30-4L26-44" stroke="#7a4a2a" stroke-width="3.4" stroke-linecap="round"/><path d="M17-60Q31-52 28-42L20-42Q22-50 14-56Z" fill="${dk}"/><circle cx="26" cy="-41" r="4.8" fill="${sk}"/>
 <g transform="translate(0,-89)">${headG()}</g></g>`};
 const puffs=(cx,cy,rx,ry,r,n,col)=>{let s="";for(let i=0;i<n;i++){const a=i/n*6.2832;s+=`<circle cx="${(cx+Math.cos(a)*rx).toFixed(1)}" cy="${(cy+Math.sin(a)*ry).toFixed(1)}" r="${r}" fill="${col}"/>`}return s};
-const dogG=tr=>{const f=S.fur||"#d9a066",d=shade(f,-.22),l=shade(f,.42),w="#f7eedd",eye=x=>DOGZ?`<path d="M${x-4}-63q4 3.5 8 0" stroke="#2b1a14" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="-63" rx="3.4" ry="4.3" fill="#2b1a14"/><circle cx="${x+1.2}" cy="-64.6" r="1.4" fill="#fff"/><circle cx="${x-1}" cy="-61.6" r=".7" fill="#fff"/>`;
+const dogGV=tr=>{const f=S.fur||"#d9a066",d=shade(f,-.22),l=shade(f,.42),w="#f7eedd",eye=x=>DOGZ?`<path d="M${x-4}-63q4 3.5 8 0" stroke="#2b1a14" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="-63" rx="3.4" ry="4.3" fill="#2b1a14"/><circle cx="${x+1.2}" cy="-64.6" r="1.4" fill="#fff"/><circle cx="${x-1}" cy="-61.6" r=".7" fill="#fff"/>`;
 return `<g class="dog${DOGZ?" zz":""}${tr?" trot":""}" onclick="chat()" filter="url(#vec)">${DOGZ?`<text x="22" y="-92" font-size="16" class="zzz">💤</text>`:""}<g class="tail"><path d="M16-12Q38-14 37-34Q36-46 27-42Q22-39 27-33" stroke="${f}" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M24.5-38.25Q24.5-36 27-33" stroke="${w}" stroke-width="7.5" fill="none" stroke-linecap="round"/></g>
 <g class="bod"><ellipse cx="-16" cy="-7" rx="10" ry="8" fill="${d}"/><ellipse cx="16" cy="-7" rx="10" ry="8" fill="${d}"/><path d="M-19-2Q-23-32-12-42Q0-48 12-42Q23-32 19-2Z" fill="${f}"/><path d="M-9-40Q0-44 9-40Q12-24 0-14Q-12-24-9-40Z" fill="${w}"/><ellipse cx="-11" cy="-30" rx="5" ry="8" fill="${l}" opacity=".35"/></g>
 <g class="dleg dl"><rect x="-12" y="-24" width="8" height="24" rx="4" fill="${f}"/><ellipse cx="-8" cy="-1.5" rx="6.5" ry="4" fill="${w}"/><path d="M-10-1v2M-6-1v2" stroke="${d}" stroke-width="1" stroke-linecap="round"/></g><g class="dleg dr"><rect x="4" y="-24" width="8" height="24" rx="4" fill="${f}"/><ellipse cx="8" cy="-1.5" rx="6.5" ry="4" fill="${w}"/><path d="M6-1v2M10-1v2" stroke="${d}" stroke-width="1" stroke-linecap="round"/></g>
@@ -1180,6 +1180,13 @@ return `<g class="dog${DOGZ?" zz":""}${tr?" trot":""}" onclick="chat()" filter="
 <path d="M-3-74Q0-60 0-54Q0-60 3-74Z" fill="${w}" opacity=".9"/><ellipse cy="-50" rx="11" ry="8.5" fill="${w}"/><ellipse cy="-52" rx="8" ry="5" fill="${shade(f,.2)}" opacity=".35"/>
 <circle cx="-14" cy="-55" r="3.8" fill="#ff8fa8" opacity=".3"/><circle cx="14" cy="-55" r="3.8" fill="#ff8fa8" opacity=".3"/><g class="eyes">${eye(-8)}${eye(8)}</g><path d="M-12-69Q-8-71-4-69M4-69Q8-71 12-69" stroke="${d}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <ellipse cy="-54" rx="4.8" ry="3.4" fill="#2b1a14"/><ellipse cx="-1.4" cy="-55.2" rx="1.5" ry=".9" fill="#fff" opacity=".8"/><g class="jaw"><path d="M0-51V-48.5M-5-47Q0-43 5-47" stroke="#2b1a14" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M-2-45.5Q0-40 2-45.5Z" fill="#e8808a"/></g>${S.eq.dog.map(k=>(ITEMS[k]||[])[4]||"").join("")}</g></g>`};
+/* ---- Biscuit and the explorer are Tiffany's paintings everywhere (the drawn versions stay only as a fallback) ---- */
+const PAINTED=()=>!!(window.CHR&&CHR["dog-sit"]&&typeof chHref=="function");
+const pImg=(n,x,y,w,h,cls)=>`<image ${cls?`class="${cls}" `:""}data-ch="${n}" href="${n.includes("/")?"art/"+n+".webp":chHref(n)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
+const dogG=tr=>{if(!PAINTED())return dogGV(tr);return `<g class="dog dogp" onclick="chat()">${DOGZ?pImg("biscuit/sleep",-50,-62,100,72):pImg("dog-sit",-40,-104,80,114,"dogsit")}</g>`};
+const DSP={trot:"dog-walk",run:"dog-walk",walk:"dog-walk",eat:"dog-eat"};
+const dogS=(pose,carry)=>{if(!PAINTED())return dogSV(pose,carry);const n=DSP[pose]||"dog-side";return `<g class="dog dogp" onclick="chat()">${pImg(n,-66,-112,132,116)}</g>`};
+const kidWalk=()=>{if(!PAINTED())return kidWalkV();return pImg((S.girl?"girl-":"boy-")+"walk",-34,-116,68,120)};
 /* ---- the puppy from the side (facing right): standing, trotting, running, eating. Each leg, the tail, the head and the ears are their own parts so they can move like a real dog ---- */
 const DSI={
  d_collar:["h",'<path d="M11-60Q21-52 27-40" stroke="#3f7a4a" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M27-40L33-30H21Z" fill="#e8b23a" stroke="#a8761a" stroke-width="1"/>'],
@@ -1188,7 +1195,7 @@ const DSI={
  d_ranger:["h",'<ellipse cx="42" cy="-92" rx="26" ry="5.5" fill="#8a6a3a"/><path d="M30-93Q29-109 37-112L42-106L48-112Q56-109 54-93Z" fill="#a8834a"/><rect x="30" y="-98" width="24" height="4.5" fill="#5a3e1f"/>'],
  d_pack:["b",'<rect x="-22" y="-62" width="30" height="8" rx="4" fill="#c8641c"/><rect x="-25" y="-57" width="34" height="22" rx="6" fill="#e07a2a"/><path d="M-25-48H9" stroke="#8a4a14" stroke-width="1.6"/><circle cx="-8" cy="-41" r="2.2" fill="#f4d38a"/><path d="M-5-54V-34" stroke="#5a3e1f" stroke-width="3"/>'],
  d_vest:["b",'<path d="M-14-55Q-17-38-9-21H22Q29-38 23-55Q4-48-14-55Z" fill="#f07b2a"/><path d="M-15-44Q4-40 24-44" stroke="#fbf0cf" stroke-width="3" fill="none"/><path d="M-12-32Q6-28 26-32" stroke="#fbf0cf" stroke-width="3" fill="none"/><rect x="2" y="-54" width="7" height="6" rx="1" fill="#2f3a4a"/>']};
-const dogS=(pose,carry)=>{const f=S.fur||"#d9a066",d=shade(f,-.22),l=shade(f,.42),w="#f7eedd",dw=shade(w,-.1),ink="#2b1a14",eq=(S.eq&&S.eq.dog)||[],it=p=>eq.map(k=>DSI[k]&&DSI[k][0]==p?DSI[k][1]:"").join(""),
+const dogSV=(pose,carry)=>{const f=S.fur||"#d9a066",d=shade(f,-.22),l=shade(f,.42),w="#f7eedd",dw=shade(w,-.1),ink="#2b1a14",eq=(S.eq&&S.eq.dog)||[],it=p=>eq.map(k=>DSI[k]&&DSI[k][0]==p?DSI[k][1]:"").join(""),
  leg=(c,x,col,pw)=>`<g class="dsl ${c}" style="transform-box:view-box;transform-origin:${x+4.5}px -23px"><rect x="${x}" y="-26" width="9" height="26" rx="4.5" fill="${col}"/><g class="dsp"><ellipse cx="${x+5.5}" cy="-2.6" rx="8" ry="4.6" fill="${pw}"/><path d="M${x+7}-3.6v3.2M${x+11}-3.6v3.2" stroke="${d}" stroke-width="1" stroke-linecap="round"/></g></g>`;
 return `<g class="dog dogs${pose?" "+pose:""}" onclick="chat()" filter="url(#vec)">${leg("lfb",-26,d,dw)}${leg("lff",9,d,dw)}
 <g class="dst" style="transform-box:view-box;transform-origin:-34px -38px"><rect x="-64" y="-76" width="30" height="40" fill="none"/><path d="M-34-38Q-57-38-58-58Q-58-70-48-66Q-42-62-48-56" stroke="${f}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-50-67Q-42-65-47-57" stroke="${w}" stroke-width="4.6" fill="none" stroke-linecap="round"/></g>
@@ -1553,7 +1560,7 @@ const UIC={home:UI_('<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5h3v5
 const STH=p=>`<div class="lh">${XB()}<div class="lbar" role="progressbar" aria-label="How far through the story" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div></div>`;
 const stP=()=>{const s=ST_&&ST_.s;if(!s)return 0;const n=s.pages.length+(ST_.qs?ST_.qs.length:3);return Math.round(100*(ST_.inQ?s.pages.length+(ST_.qi||0):(ST_.pi||0)+1)/n)};
 /* Biscuit's face: the help button (tap = Biscuit helps) */
-const DOGF=()=>`<svg class="uic dogf" viewBox="-32 -112 64 64" aria-hidden="true">${dogG()}</svg>`;
+const DOGF=()=>`<svg class="uic dogf" viewBox="-32 -112 64 64" aria-hidden="true">${PAINTED()?pImg("dog-icon",-32,-112,64,64):dogGV()}</svg>`;
 const XB=()=>`<button class="ghost exitb" onclick="leave()" aria-label="Back to home">${UIC.home}<span class="xl">Home</span></button>`;
 /* lesson header: Home · how far along · Help, like the starting games */
 const lessonP=()=>{if(!L)return 0;const n=L.n||0,ok=(L.sf||[]).filter(x=>x).length;return Math.round(100*(L.ph=="pre"?Math.min(1,n/6)*.25:L.ph=="teach"?.05:L.ph=="guided"?.1+.25*Math.min(1,n/(L.gl||3)):.35+.65*Math.min(1,ok/(L.need||5))))};
@@ -2451,7 +2458,7 @@ try{await QuestXData.save("guestbook",{name,message});m.value="";await gbLoad();
 catch(e){gbMsg((e&&e.message)||"Something went wrong saving your note.")}
 finally{const bb=document.getElementById("gbs");if(bb)bb.disabled=false}}
 function set(){const sw=(a,k)=>a.map(c=>`<button class="sw" style="background:${c}" aria-label="color" onclick="S['${k}']='${c}';save();set()"></button>`).join("");
-app(bar(1)+`<h2>Settings</h2><div class="card"><div class="chips"><button class="btn" onclick="S.theme=S.theme=='night'?'day':S.theme=='day'?'sunset':'night';save();render()">${S.theme=="night"?"🌙 Night (campfire)":S.theme=="sunset"?"🌅 Sunset (baobab)":"☀️ Day (mountain walk)"}</button><button class="ghost" onclick="S.voice=!S.voice;save();set()">Voice: ${S.voice?"on":"off"}</button><button class="ghost" onclick="S.hov=S.hov===false;save();set()">Read buttons aloud: ${S.hov===false?"off":"on"}</button><button class="ghost" onclick="S.nosfx=!S.nosfx;save();set()">Sound effects: ${S.nosfx?"off":"on"}</button><button class="ghost" onclick="S.calm=!S.calm;save();render()">Calm mode: ${S.calm?"on":"off"}</button><button class="ghost" onclick="parentOpen()">👪 Parent area</button><button class="ghost" onclick="S.girl=!S.girl;save();set()">Explorer: ${S.girl?"Girl 👧":"Boy 👦"}</button><button class="ghost" onclick="S.pre=!S.pre;PREFULL=0;save();set()">🧸 Little reader mode (ages 4–5): ${S.pre?"on":"off"}</button></div><p>Reading voice</p><div class="row" style="flex-wrap:wrap"><select class="t" id="vsel" style="flex:1;min-width:200px" onchange="S.vname=this.value;save();pickV();vTest()"><option value="">Automatic (most natural voice)</option>${vOK().sort((a,b)=>vRk(b)-vRk(a)).map(v=>`<option value="${esc(v.name)}" ${S.vname==v.name?"selected":""}>${esc(v.name)}${VOX&&VOX.name==v.name&&!S.vname?" ✓":""}</option>`).join("")}</select><button class="ghost" onclick="vTest()">▶ Hear it</button></div><small>Voices come from this device. For a more natural voice on a Mac, iPhone or iPad, add one in the device’s Settings → Accessibility → Spoken Content → Voices (for example Ava or Zoe, Premium), then pick it here.</small><p>Skin</p><div class="chips">${sw(SK,"skin")}</div><p>Shirt</p><div class="chips">${sw(SH,"shirt")}</div><p>Hair</p><div class="chips">${sw(HAIRS,"hair")}</div><p>Dog fur</p><div class="chips">${sw(FU,"fur")}</div><p>Dog’s name</p><input class="t" id="pn" value="${esc(S.pet)}" maxlength="14"><button class="btn" onclick="S.pet=$('#pn').value.trim()||'Biscuit';save();set()">Save name</button> <button class="ghost" onclick="placeIntro()">Play the starting games again</button> <button class="ghost" onclick="if(confirm('Delete this explorer and all progress?')){(ALL.del=ALL.del||[]).push(ALL.cur);delete ALL.kids[ALL.cur];ALL.cur=null;save();render()}">Delete explorer</button> <button class="ghost" onclick="wipeAll()">Delete account</button></div>`+lookHTML()+gbHTML());if(GB_OPEN)gbLoad()}
+app(bar(1)+`<h2>Settings</h2><div class="card"><div class="chips"><button class="ghost" onclick="S.voice=!S.voice;save();set()">Voice: ${S.voice?"on":"off"}</button><button class="ghost" onclick="S.hov=S.hov===false;save();set()">Read buttons aloud: ${S.hov===false?"off":"on"}</button><button class="ghost" onclick="S.nosfx=!S.nosfx;save();set()">Sound effects: ${S.nosfx?"off":"on"}</button><button class="ghost" onclick="S.calm=!S.calm;save();render()">Calm mode: ${S.calm?"on":"off"}</button><button class="ghost" onclick="parentOpen()">👪 Parent area</button><button class="ghost" onclick="S.girl=!S.girl;save();set()">Explorer: ${S.girl?"Girl 👧":"Boy 👦"}</button><button class="ghost" onclick="S.pre=!S.pre;PREFULL=0;save();set()">🧸 Little reader mode (ages 4–5): ${S.pre?"on":"off"}</button></div><p>Reading voice</p><div class="row" style="flex-wrap:wrap"><select class="t" id="vsel" style="flex:1;min-width:200px" onchange="S.vname=this.value;save();pickV();vTest()"><option value="">Automatic (most natural voice)</option>${vOK().sort((a,b)=>vRk(b)-vRk(a)).map(v=>`<option value="${esc(v.name)}" ${S.vname==v.name?"selected":""}>${esc(v.name)}${VOX&&VOX.name==v.name&&!S.vname?" ✓":""}</option>`).join("")}</select><button class="ghost" onclick="vTest()">▶ Hear it</button></div><small>Voices come from this device. For a more natural voice on a Mac, iPhone or iPad, add one in the device’s Settings → Accessibility → Spoken Content → Voices (for example Ava or Zoe, Premium), then pick it here.</small><p>Skin</p><div class="chips">${sw(SK,"skin")}</div><p>Shirt</p><div class="chips">${sw(SH,"shirt")}</div><p>Hair</p><div class="chips">${sw(HAIRS,"hair")}</div><p>Dog fur</p><div class="chips">${sw(FU,"fur")}</div><p>Dog’s name</p><input class="t" id="pn" value="${esc(S.pet)}" maxlength="14"><button class="btn" onclick="S.pet=$('#pn').value.trim()||'Biscuit';save();set()">Save name</button> <button class="ghost" onclick="placeIntro()">Play the starting games again</button> <button class="ghost" onclick="if(confirm('Delete this explorer and all progress?')){(ALL.del=ALL.del||[]).push(ALL.cur);delete ALL.kids[ALL.cur];ALL.cur=null;save();render()}">Delete explorer</button> <button class="ghost" onclick="wipeAll()">Delete account</button></div>`+lookHTML()+gbHTML());if(GB_OPEN)gbLoad()}
 
 function onboard(){if(ob<3){const dpic=typeof CHR!="undefined"&&CHR["dog-sit"]?`<img src="${CHR["dog-sit"]}" alt="" style="width:170px;height:170px;object-fit:contain">`:`<svg class="mini" viewBox="-45 -110 90 125" style="width:140px">${dogG()}</svg>`,hi=/^Explorer( \d+)?$/.test(S.name)?"friend":S.name;
 app(`<div class="card nkc"><div class="row">${dpic}<div class="say" style="font-size:24px">Woof! Hi ${hi}! I’m your new puppy. My name is <b>Biscuit</b>. <button class="nksay" onclick="talk('Woof! I am your new puppy. My name is Biscuit. Tap the big button to play!')" aria-label="Hear this">🔊</button></div></div><button class="btn nkgo" onclick="S.pet=($('#pn').value.trim()||'Biscuit');save();ob=3;onboard()">🐾 Let’s play!</button><details style="margin-top:18px;font-size:18px"><summary style="cursor:pointer;padding:8px 0">Grown-ups: give the puppy another name</summary><input class="t" id="pn" maxlength="14" placeholder="Biscuit"></details></div>`);talk("Woof! I am your new puppy. My name is Biscuit. Tap the big button to play!")}else{S.toured=1;save();scr="home";home();setTimeout(()=>tour(0,()=>{ob=0;placeIntro()}),300)}}
@@ -4164,7 +4171,7 @@ window.addEventListener("resize",()=>{try{campPos()}catch(e){}});
 const CHC={},CHB={skin:[205,148,105],shirt:[102,171,166],fur:[217,167,115]};
 const chHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function chKey(n){return n+"|"+(n.startsWith("dog")?S.fur:S.skin+S.shirt)}
-function chHref(n){const k=chKey(n);if(CHC[k])return CHC[k];chMake(n,k);return CHR[n]}
+function chHref(n){const k=chKey(n);if(CHC[k])return CHC[k];chMake(n,k);return CHR[n]||"art/characters/"+n+".webp"}
 function chMake(n,k){if(CHC[k]===0)return;CHC[k]=0;const im=new Image();im.onload=()=>{try{
  const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);
  const d=x.getImageData(0,0,c.width,c.height),p=d.data,dog=n.startsWith("dog");
@@ -4177,7 +4184,7 @@ function chMake(n,k){if(CHC[k]===0)return;CHC[k]=0;const im=new Image();im.onloa
   else if(h>=150&&h<=205&&sa>.18&&v>.25)T=SHT;
   if(T){const f=L(r,g,b)/T.l;p[i]=Math.min(255,T.t[0]*f);p[i+1]=Math.min(255,T.t[1]*f);p[i+2]=Math.min(255,T.t[2]*f)}}
  x.putImageData(d,0,0);let u=c.toDataURL("image/webp",.86);if(u.indexOf("image/webp")<0)u=c.toDataURL();CHC[k]=u;
- document.querySelectorAll('image[data-ch="'+n+'"]').forEach(e=>e.setAttribute("href",u));document.querySelectorAll('img[data-ch="'+n+'"]').forEach(e=>e.src=u)}catch(e){delete CHC[k]}};im.src=CHR[n]}
+ document.querySelectorAll('image[data-ch="'+n+'"]').forEach(e=>e.setAttribute("href",u));document.querySelectorAll('img[data-ch="'+n+'"]').forEach(e=>e.src=u)}catch(e){delete CHC[k]}};im.src=CHR[n]||"art/characters/"+n+".webp"}
 /* Biscuit's face for the Pet care button (falls back to the old icon if the picture is missing) */
 function bisIco(){return window.CHR&&CHR["dog-icon"]?`<img class="rti" data-ch="dog-icon" src="${chHref("dog-icon")}" alt="" draggable="false">`:ICO.care}
 /* explorer: picture box fitted to where the drawn child sits (feet on the same ground line) */
@@ -4397,5 +4404,252 @@ setInterval(()=>{try{bubFit();const m=document.getElementById("moonb"),sc=docume
 if(scr=="home")try{render()}catch(e){}
 </script>
 </body></html>
+
+<script>
+/* ===== Camp decor (new look only): the Safari Market sells decorations instead of gear =====
+   Children buy a decoration, then place it anywhere in the campfire painting.
+   Positions are kept in painting units (the 1376 × 768 picture): x = middle, y = where it stands.
+   Things on the ground get smaller further back (towards the hills) and a soft shadow; things in the sky do not. */
+const DSZ={"football":[242,156],"seesaw":[215,130],"slide":[221,173],"sandpit":[251,119],"rope":[179,133],"wire-car":[222,150],"playhouse":[194,194],"treehouse":[297,244],"hoop":[166,190],"paper-boats":[234,94],"xylophone":[200,112],"blocks":[182,164],"tent":[310,187],"bunting":[247,194],"lantern-pole":[146,260],"mat":[290,162],"mango-tree":[239,266],"flower-pots":[253,217],"telescope":[154,199],"drum":[170,222],"firefly-jar":[172,183],"kite":[186,248],"log-bench":[253,143],"sign":[208,198],"rainbow":[223,220],"rain-cloud":[190,161],"airplane":[171,103],"sky-lantern":[136,156],"butterflies":[166,153],"dragonflies":[179,137],"eagle":[266,172],"owl":[190,160],"fireworks":[216,231],"comet":[179,143],"sparkles":[293,214],"sunbirds":[207,171],"lions":[266,163],"cheetah":[252,158],"rhino":[223,167],"hippo":[252,102],"ostrich":[136,233],"warthogs":[209,163],"meerkats":[213,174],"flamingos":[214,211],"crane":[138,224],"tortoise":[213,127],"hare":[134,194],"monkey-tree":[266,208],"maize":[205,213],"bananas":[219,223],"well":[167,196],"chicken-coop":[222,176],"cow":[207,177],"donkey-cart":[247,177],"market-stall":[209,200],"beehive":[93,209],"clothesline":[237,188],"water-tank":[214,202],"bicycle":[226,153],"swing":[227,246],"balloon":[109,159],"birds":[199,121],"shooting-star":[185,145],"cloud":[203,129],"baobab":[245,241],"giraffes":[211,238],"elephants":[235,160],"hut":[234,198],"mandazi":[193,172],"wheelbarrow":[219,158],"goats":[221,164],"rock-lizard":[228,136]};
+/* key: [name, group, height in the painting when standing at the front, in the sky?] */
+const DECOR={
+ tent:["Tent","camp",190],bunting:["Bunting flags","camp",150],"lantern-pole":["Lantern pole","camp",220],mat:["Sitting mat","camp",70],"mango-tree":["Mango tree","camp",360],
+ "flower-pots":["Flower pots","camp",90],telescope:["Telescope","camp",160],drum:["Drum","camp",90],"firefly-jar":["Firefly jar","camp",70],"log-bench":["Log bench","camp",80],
+ sign:["Camp sign","camp",140],mandazi:["Mandazi plate","camp",55],
+ rainbow:["Rainbow","sky",250,1],"rain-cloud":["Rain cloud","sky",150,1],cloud:["Happy cloud","sky",120,1],airplane:["Aeroplane","sky",80,1],"sky-lantern":["Sky lantern","sky",90,1],
+ balloon:["Hot air balloon","sky",190,1],kite:["Kite","sky",130,1],butterflies:["Butterflies","sky",75,1],dragonflies:["Dragonflies","sky",75,1],birds:["Birds","sky",75,1],
+ sunbirds:["Sunbirds","sky",85,1],eagle:["Eagle","sky",100,1],owl:["Owl","sky",95,1],fireworks:["Fireworks","sky",200,1],comet:["Comet","sky",130,1],
+ "shooting-star":["Shooting star","sky",120,1],sparkles:["Sparkles","sky",140,1],
+ lions:["Lions","animals",150],cheetah:["Cheetah","animals",125],rhino:["Rhino","animals",150],hippo:["Hippo","animals",110],ostrich:["Ostrich","animals",210],
+ warthogs:["Warthogs","animals",100],meerkats:["Meerkats","animals",95],flamingos:["Flamingos","animals",180],crane:["Crowned crane","animals",180],tortoise:["Tortoise","animals",55],
+ hare:["Hare","animals",70],"monkey-tree":["Monkey tree","animals",340],giraffes:["Giraffes","animals",320],elephants:["Elephants","animals",230],goats:["Goats","animals",115],
+ "rock-lizard":["Rock lizard","animals",65],
+ maize:["Maize","village",210],bananas:["Banana tree","village",250],well:["Water well","village",180],"chicken-coop":["Chicken coop","village",160],cow:["Cow","village",160],
+ "donkey-cart":["Donkey cart","village",165],"market-stall":["Market stall","village",210],beehive:["Beehive","village",160],clothesline:["Clothes line","village",140],
+ "water-tank":["Water tank","village",200],bicycle:["Bicycle","village",110],baobab:["Baobab tree","village",380],hut:["Hut","village",220],wheelbarrow:["Wheelbarrow","village",90],
+ football:["Football","play",40],seesaw:["Seesaw","play",100],slide:["Slide","play",180],sandpit:["Sandpit","play",80],rope:["Skipping rope","play",80],"wire-car":["Wire car","play",55],
+ playhouse:["Playhouse","play",190],treehouse:["Tree house","play",360],hoop:["Hoop","play",75],"paper-boats":["Paper boats","play",45],xylophone:["Xylophone","play",60],
+ blocks:["Building blocks","play",60],swing:["Swing","play",280]};
+const DGRP=[["camp","Camp","tent"],["sky","Sky","balloon"],["animals","Animals","giraffes"],["village","Village","hut"],["play","Play","slide"]];
+const dPrice=k=>{const h=DECOR[k][2];return h<=70?30:h<=130?50:h<=220?80:120};
+const DHOR=380,DFRONT=724;
+function dSt(){S.dOwn=S.dOwn||[];S.decor=S.decor||[];return S}
+/* how big a decoration is where it stands: smaller further back, never bigger than its picture can stay sharp */
+function dBox(o){const d=DECOR[o.k],z=DSZ[o.k];if(!d||!z)return null;const s=d[3]?1:Math.max(.36,Math.min(1.2,(o.y-DHOR)/(DFRONT-DHOR)));
+ const h=d[2]*s,w=h*z[0]/z[1];return {x:o.x-w/2,y:o.y-h,w,h}}
+function dImg(o,i,flt,extra){const b=dBox(o);if(!b)return"";const sky=DECOR[o.k][3];
+ return `${sky?"":`<ellipse class="dshadow" cx="${(o.x).toFixed(1)}" cy="${(o.y-b.h*.03).toFixed(1)}" rx="${(b.w*.38).toFixed(1)}" ry="${Math.max(5,b.h*.05).toFixed(1)}" fill="#120a04" filter="url(#${flt}Sh)"/>`}<image class="ditem" data-i="${i}" ${extra||""} href="art/decor/${o.k}.webp" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" preserveAspectRatio="none" filter="url(#${flt})"/>`}
+/* sorted back to front; "front" = the ones standing in front of the explorer and Biscuit */
+function dLayer(front,flt){dSt();return S.decor.map((o,i)=>[o,i]).filter(([o])=>DECOR[o.k]&&(DECOR[o.k][3]?!front:front?o.y>DFRONT+4:o.y<=DFRONT+4)).sort((a,b)=>(DECOR[a[0].k][3]?0:1)-(DECOR[b[0].k][3]?0:1)||a[0].y-b[0].y).map(([o,i])=>dImg(o,i,flt)).join("")}
+
+/* the home painting with the decorations in it, lit by the same light as the characters */
+{const cp0=campPaint;campPaint=function(){let h=cp0.apply(this,arguments);try{
+ h=h.replace("</defs>",`<filter id="chAmbSh" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>`)
+  .replace(/(<rect class="skyfade"[^>]*\/>)/,`$1<g class="decor">${dLayer(0,"chAmb")}${dLayer(1,"chAmb")}</g>`)}catch(e){}return h}}
+/* no gear on the painted characters in the new look: the market sells decorations now */
+gearOn=function(){return""};
+
+/* phones: the painting is wider than the screen, so a child can slide it sideways to see the whole camp */
+let CAMPX=null;
+campBgFit=function(){const s=document.getElementById("campbg");if(!s)return;const B=CHBG,box=s.parentElement,W=box.clientWidth||innerWidth,H=box.clientHeight||innerHeight;
+ if(B.h*W/H>=B.minView){s.setAttribute("viewBox",`0 0 ${B.w} ${B.h}`);s.setAttribute("preserveAspectRatio","xMidYMax slice");s.style.height="100%";s.dataset.pan=""}
+ else{const cw=B.minView;if(CAMPX==null)CAMPX=B.fire[0]-cw/2;CAMPX=Math.max(0,Math.min(B.w-cw,CAMPX));s.setAttribute("viewBox",`${CAMPX.toFixed(1)} 0 ${cw} ${B.h}`);s.setAttribute("preserveAspectRatio","xMidYMax meet");s.style.height=Math.round(W*B.h/cw)+"px";s.dataset.pan="1"}};
+(function(){let st=null;
+ addEventListener("pointerdown",e=>{const s=document.getElementById("campbg");if(!s||s.dataset.pan!="1"||!e.target.closest||!e.target.closest("#sc.camp")||e.target.closest("button,a,input,textarea,.flb,.bub,#cdog,#chb,.top,.campplay"))return;
+  st={x:e.clientX,y:e.clientY,cx:CAMPX,go:0}},true);
+ addEventListener("pointermove",e=>{if(!st)return;const dx=e.clientX-st.x;if(!st.go){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(e.clientY-st.y))return;st.go=1}
+  const s=document.getElementById("campbg");if(!s)return(st=null);CAMPX=st.cx-dx*CHBG.minView/(s.clientWidth||innerWidth);campBgFit();try{campMoon()}catch(_){}},true);
+ addEventListener("pointerup",()=>{st=null},true);addEventListener("pointercancel",()=>{st=null},true)})();
+
+/* ===== Safari Market: decorations for the camp ===== */
+let DTAB="camp";
+shop=function(){dSt();const its=Object.keys(DECOR).filter(k=>DECOR[k][1]==DTAB),placed=new Set(S.decor.map(o=>o.k));
+ app(bar(1)+`<h2 class="pt">Safari Market</h2>
+<div class="mk-top"><button class="btn mk-dec" onclick="decorOpen()" aria-label="Decorate my camp"><img src="art/decor/tent.webp" alt=""><span>Decorate my camp</span></button>
+<div class="mk-side"><p class="mk-bis">${BISC} Dog biscuits: <b>${S.treats||0}</b></p><div class="chips"><button class="ghost" onclick="buy('treat')">Buy a biscuit · ${TREATP} 🥭</button><button class="ghost" onclick="feed()">Give one</button></div>
+<button class="btn" onclick="go('care')">${bisIco()} Take care of ${esc(S.pet)}</button></div></div><div id="sm" class="mk-msg" aria-live="polite"></div>
+<div class="mk-tabs" role="tablist">${DGRP.map(([g,l,ic])=>`<button role="tab" aria-selected="${g==DTAB}" class="mk-tab${g==DTAB?" on":""}" onclick="DTAB='${g}';sfx.click();shop()" aria-label="${l}"><img src="art/decor/${ic}.webp" alt=""><b>${l}</b></button>`).join("")}</div>
+<div class="mk-grid">${its.map(k=>{const d=DECOR[k],own=S.dOwn.includes(k),p=dPrice(k);
+  return `<div class="mk-item${own?" own":""}"><button class="mk-pic" onclick="talk('${d[0]}')" aria-label="${d[0]}"><img src="art/decor/${k}.webp" alt="" loading="lazy"></button><b>${d[0]}</b>${own?`<button class="ghost" onclick="decorOpen('${k}')">${placed.has(k)?"✓ In my camp":"Put it in my camp"}</button>`:`<button class="btn" onclick="buy('${k}')" aria-label="Buy ${d[0]} for ${p} mangoes">Buy · ${p} 🥭</button>`}</div>`}).join("")}</div>`)};
+buy=function(k){dSt();const p=k=="treat"?TREATP:DECOR[k]?dPrice(k):ITEMS[k]?ITEMS[k][2]:0;if(S.coins<p){sfx.no();talk("Not enough mangoes yet. Keep learning to earn more!");return msg("Not enough mangoes yet. Keep learning to earn more!")}
+ S.coins-=p;if(k=="treat"){S.treats++;sfx.ok();save();return shop()}if(DECOR[k]){if(!S.dOwn.includes(k))S.dOwn.push(k);sfx.ok();save();talk("You bought the "+DECOR[k][0]+"! Put it in your camp.");return decorOpen(k)}S.own.push(k);sfx.ok();save();shop()};
+
+/* ===== Decorate my camp: the whole painting, slide it sideways, drag things where you like ===== */
+let DSEL=-1;
+function decorOpen(k){dSt();let o=document.getElementById("dec");if(o)o.remove();sfx.click();o=document.createElement("div");o.id="dec";o.setAttribute("role","dialog");o.setAttribute("aria-label","Decorate my camp");
+ o.innerHTML=`<div class="dec-top"><b>Decorate my camp</b><span class="dec-hint">Drag things where you like</span><button class="btn dec-done" onclick="decorClose()" aria-label="Done">✓ Done</button></div><div class="dec-sc" id="decsc"></div><div class="dec-tray" id="dectray"></div>`;
+ document.body.appendChild(o);DSEL=-1;
+ if(k&&DECOR[k]&&!S.decor.some(d=>d.k==k))decorAdd(k,1);else{decorDraw();decorTray();decorCenter(CHBG.fire[0])}
+ {const sc=document.getElementById("decsc");if(sc)sc.scrollTop=sc.scrollHeight}
+ talk("Drag things where you like. Tap Done when you finish.")}
+function decorClose(){const o=document.getElementById("dec");if(o)o.remove();save();sfx.ok();scr="home";render()}
+function decorSize(){const sc=document.getElementById("decsc");if(!sc)return 1;const B=CHBG,W=sc.clientWidth,H=sc.clientHeight;return Math.max(W/B.w,H/B.h)}
+function decorDraw(){const sc=document.getElementById("decsc");if(!sc)return;const B=CHBG,z=decorSize(),kn=(S.girl?"girl-":"boy-")+"read",k=B.kid,d=B.dog,L=CHL||chLight();
+ const ch=(n,b)=>`<image href="${chHref(n)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMax meet" filter="url(#dcA)" pointer-events="none"/>`;
+ const keep=sc.scrollLeft;sc.innerHTML=`<svg id="decsvg" viewBox="0 0 ${B.w} ${B.h}" width="${Math.round(B.w*z)}" height="${Math.round(B.h*z)}"><defs><filter id="dcA" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${L}"/></filter><filter id="dcASh" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<image href="${B.src}" width="${B.w}" height="${B.h}" pointer-events="none"/><line class="dec-hz" x1="0" x2="${B.w}" y1="${DHOR}" y2="${DHOR}"/>
+<g>${dLayer(0,"dcA")}${dLayer(1,"dcA")}</g>${ch(kn,k)}${ch("dog-sit",d)}
+${DSEL>=0&&S.decor[DSEL]?(b=>`<rect class="dec-sel" x="${b.x-6}" y="${b.y-6}" width="${b.w+12}" height="${b.h+12}" rx="14"/>`)(dBox(S.decor[DSEL])):""}</svg>`;
+ sc.scrollLeft=keep;sc.querySelectorAll(".ditem").forEach(e=>{e.style.touchAction="none";e.addEventListener("pointerdown",decorGrab)})}
+function decorTray(){const t=document.getElementById("dectray");if(!t)return;const placed=new Set(S.decor.map(o=>o.k)),left=S.dOwn.filter(k=>DECOR[k]&&!placed.has(k)),sel=S.decor[DSEL];
+ t.innerHTML=(sel?`<button class="ghost dec-away" onclick="decorAway()" aria-label="Put the ${DECOR[sel.k][0]} away">↩ Put away</button>`:"")+
+ (left.length?left.map(k=>`<button class="dec-th" onclick="decorAdd('${k}')" aria-label="${DECOR[k][0]}"><img src="art/decor/${k}.webp" alt=""><small>${DECOR[k][0]}</small></button>`).join("")
+  :`<span class="dec-none">${S.dOwn.length?"Everything is in your camp!":"Buy decorations in the Safari Market."}</span><button class="btn" onclick="decorClose();go('shop')">Safari Market</button>`)}
+function decorCenter(x){const sc=document.getElementById("decsc");if(sc)sc.scrollLeft=Math.max(0,x*decorSize()-sc.clientWidth/2)}
+/* a new decoration goes in the middle of what is on screen: on the grass, or up in the sky */
+function decorAdd(k,first){const sc=document.getElementById("decsc"),z=decorSize(),B=CHBG;let cx=B.fire[0];
+ if(sc&&!first)cx=(sc.scrollLeft+sc.clientWidth/2)/z;if(first)cx=Math.min(B.w-120,Math.max(120,B.fire[0]+(S.decor.length%2?-260:260)));
+ const sky=DECOR[k][3];S.decor.push({k,x:Math.round(cx),y:sky?200+Math.round(Math.random()*90):660});DSEL=S.decor.length-1;save();sfx.ok();talk(DECOR[k][0]);decorDraw();decorTray();if(first)decorCenter(cx)}
+function decorAway(){if(DSEL<0)return;const o=S.decor.splice(DSEL,1)[0];DSEL=-1;save();sfx.click();if(o)talk(DECOR[o.k][0]+" put away");decorDraw();decorTray()}
+function decorGrab(e){e.preventDefault();e.stopPropagation();const i=+e.target.dataset.i,o=S.decor[i];if(!o)return;const svg=document.getElementById("decsvg"),sc=document.getElementById("decsc");
+ const pt=ev=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m);return p};
+ const p0=pt(e),ox=o.x,oy=o.y,sky=DECOR[o.k][3];let moved=0,auto=0,lastE=e;DSEL=i;decorTray();
+ const mv=ev=>{lastE=ev;const p=pt(ev),dx=p.x-p0.x,dy=p.y-p0.y;if(!moved&&Math.hypot(dx,dy)<6)return;moved=1;
+  o.x=Math.round(Math.max(20,Math.min(CHBG.w-20,ox+dx)));o.y=Math.round(sky?Math.max(60,Math.min(560,oy+dy)):Math.max(DHOR+10,Math.min(CHBG.h+30,oy+dy)));
+  const b=dBox(o),im=svg.querySelector(`.ditem[data-i="${i}"]`);if(im){im.setAttribute("x",b.x);im.setAttribute("y",b.y);im.setAttribute("width",b.w);im.setAttribute("height",b.h);const sh=im.previousElementSibling;
+   if(sh&&sh.classList.contains("dshadow")){sh.setAttribute("cx",o.x);sh.setAttribute("cy",o.y-b.h*.03);sh.setAttribute("rx",b.w*.38);sh.setAttribute("ry",Math.max(5,b.h*.05))}}
+  const r=sc.getBoundingClientRect(),edge=ev.clientX<r.left+50?-1:ev.clientX>r.right-50?1:0;
+  if(edge&&!auto)auto=setInterval(()=>{const r2=sc.getBoundingClientRect(),ed=lastE.clientX<r2.left+50?-1:lastE.clientX>r2.right-50?1:0;if(!ed){clearInterval(auto);auto=0;return}sc.scrollLeft+=ed*12;mv(lastE)},30)};
+ const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);clearInterval(auto);if(!moved)talk(DECOR[o.k][0]);else sfx.click();save();decorDraw()};
+ addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);decorDraw()}
+addEventListener("resize",()=>{if(document.getElementById("dec"))decorDraw()});
+
+/* ===== Painted backgrounds behind the Trail, Games, Stories and Pet care screens ===== */
+const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories",care:"care",shop:"games",set:"stories",awards:"trail",quizzes:"stories",athome:"stories"};
+{const r0=render;render=function(){const out=r0.apply(this,arguments);try{const b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";const c=document.body.classList;
+ ["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b)}catch(e){}return out}}
+/* Pet care: Biscuit stands in his painted yard (the whole screen), the care buttons float above him like on the campfire screen */
+{const care0=care;const PCC=["#d96a3b","#4f97c2","#6f9c47","#8b6597","#f2a634","#e0457a"];
+care=function(){if(!(window.CHR&&CHR["dog-sit"]))return care0.apply(this,arguments);const p=pcGet();
+ const meter=([k,ic,lb])=>`<div class="pcb" aria-label="${lb}"><span>${RTA("care/"+({clean:"bath",fun:"happy"}[k]||k),"rtb")}<b>${lb}</b></span><div class="bar"><i style="width:${Math.round(p[k])}%;background:${p[k]<35?"linear-gradient(90deg,#e0453a,#ff7a1a)":"linear-gradient(90deg,#22b573,#7ed957)"}"></i></div></div>`;
+ app(bar(1)+`<div class="pcsc" id="pcsc"><div class="pcmeters">${PCN.map(meter).join("")}</div>
+<div class="pcfl">${PCA.map((a,i)=>`<button class="pcfb" style="--c:${PCC[i%6]};--d:${(i*.45%2.6).toFixed(2)}s" onclick="pcDo(${i})" aria-label="${a[2]}${a[3]?", "+a[3]+" mangoes":", free"}"><span class="pcfi">${RTA("care/"+a[0],"pci")}</span><b>${a[2]}</b><small>${a[3]?a[3]+" 🥭":"Free"}</small></button>`).join("")}</div>
+<div class="say pcsay" id="pcs">${pcMood()}</div>${pcPaint()}</div><div class="card" id="pck" style="text-align:center"></div>`);pcKind()}}
+/* one look only in the painted version: no day / night / sunset switch, and only the painted moon (Word of the day sits on it) */
+{const r1=render;render=function(){if(S&&S.theme!="night")S.theme="night";return r1.apply(this,arguments)}}
+{const cm=campMoon;campMoon=function(){cm.apply(this,arguments);const mb=document.getElementById("moonb");if(mb&&document.getElementById("bgmoon"))mb.style.display=mb.classList.contains("onpaint")?"":"none"}}
+/* painted Biscuit everywhere: he shows his talking picture while he speaks, and jumps for joy when the explorer does well */
+setInterval(()=>{let sp=false;try{sp=speechSynthesis.speaking}catch(x){}document.querySelectorAll("image.dogsit").forEach(e=>{const yay=e.closest(".dog-party,.dog-yay");
+ const want=yay?"biscuit/celebrate":sp&&e.closest(".mini,.lgdog,#tour")?"dog-talk":"dog-sit";if(e.dataset.want!=want){e.dataset.want=want;e.setAttribute("href",want.includes("/")?"art/"+want+".webp":chHref(want))}})},250);
+try{if(scr!="lesson")render()}catch(e){}
+</script>
+<style>
+/* ===== Watercolour palette: everything on the painted screens takes its colours from Tiffany's paintings ===== */
+:root{--pp:#fdf6e7;--pp2:#f4e6c6;--pline:#e2cb9f;--ink:#3d2b1f;--ink2:#6b5440;--terra:#d96a3b;--terraD:#a84a26;--sav:#6f9c47;--savD:#4c7430;--skyb:#4f97c2;--skybD:#336f96;--mango:#f2a634;--mangoD:#c27a12;--plum:#8b6597;--plumD:#654472}
+body.pbg{background:#e9dcbc!important;color:var(--ink)!important}
+body.pbg::before{content:"";position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center 30%;pointer-events:none}
+body.pbg::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(253,246,231,.55),rgba(253,246,231,.1) 30%,rgba(253,246,231,0) 60%,rgba(61,43,31,.12))}
+body.pbg-trail::before{background-image:url(art/bg-trail.webp)}body.pbg-games::before{background-image:url(art/bg-games.webp)}
+body.pbg-stories::before{background-image:url(art/bg-stories.webp)}body.pbg-care::before{background-image:url(art/bg-care.webp)}
+body.pbg #app{color:var(--ink)}
+body.pbg .top{background:rgba(253,246,231,.88);border-radius:20px;padding:6px 8px;box-shadow:0 3px 0 rgba(160,120,70,.25);backdrop-filter:blur(4px)}
+body.pbg h2{display:inline-block;color:var(--ink)!important;background:rgba(253,246,231,.92);padding:6px 18px;border-radius:999px;box-shadow:0 3px 0 var(--pline);text-shadow:none!important}
+body.pbg #app>p,body.pbg .lgsub,body.pbg #app>div>p:not(.card p){color:var(--ink)!important;background:rgba(253,246,231,.85);padding:8px 14px;border-radius:16px;display:inline-block;text-shadow:none!important}
+body.pbg .ghost{background:var(--pp)!important;color:var(--ink)!important;border:2px solid var(--pline)!important;box-shadow:0 3px 0 var(--pline)!important}
+body.pbg .ghost.on,body.pbg .bk-tabs .on{background:var(--mango)!important;color:#3b2408!important;border-color:var(--mangoD)!important;box-shadow:0 3px 0 var(--mangoD)!important}
+body.pbg .btn{background:linear-gradient(180deg,#e9824f,var(--terra))!important;color:#fff!important;border:0!important;box-shadow:0 4px 0 var(--terraD)!important;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+body.pbg .coin{background:var(--pp2)!important;color:var(--ink)!important}
+body.pbg .card,body.pbg .cgcard,body.pbg .pcb,body.pbg .map{background:rgba(253,246,231,.95)!important;border:3px solid var(--pline)!important;box-shadow:0 5px 0 rgba(176,140,90,.45)!important;color:var(--ink)!important;border-radius:22px!important}
+body.pbg .cgcard b,body.pbg .card b,body.pbg .cgcard h3{color:var(--ink)!important}
+body.pbg .cgcard:nth-child(4n+1){border-top:8px solid var(--terra)!important}body.pbg .cgcard:nth-child(4n+2){border-top:8px solid var(--skyb)!important}
+body.pbg .cgcard:nth-child(4n+3){border-top:8px solid var(--mango)!important}body.pbg .cgcard:nth-child(4n){border-top:8px solid var(--sav)!important}
+/* Pet care buttons: four warm paint colours instead of all pink */
+body.pbg .pcbtn{border:0!important;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+body.pbg .pcbtn:nth-child(4n+1){background:var(--terra)!important;box-shadow:0 5px 0 var(--terraD)!important}
+body.pbg .pcbtn:nth-child(4n+2){background:var(--skyb)!important;box-shadow:0 5px 0 var(--skybD)!important}
+body.pbg .pcbtn:nth-child(4n+3){background:var(--sav)!important;box-shadow:0 5px 0 var(--savD)!important}
+body.pbg .pcbtn:nth-child(4n){background:var(--plum)!important;box-shadow:0 5px 0 var(--plumD)!important}
+body.pbg .bar{background:var(--pp2)!important}
+
+/* ===== Safari Market ===== */
+.mk-top{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin:6px 0 10px}
+.mk-dec{flex:1 1 260px;display:flex!important;align-items:center;gap:14px;font-size:26px!important;min-height:110px;border-radius:26px!important;background:linear-gradient(180deg,#86b85a,var(--sav))!important;box-shadow:0 6px 0 var(--savD)!important;animation:mkBob 2.6s ease-in-out infinite}
+.mk-dec img{height:90px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+@keyframes mkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mk-side{flex:1 1 260px;background:rgba(253,246,231,.95);border:3px solid var(--pline);border-radius:22px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.mk-side .btn img,.mk-side .btn svg{height:28px;vertical-align:middle}.mk-bis{margin:0;font-size:18px}
+.mk-msg{min-height:0;font-size:18px;font-weight:700;color:var(--terraD)}
+.mk-tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.mk-tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:96px;padding:6px 4px;border-radius:20px;border:3px solid var(--pline);background:rgba(253,246,231,.92);cursor:pointer;color:var(--ink);font-size:16px;box-shadow:0 4px 0 var(--pline)}
+.mk-tab img{height:56px;object-fit:contain}.mk-tab.on{background:var(--mango);border-color:var(--mangoD);box-shadow:0 4px 0 var(--mangoD);transform:translateY(-2px)}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:30px}
+.mk-item{background:rgba(253,246,231,.96);border:3px solid var(--pline);border-radius:22px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--ink);box-shadow:0 5px 0 rgba(176,140,90,.45)}
+.mk-item.own{border-color:var(--sav);box-shadow:0 5px 0 var(--savD)}
+.mk-pic{border:0;background:radial-gradient(circle at 50% 60%,#fff,rgba(255,255,255,0) 70%);height:118px;width:100%;cursor:pointer;padding:0}
+.mk-pic img{max-height:112px;max-width:100%;object-fit:contain;transition:transform .2s}.mk-pic:hover img{transform:scale(1.06) rotate(-2deg)}
+.mk-item b{font-size:17px}.mk-item .btn,.mk-item .ghost{font-size:16px;padding:8px 12px;min-height:48px}
+
+/* ===== Decorate my camp ===== */
+#dec{position:fixed;inset:0;z-index:9000;background:#1a395e;display:flex;flex-direction:column;color:var(--ink)}
+.dec-top{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--pp);box-shadow:0 3px 0 var(--pline);z-index:1}
+.dec-top b{font-size:22px}.dec-hint{flex:1;opacity:.75;font-size:16px}.dec-done{font-size:22px!important;min-height:56px;background:linear-gradient(180deg,#86b85a,var(--sav))!important;box-shadow:0 4px 0 var(--savD)!important;color:#fff!important;border:0!important}
+.dec-sc{flex:1;overflow:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.dec-sc svg{display:block}.ditem{cursor:grab}.ditem:active{cursor:grabbing}.dshadow{opacity:.4}
+.dec-hz{stroke:rgba(255,255,255,.35);stroke-width:3;stroke-dasharray:14 12}
+.dec-sel{fill:none;stroke:#ffd45a;stroke-width:6;stroke-dasharray:18 10;pointer-events:none;animation:decAnt 1s linear infinite}
+@keyframes decAnt{to{stroke-dashoffset:-28}}
+.dec-tray{display:flex;gap:10px;align-items:center;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--pp);box-shadow:0 -3px 0 var(--pline);min-height:96px}
+.dec-th{flex:0 0 auto;width:96px;height:96px;border-radius:18px;border:3px solid var(--pline);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px;color:var(--ink)}
+.dec-th img{max-height:62px;max-width:84px;object-fit:contain}.dec-th small{font-size:12px;line-height:1.1}
+.dec-away{flex:0 0 auto;font-size:18px!important;min-height:64px;background:#fff2e6!important;border:3px solid var(--terra)!important;color:var(--terraD)!important}
+.dec-none{font-size:18px;color:var(--ink2)}
+#sc.camp .decor .ditem{pointer-events:none}.dshadow{opacity:.4}
+@media (prefers-reduced-motion:reduce){.mk-dec,.dec-sel{animation:none}}
+
+/* lessons: Tiffany's colours, the trail painting softly behind the lesson card */
+body:has(#app .lsn){background:#e9dcbc!important}
+body:has(#app .lsn)::before{content:"";position:fixed;inset:0;z-index:-1;background:url(art/bg-trail.webp) center 30%/cover;opacity:.9;pointer-events:none}
+#app .lsn{background:rgba(253,246,231,.97)!important;border:4px solid var(--pline)!important;box-shadow:0 6px 0 rgba(176,140,90,.45)!important;color:var(--ink)}
+#app .lsn .opt{background:#fffaf0!important;border:4px solid var(--pline)!important;box-shadow:0 6px 0 #d8bf8e!important;border-radius:24px!important}
+#app .lsn .opt:nth-child(3n+1):hover{border-color:var(--terra)!important}#app .lsn .opt:nth-child(3n+2):hover{border-color:var(--skyb)!important}#app .lsn .opt:nth-child(3n):hover{border-color:var(--sav)!important}
+#app .lsn .ghost{background:var(--pp)!important;color:var(--ink)!important;border:2px solid var(--pline)!important;box-shadow:0 3px 0 var(--pline)!important}
+#app .lsn .lbar{background:var(--pp2)!important}
+#app .lsn .big{background:radial-gradient(circle,#fff 55%,#fbe3c4 56%)!important}
+
+/* Pet care: Biscuit stands in his own painted yard (with his kennel), lit like the painting, with a soft shadow under him */
+#app .pcp{background:url(art/bg-care.webp) center 72%/cover!important;height:300px!important;width:min(100%,440px)!important;justify-content:flex-start!important;padding-left:12%;box-sizing:border-box;border:4px solid var(--pline);box-shadow:0 5px 0 rgba(176,140,90,.45)}
+#app .pcp::after{content:"";position:absolute;left:12%;width:44%;bottom:9%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.38),rgba(60,35,15,0));pointer-events:none;z-index:0}
+#app .pcp #pcpose{position:relative;z-index:1;max-height:76%!important;max-width:58%!important;margin-bottom:10%!important;filter:saturate(.96) drop-shadow(0 2px 2px rgba(60,35,15,.18))}
+#app .pcp #pcprop{z-index:2;left:auto;right:4%;bottom:8%}
+#app .pcp #pcpt{z-index:3}
+
+body.pbg .pcd{flex:0 1 360px!important}
+body.pbg .pcd .say,body.pbg .pcw .say{background:var(--pp)!important;border:3px solid var(--mango)!important;color:var(--ink)!important}
+
+/* ===== Pet care in the painted yard ===== */
+body.pbg-care h2{display:none}
+.pcsc{position:relative;height:max(540px,calc(100vh - 86px));height:max(540px,calc(100dvh - 86px));display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
+.pcmeters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pcsc .pcb{background:rgba(253,246,231,.93)!important;border:2px solid var(--pline)!important;border-radius:999px!important;padding:4px 12px 6px!important;min-width:120px;box-shadow:0 3px 0 rgba(176,140,90,.4)!important}
+.pcsc .pcb span{display:flex;align-items:center;gap:6px;font-size:15px}.pcsc .pcb .rtb{height:22px;width:22px}.pcsc .pcb .bar{height:10px!important;margin-top:2px;background:#efe2c4!important}
+.pcfl{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 22px;max-width:760px}
+.pcfb{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:104px;padding:0;color:var(--ink);animation:pcBob 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.pcfi{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffdf6,#f6e9cc);border:5px solid var(--c);box-shadow:0 5px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .15s}
+.pcfi .pci,.pcfi img{width:62px;height:62px;object-fit:contain}
+.pcfb b{margin-top:-10px;background:var(--c);color:#fff;font-size:14px;line-height:1.1;padding:3px 9px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2);text-shadow:0 1px 0 rgba(0,0,0,.2);max-width:110px}
+.pcfb small{font-size:12px;font-weight:700;background:rgba(253,246,231,.9);border-radius:999px;padding:1px 7px;margin-top:3px}
+.pcfb:hover .pcfi,.pcfb:focus-visible .pcfi{transform:scale(1.08)}
+@keyframes pcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pcsc .pcsay{max-width:min(520px,92%);background:rgba(253,246,231,.95)!important;border:3px solid var(--mango)!important;color:var(--ink)!important;border-radius:20px;padding:8px 14px;font-size:18px;text-align:center}
+#app .pcsc .pcp{position:absolute!important;left:50%;bottom:2%;transform:translateX(-62%);width:min(46vw,300px)!important;height:min(40vh,330px)!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;justify-content:center!important;margin:0}
+#app .pcsc .pcp::after{left:18%;width:64%;bottom:3%;height:9%}
+#app .pcsc .pcp #pcpose{max-height:100%!important;max-width:100%!important;margin-bottom:4%!important}
+#app .pcsc .pcp #pcprop{right:-30%;bottom:4%;width:42%}
+@media(max-width:600px){.pcfl{gap:8px 10px}.pcfb{width:96px}.pcfi{width:72px;height:72px}.pcfi .pci,.pcfi img{width:50px;height:50px}.pcsc .pcb{min-width:0;padding:3px 9px 5px!important}.pcsc .pcb b{display:none}#app .pcsc .pcp{width:min(56vw,260px)!important;height:min(34vh,300px)!important}}
+@media (prefers-reduced-motion:reduce){.pcfb{animation:none}}
+body.pbg-care::before{background-position:62% 34%}
+.pcsc .pcsay{flex:0 0 auto!important;height:auto!important;min-height:0!important;width:auto!important;display:block!important;position:relative;z-index:1}
+#app .pcsc .pcp{z-index:2;position:relative!important;left:auto;bottom:auto;transform:translateX(-14%);flex:1 1 0;min-height:170px;height:auto!important;max-height:340px;width:min(70vw,320px)!important;display:flex!important;align-items:flex-end!important;margin-bottom:2vh}
+#app .pcsc .pcp #pcpose{height:100%;width:auto}
+/* the floating words (Crunch! Nom nom!) appear beside Biscuit, never on him */
+#app .pcsc #pcpt{position:absolute;inset:0;pointer-events:none}
+#app .pcsc #pcpt span:nth-child(odd){left:auto!important;right:calc(100% - 4%)!important;white-space:nowrap}
+#app .pcsc #pcpt span:nth-child(even){left:calc(100% - 10%)!important;white-space:nowrap}
+@media(max-width:600px){#app .pcsc #pcpt span:nth-child(odd){right:auto!important;left:calc(100% - 14%)!important}}
+#app .pcsc .pcp{margin-top:6px}
+
+body.pbg h3,body.pbg .bsec>b,body.pbg #app>b{display:inline-block;color:var(--ink)!important;background:rgba(253,246,231,.92);padding:4px 14px;border-radius:999px;box-shadow:0 2px 0 var(--pline);text-shadow:none!important}
+body.pbg #app small{text-shadow:none}
+</style>
 
 </body></html>
