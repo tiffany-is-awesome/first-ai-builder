@@ -4559,6 +4559,8 @@ const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories"
   .replace(/<g opacity="\.8" [\s\S]*?<\/g>/g,"").replace(/<path d="M[^"]*q6-7 12 0q6-7 12 0"[^>]*\/>/g,"")
   .replace(/<path d="M[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+Z" fill="[^"]+" opacity="\.(75|45)"\/>/g,"").replace(/<path d="M[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+Z" fill="#fff" opacity="\.9"\/>/g,"");
  r.svg=v}}catch(e){}return r}}
+/* the word "dog" in lessons is painted Biscuit */
+try{if(window.CHR&&ART&&ART.dog)Object.defineProperty(ART,"dog",{get(){return `<svg class="pv" viewBox="0 0 100 100" aria-hidden="true"><image data-ch="dog-front" href="${chHref("dog-front")}" x="8" y="4" width="84" height="92" preserveAspectRatio="xMidYMid meet"/></svg>`},configurable:true})}catch(e){}
 /* the lesson's big "listen" picture is painted, and labels on the painted screens drop their leading emoji (pictures do that job now) */
 (function(){const BIG=[["\u{1F442}","icons/listen"],["\u{1F4D6}","book-open"],["\u{1F3B5}","icons/music"]],EP=/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\u{1F3FB}-\u{1F3FF})+\s+(?=\S)/u;
  const run=()=>{document.querySelectorAll("#app .lsn .big").forEach(b=>{if(b.querySelector("img.bigi"))return;const t=b.textContent.trim();const m=BIG.find(([e])=>t.endsWith(e));if(m&&t.length<=4){b.innerHTML=`<img class="bigi" src="art/${m[1]}.webp" alt="">`}});
@@ -4808,6 +4810,10 @@ body.pbg .cgsc{background:rgba(255,250,240,.92)!important;color:#2e1d0e!importan
 /* badges not earned yet are grey (in colour once earned) */
 .bimg.lk img,.rta.lk,body.pbg .bimg.lk img{opacity:.8!important;filter:grayscale(1) brightness(1.06)!important}
 body.pbg .cgbd:not(.on) span img{opacity:.8!important;filter:grayscale(1) brightness(1.06)!important}
+
+body.pbg .say{border:0!important;background:rgba(255,250,240,.97)!important;box-shadow:0 4px 14px rgba(60,40,20,.14)!important;color:#2e1d0e!important}
+body.pbg .bk-book{box-shadow:0 14px 40px rgba(60,40,20,.25)!important}
+body.pbg .bk-tag{background:rgba(255,250,240,.92)!important;color:#2e1d0e!important;border:0!important}
 </style>
 
 </body></html>
