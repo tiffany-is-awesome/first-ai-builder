@@ -1183,7 +1183,7 @@ return `<g class="dog${DOGZ?" zz":""}${tr?" trot":""}" onclick="chat()" filter="
 /* ---- Biscuit and the explorer are Tiffany's paintings everywhere (the drawn versions stay only as a fallback) ---- */
 const PAINTED=()=>!!(window.CHR&&CHR["dog-sit"]&&typeof chHref=="function");
 const pImg=(n,x,y,w,h,cls)=>`<image ${cls?`class="${cls}" `:""}data-ch="${n}" href="${n.includes("/")?"art/"+n+".webp":chHref(n)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
-const dogG=tr=>{if(!PAINTED())return dogGV(tr);return `<g class="dog dogp" onclick="chat()">${DOGZ?pImg("biscuit/sleep",-50,-62,100,72):pImg("dog-sit",-40,-104,80,114,"dogsit")}</g>`};
+const dogG=tr=>{if(!PAINTED())return dogGV(tr);return `<g class="dog dogp" onclick="chat()">${DOGZ?pImg("dog-sleep",-50,-62,100,72):pImg("dog-sit",-40,-104,80,114,"dogsit")}</g>`};
 const DSP={trot:"dog-walk",run:"dog-walk",walk:"dog-walk",eat:"dog-eat"};
 const dogS=(pose,carry)=>{if(!PAINTED())return dogSV(pose,carry);const n=DSP[pose]||"dog-side";return `<g class="dog dogp" onclick="chat()">${pImg(n,-66,-112,132,116)}</g>`};
 const kidWalk=()=>{if(!PAINTED())return kidWalkV();return pImg((S.girl?"girl-":"boy-")+"walk",-34,-116,68,120)};
@@ -4177,6 +4177,9 @@ function chMake(n,k){if(CHC[k]===0)return;CHC[k]=0;const im=new Image();im.onloa
  const d=x.getImageData(0,0,c.width,c.height),p=d.data,dog=n.startsWith("dog");
  const L=(r,g,b)=>r*.299+g*.587+b*.114,mk=(base,hex,mix)=>{const t=chHex(hex).map(v=>v*(1-mix)+255*mix);return {t,l:L(...base)}};
  const SKN=dog?null:mk(CHB.skin,S.skin,.04),SHT=dog?null:mk(CHB.shirt,S.shirt,.3),FUR=dog?mk(CHB.fur,S.fur,.06):null;
+ /* Biscuit is the same colour in every picture: each picture's own average fur brightness maps to the chosen fur colour */
+ if(FUR){let t=0,c=0;for(let i=0;i<p.length;i+=16){if(p[i+3]<8)continue;const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),df=mx-mn||1e-6,v=mx/255,sa=mx?df/mx:0;
+  let h=mx==r?((g-b)/df)%6:mx==g?(b-r)/df+2:(r-g)/df+4;h*=60;if(h<0)h+=360;if(h>=18&&h<=42&&sa>.25&&v>.35){t+=L(r,g,b);c++}}if(c>50)FUR.l=t/c*1.02}
  for(let i=0;i<p.length;i+=4){if(p[i+3]<8)continue;const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),df=mx-mn||1e-6,v=mx/255,sa=mx?df/mx:0;
   let h=mx==r?((g-b)/df)%6:mx==g?(b-r)/df+2:(r-g)/df+4;h*=60;if(h<0)h+=360;let T=null;
   if(dog){if(h>=18&&h<=42&&sa>.25&&v>.35)T=FUR}
@@ -4577,7 +4580,7 @@ care=function(){if(!(window.CHR&&CHR["dog-sit"]))return care0.apply(this,argumen
 {const cm=campMoon;campMoon=function(){cm.apply(this,arguments);const mb=document.getElementById("moonb");if(mb&&document.getElementById("bgmoon"))mb.style.display=mb.classList.contains("onpaint")?"":"none"}}
 /* painted Biscuit everywhere: he shows his talking picture while he speaks, and jumps for joy when the explorer does well */
 setInterval(()=>{let sp=false;try{sp=speechSynthesis.speaking}catch(x){}document.querySelectorAll("image.dogsit").forEach(e=>{const yay=e.closest(".dog-party,.dog-yay");
- const want=yay?"biscuit/celebrate":sp&&e.closest(".mini,.lgdog,#tour")?"dog-talk":"dog-sit";if(e.dataset.want!=want){e.dataset.want=want;e.setAttribute("href",want.includes("/")?"art/"+want+".webp":chHref(want))}})},250);
+ const want=yay?"dog-celebrate":sp&&e.closest(".mini,.lgdog,#tour")?"dog-talk":"dog-sit";if(e.dataset.want!=want){e.dataset.want=want;e.setAttribute("href",want.includes("/")?"art/"+want+".webp":chHref(want))}})},250);
 try{if(scr!="lesson")render()}catch(e){}
 </script>
 <style>
@@ -4788,6 +4791,23 @@ body.pbg #app .map{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,
 body.pbg #app .map .msv{filter:url(#wcEdge) sepia(.22) saturate(1.05) brightness(.98)!important}
 body.pbg #mpmsg{display:none!important}
 body.pbg #mpmsg+p{font-size:14px}
+
+/* ===== Games: the camp painting is the welcome, not a dark box ===== */
+body.pbg .cghero{background:none!important;box-shadow:none!important;border:0!important;color:#2e1d0e!important;padding:6px 0 0!important}
+body.pbg .cghero::before,body.pbg .cghero::after{display:none!important}
+body.pbg .cghero h2{color:#2e1d0e!important}
+body.pbg .cghero p{display:table;margin:6px auto!important;background:rgba(255,250,240,.88);color:#2e1d0e!important;padding:6px 16px;border-radius:999px;max-width:640px}
+body.pbg .cghero .cghs img{filter:drop-shadow(0 4px 8px rgba(60,40,20,.25))}
+body.pbg .cgbb{background:rgba(255,250,240,.86)!important;border:0!important;box-shadow:none!important;border-radius:28px!important}
+body.pbg .cgbd{color:#3d2b1f!important;opacity:1!important}
+body.pbg .cgbd span{background:none!important;filter:none!important;box-shadow:none!important}
+body.pbg .cgbd:not(.on) span img{opacity:.85;filter:saturate(.9) brightness(1.03)}
+body.pbg .cgbd.on span{background:radial-gradient(#fff3c4,rgba(255,200,61,.6))!important;box-shadow:0 0 14px rgba(255,200,61,.8)!important}
+body.pbg .cgsc{background:rgba(255,250,240,.92)!important;color:#2e1d0e!important;border:0!important}
+
+/* badges not earned yet are grey (in colour once earned) */
+.bimg.lk img,.rta.lk,body.pbg .bimg.lk img{opacity:.8!important;filter:grayscale(1) brightness(1.06)!important}
+body.pbg .cgbd:not(.on) span img{opacity:.8!important;filter:grayscale(1) brightness(1.06)!important}
 </style>
 
 </body></html>
