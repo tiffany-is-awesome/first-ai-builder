@@ -41,7 +41,7 @@
 #pcpt{position:absolute;inset:0;pointer-events:none}#pcpt span{position:absolute;font:700 18px Fredoka,'Baloo 2',sans-serif;color:#b3202a;background:#fffaf0;border-radius:14px;padding:3px 10px;box-shadow:0 2px 0 rgba(0,0,0,.12);animation:pcup 1.6s ease forwards}
 @keyframes pcup{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.pcbo,#pcpt span{animation:none}}
-</style></head><body>
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wcEdge" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>/* ReadTrail 2 styles (kept separate from the page viewer's own block above) */
 .sgh{margin-top:8px;background:linear-gradient(160deg,#0f2552,#1d4a7a)}
@@ -4550,6 +4550,17 @@ function yardFit(){const s=document.getElementById("yardsvg");if(!s)return;const
 const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories",care:"care",shop:"games",set:"stories",awards:"trail",quizzes:"stories",athome:"stories"};
 {const r0=render;render=function(){if(scr=="camp"){scr="shop";setTimeout(()=>decorOpen(),0)}const out=r0.apply(this,arguments);try{const b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";const c=document.body.classList;
  ["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b)}catch(e){}return out}}
+/* the Reading Trail map: the painted trail shows through as its sky; the drawn ground gets a soft watercolour edge */
+{const ms0=mapSVG;mapSVG=function(W){const r=ms0.apply(this,arguments);try{if(document.body&&document.documentElement.dataset.look!="classic"){let v=r.svg;
+ v=v.replace(/<rect width="[\d.]+" height="[\d.]+" fill="url\(#mS\)"\/>/,"").replace(/<rect width="[\d.]+" height="[\d.]+" fill="url\(#gTop\)"\/>/,"")
+  .replace(/<g opacity="\.8" [\s\S]*?<\/g>/g,"").replace(/<path d="M[^"]*q6-7 12 0q6-7 12 0"[^>]*\/>/g,"")
+  .replace(/<path d="M[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+Z" fill="[^"]+" opacity="\.(75|45)"\/>/g,"").replace(/<path d="M[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+L[\d.-]+ [\d.-]+Z" fill="#fff" opacity="\.9"\/>/g,"");
+ r.svg=v}}catch(e){}return r}}
+/* the lesson's big "listen" picture is painted, and labels on the painted screens drop their leading emoji (pictures do that job now) */
+(function(){const BIG=[["\u{1F442}","icons/listen"],["\u{1F4D6}","book-open"],["\u{1F3B5}","icons/music"]],EP=/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\u{1F3FB}-\u{1F3FF})+\s+(?=\S)/u;
+ const run=()=>{document.querySelectorAll("#app .lsn .big").forEach(b=>{if(b.querySelector("img.bigi"))return;const t=b.textContent.trim();const m=BIG.find(([e])=>t.endsWith(e));if(m&&t.length<=4){b.innerHTML=`<img class="bigi" src="art/${m[1]}.webp" alt="">`}});
+  if(!document.body.classList.contains("pbg"))return;document.querySelectorAll("body.pbg #app h2, body.pbg #app .chips button, body.pbg #app .bk-tabs button, body.pbg #app .tabs button").forEach(el=>{for(const n of el.childNodes){if(n.nodeType==3&&EP.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(EP,"");break}if(n.nodeType==3&&n.nodeValue.trim())break}})};
+ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})}).observe(document.body,{childList:true,subtree:true});run()})();
 /* mangoes: the painted mango instead of the emoji, everywhere text shows a price or a count */
 (function(){const M="\u{1F96D}",fix=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes(M)&&!n.parentElement.closest("script,style,textarea,title,option")?1:2});const L=[];while(w.nextNode())L.push(w.currentNode);
  for(const n of L){const parts=n.nodeValue.split(M),f=document.createDocumentFragment();parts.forEach((t,i)=>{if(t)f.appendChild(document.createTextNode(t));if(i<parts.length-1){const im=document.createElement("img");im.src="art/icons/mango.webp";im.alt="mangoes";im.className="mgi";f.appendChild(im)}});n.replaceWith(f)}};
@@ -4743,6 +4754,40 @@ img.mgi{height:1.15em;width:auto;vertical-align:-.22em;margin:0 .08em;filter:dro
 body.pbg #app>*:not(.yardbg):not(.top){animation:rtIn .38s ease-out both}
 body.pbg #app>*:nth-child(3){animation-delay:.05s}body.pbg #app>*:nth-child(4){animation-delay:.1s}body.pbg #app>*:nth-child(5){animation-delay:.15s}body.pbg #app>*:nth-child(n+6){animation-delay:.2s}
 @media (prefers-reduced-motion:reduce){body.pbg #app>*{animation:none!important}}
+
+/* ===== Lessons: no big paper sheet; the lesson sits in the trail painting ===== */
+#app .lsn{background:none!important;box-shadow:none!important;border:0!important;max-width:920px;margin:0 auto}
+#app .lsn .lh{background:rgba(255,250,240,.9);border-radius:999px;padding:6px 8px;box-shadow:0 2px 10px rgba(60,40,20,.12)}
+#app .lsn .lbar{background:#f1e3c5!important;height:14px!important;border-radius:999px}
+#app .lsn .lbar i{background:linear-gradient(90deg,#6fb83f,#9bd35a)!important;border-radius:999px}
+#app .lsn .stg .row svg{width:clamp(96px,16vw,150px)!important;height:auto!important}
+#app .lsn .say{background:rgba(255,250,240,.96)!important;border:0!important;box-shadow:0 4px 14px rgba(60,40,20,.14)!important}
+#app .lsn .qt{display:table;margin:10px auto!important;background:rgba(255,250,240,.9);padding:6px 18px;border-radius:999px;font-size:clamp(22px,3vw,30px)!important;color:#2e1d0e}
+#app .lsn .big{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;padding:0!important}
+#app .lsn .big img.bigi{width:clamp(110px,16vw,150px);height:auto;display:block;filter:drop-shadow(0 6px 12px rgba(60,40,20,.25))}
+#app .lsn .big:has(img.bigi){animation:bigBreath 2.8s ease-in-out infinite}
+@keyframes bigBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#app .lsn .opt{background:#fffaf0!important;border-radius:28px!important;min-width:clamp(96px,26vw,170px)!important;min-height:clamp(96px,26vw,170px)!important;transition:transform .15s}
+#app .lsn .opt:hover{transform:translateY(-3px)}
+#app .lsn .opt svg,#app .lsn .opt img{width:78%!important;height:78%!important}
+@media (prefers-reduced-motion:reduce){#app .lsn .big{animation:none!important}}
+/* ===== Little Games: painted tiles in soft paint colours, no white borders ===== */
+body.pbg .lgt{border:0!important;background:color-mix(in srgb,var(--c) 82%,#fff8ea)!important;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#000)!important;border-radius:30px!important}
+body.pbg .lgt .lgem{background:rgba(255,250,240,.95)!important;border:0!important;box-shadow:0 3px 10px rgba(0,0,0,.15)!important}
+body.pbg .lgh h2{font-size:clamp(28px,4vw,38px)!important}
+
+body:has(#app .lsn)::after{display:none!important}
+#app .lsn .opts.pics{gap:clamp(10px,2vw,18px)!important}
+
+/* Reading Trail: no card; the trail painting is the sky behind the path */
+body.pbg #app .map{background:none!important;box-shadow:none!important;border-radius:0!important}
+body.pbg #app .map .msv{filter:url(#wcEdge) saturate(1.15)}
+body.pbg #app .map .track{background:none!important}
+
+body.pbg #app .map{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+body.pbg #app .map .msv{filter:url(#wcEdge) sepia(.22) saturate(1.05) brightness(.98)!important}
+body.pbg #mpmsg{display:none!important}
+body.pbg #mpmsg+p{font-size:14px}
 </style>
 
 </body></html>
