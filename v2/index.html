@@ -4522,7 +4522,7 @@ function decorDraw(){const sc=document.getElementById("decsc");if(!sc)return;con
 <image href="${B.src}" width="${B.w}" height="${B.h}" pointer-events="none"/><line class="dec-hz" x1="0" x2="${B.w}" y1="${C.hor}" y2="${C.hor}"/>
 <g>${dLayer(0,"dcA",arr)}</g>${chars}
 ${DSEL>=0&&arr[DSEL]?(b=>`<rect class="dec-sel" x="${b.x-6}" y="${b.y-6}" width="${b.w+12}" height="${b.h+12}" rx="14"/>`)(dBox(arr[DSEL])):""}</svg>`;
- sc.scrollLeft=keep;sc.querySelectorAll(".ditem").forEach(e=>{e.style.touchAction="none";e.addEventListener("pointerdown",decorGrab)})}
+ sc.scrollLeft=keep;sc.querySelectorAll(".ditem").forEach(e=>{e.style.touchAction="none";e.addEventListener("pointerdown",decorGrab);if(+e.dataset.i===window.DNEW)e.classList.add("dnew")})}
 function decorTray(){const t=document.getElementById("dectray");if(!t)return;const C=CUR(),yard=DSCN=="yard",arr=C.arr(),placed=new Set(arr.map(o=>o.k)),mine=S.dOwn.filter(k=>DECOR[k]&&dYard(k)==yard),left=mine.filter(k=>!placed.has(k)),sel=arr[DSEL];
  t.innerHTML=(sel?`<button class="ghost dec-away" onclick="decorAway()" aria-label="Put the ${DECOR[sel.k][0]} away">↩ Put away</button>`:"")+
  (left.length?left.map(k=>`<button class="dec-th" onclick="decorAdd('${k}')" aria-label="${DECOR[k][0]}"><img src="art/${dDir(k)}/${k}.webp" alt=""><small>${DECOR[k][0]}</small></button>`).join("")
@@ -4531,7 +4531,7 @@ function decorCenter(x){const sc=document.getElementById("decsc");if(sc)sc.scrol
 /* a new decoration goes in the middle of what is on screen: on the ground, or up in the sky */
 function decorAdd(k,first){const sc=document.getElementById("decsc"),z=decorSize(),C=CUR(),B=C.B(),arr=C.arr();let cx=C.mid();
  if(sc&&!first)cx=(sc.scrollLeft+sc.clientWidth/2)/z;if(first)cx=Math.min(B.w-120,Math.max(120,C.mid()+(arr.length%2?-1:1)*Math.min(260,B.w*.3)));
- const sky=DECOR[k][3];arr.push({k,x:Math.round(cx),y:sky?200+Math.round(Math.random()*90):C.addY});DSEL=arr.length-1;save();sfx.ok();talk(DECOR[k][0]);decorDraw();decorTray();if(first)decorCenter(cx)}
+ const sky=DECOR[k][3];arr.push({k,x:Math.round(cx),y:sky?200+Math.round(Math.random()*90):C.addY});DSEL=arr.length-1;window.DNEW=DSEL;setTimeout(()=>{window.DNEW=-1},900);save();sfx.ok();talk(DECOR[k][0]);decorDraw();decorTray();if(first)decorCenter(cx)}
 function decorAway(){const arr=CUR().arr();if(DSEL<0)return;const o=arr.splice(DSEL,1)[0];DSEL=-1;save();sfx.click();if(o)talk(DECOR[o.k][0]+" put away");decorDraw();decorTray()}
 function decorGrab(e){e.preventDefault();e.stopPropagation();const C=CUR(),B=C.B(),arr=C.arr(),i=+e.target.dataset.i,o=arr[i];if(!o)return;const svg=document.getElementById("decsvg"),sc=document.getElementById("decsc");
  const pt=ev=>{const m=svg.getScreenCTM().inverse(),p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m);return p};
@@ -4579,6 +4579,25 @@ try{if(window.CHR&&ART&&ART.dog)Object.defineProperty(ART,"dog",{get(){return `<
   let h=sc0.call(this,[bg,...keep].join("|"),cls);if(extra.length)h=h.replace(/<\/svg>$/,extra.join("")+"</svg>");return h}catch(e){return sc0.call(this,spec,cls)}}}
  /* pictures recoloured after they were first drawn get the finished colours */
  setInterval(()=>{document.querySelectorAll('image[data-ch]').forEach(e=>{const h=e.getAttribute("href")||"";if(h.startsWith("data:"))return;const n=e.dataset.ch,c=chHref(n);if(c&&c.startsWith("data:"))e.setAttribute("href",c)})},700);
+})();
+/* ===== Little moments of delight: every tap answers back, gently ===== */
+(function(){const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const fx=(src,x,y,o={})=>{if(RM())return;const im=document.createElement("img");im.src=src;im.className="fxp";im.alt="";const sz=o.s||34;
+  im.style.cssText=`left:${x-sz/2}px;top:${y-sz/2}px;width:${sz}px;height:${sz}px;--dx:${o.dx||0}px;--dy:${o.dy||-60}px;--r:${o.r||0}deg;animation-duration:${o.d||900}ms;animation-delay:${o.dl||0}ms`;
+  document.body.appendChild(im);setTimeout(()=>im.remove(),(o.d||900)+(o.dl||0)+80)};
+ window.rtBurst=(el,n=7)=>{if(!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.6,d=60+Math.random()*50;fx(i%2?"art/star.webp":"art/decor/sparkles.webp",cx,cy,{dx:Math.cos(a)*d,dy:Math.sin(a)*d-20,r:Math.random()*120-60,s:22+Math.random()*16,d:800,dl:i*25})}};
+ /* answers: right ones pop and sparkle, wrong ones give a soft shake */
+ new MutationObserver(ms=>{for(const m of ms){const e=m.target;if(m.type!="attributes"||!e.classList)continue;
+   if(e.classList.contains("ok")&&!e.dataset.fxd&&(e.matches(".opt,.tile,.cgbox,.lt,.wtile")||e.closest(".lsn,#app"))){if(!e.matches("button,.opt"))continue;e.dataset.fxd=1;rtBurst(e)}}})
+  .observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+ /* mangoes: the counter bounces, a painted mango floats up when you earn, and flies from what you bought when you spend */
+ let last=null,lx=innerWidth/2,ly=innerHeight/2;addEventListener("pointerdown",e=>{lx=e.clientX;ly=e.clientY},true);
+ setInterval(()=>{if(typeof S!="object"||!S)return;const c=S.coins;if(last==null){last=c;return}if(c===last)return;const d=c-last;last=c;
+  const coin=document.querySelector(".top .coin");if(!coin)return;const r=coin.getBoundingClientRect(),tx=r.left+16,ty=r.top+r.height/2;
+  coin.classList.remove("cbump");void coin.offsetWidth;coin.classList.add("cbump");
+  if(d>0){for(let i=0;i<Math.min(d,5);i++)fx("art/icons/mango.webp",tx,ty+30,{dx:(i-2)*10,dy:-46,s:28,d:900,dl:i*90})}
+  else fx("art/icons/mango.webp",lx,ly,{dx:tx-lx,dy:ty-ly,s:36,d:650})},120);
 })();
 /* the lesson's big "listen" picture is painted, and labels on the painted screens drop their leading emoji (pictures do that job now) */
 (function(){const BIG=[["\u{1F442}","icons/listen"],["\u{1F4D6}","book-open"],["\u{1F3B5}","icons/music"]],EP=/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\u{1F3FB}-\u{1F3FF})+\s+(?=\S)/u;
@@ -4870,6 +4889,27 @@ body.pbg-care #app{height:100dvh;overflow:hidden}
 .pckx{position:absolute;top:10px;right:10px}
 @media(max-width:600px){.pcfab .pcfi{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){.pcfab{animation:none}}
+
+/* ===== Interaction animations (soft, short; all off for reduced motion) ===== */
+button,.opt,.mk-tab,.mk-w,.cgcard,.mk-pic,.flb,.pcfb,.pcfab,.dec-th,.lgt{transition:scale .14s ease,translate .2s ease,filter .2s ease}
+button:active:not(:disabled),.opt:active,.cgcard:active,.mk-pic:active,.dec-th:active,.lgt:active{scale:.94}
+@media (hover:hover){.cgcard:hover,.lgt:hover,.mk-item:hover .mk-pic,.dec-th:hover,.mk-tab:hover,.mk-w:hover{translate:0 -4px}.flb:hover,.pcfb:hover{scale:1.06}}
+.fxp{position:fixed;z-index:9999;pointer-events:none;object-fit:contain;animation:fxFly .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fxFly{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r))}}
+.cbump{animation:cBump .45s ease}
+@keyframes cBump{0%{scale:1}35%{scale:1.22}70%{scale:.95}100%{scale:1}}
+#app .opt.ok{animation:okPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes okPop{0%{scale:1}40%{scale:1.1}100%{scale:1}}
+#app .opt.no{animation:noShake .4s ease}
+@keyframes noShake{0%,100%{translate:0}20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
+.ditem.dnew{transform-box:fill-box;transform-origin:50% 100%;animation:dDrop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes dDrop{0%{transform:translateY(-60px) scale(.7);opacity:0}60%{transform:translateY(4px) scale(1.04);opacity:1}100%{transform:none}}
+.mk-tab.on img,.mk-w.on img{animation:tabHop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tabHop{0%{translate:0 0}40%{translate:0 -8px}100%{translate:0 0}}
+.pcfb:active .pcfi{animation:none}
+.bpop{animation:bpopIn .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bpopIn{0%{scale:.6;opacity:0}100%{scale:1;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fxp,.cbump,#app .opt.ok,#app .opt.no,.ditem.dnew,.mk-tab.on img,.mk-w.on img,.bpop{animation:none!important}button:active,.opt:active{scale:1}}
 </style>
 
 </body></html>
