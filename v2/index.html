@@ -4561,6 +4561,25 @@ const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories"
  r.svg=v}}catch(e){}return r}}
 /* the word "dog" in lessons is painted Biscuit */
 try{if(window.CHR&&ART&&ART.dog)Object.defineProperty(ART,"dog",{get(){return `<svg class="pv" viewBox="0 0 100 100" aria-hidden="true"><image data-ch="dog-front" href="${chHref("dog-front")}" x="8" y="4" width="84" height="92" preserveAspectRatio="xMidYMid meet"/></svg>`},configurable:true})}catch(e){}
+/* lesson pictures and story pictures: Tiffany's paintings wherever one exists (the rest wait for the word-picture sheets) */
+(function(){if(!window.CHR||typeof ART!="object")return;
+ const pv=(href,ch,x=6,y=6,w=88,h=88,al="xMidYMid meet")=>`<svg class="pv" viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true"><image ${ch?`data-ch="${ch}" `:""}href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${al}"/></svg>`;
+ const W={elephant:"decor/elephants",giraffe:"decor/giraffes",lion:"decor/lions",hippo:"decor/hippo",owl:"decor/owl",goat:"decor/goats",hen:"yard/hens",hare:"decor/hare",mango:"icons/mango",star:"star",ball:"yard/beach-ball",bone:"yard/chew-bone",map:"map",tree:"decor/mango-tree",house:"decor/hut",butterfly:"decor/butterflies"};
+ const set=(k,v)=>{try{Object.defineProperty(ART,k,{value:v,writable:true,configurable:true,enumerable:true})}catch(e){ART[k]=v}NAMES[v]=k};
+ for(const k in W)set(k,pv("art/"+W[k]+".webp"));
+ set("dog",pv("art/characters/dog-front.webp","dog-front"));
+ /* story sprites, drawn standing on their feet at 0 like the drawn ones */
+ const SP={owl:["decor/owl",-34,-70,68,70],star:["star",-30,-30,60,60],tree:["decor/mango-tree",-62,-150,124,152],cloud:["decor/cloud",-60,-36,120,60],house:["decor/hut",-60,-120,120,120],kite:["decor/kite",-36,-70,72,80],
+  rainbow:["decor/rainbow",-180,-160,360,170],spark:["decor/sparkles",-26,-26,52,52],tortoise:["decor/tortoise",-36,-34,72,36],hare:["decor/hare",-40,-60,80,62]};
+ const kid=w=>(S.girl?"girl-":"boy-")+(w?"wave":"front");
+ const SPS=(n,o)=>{if(n=="me"){const c=kid(o.includes("w"));return [chHref(c),-34,-112,68,116,c]}if(n=="pet"){const c=o.includes("s")?"dog-sit":"dog-side";return [chHref(c),c=="dog-sit"?-28:-44,-84,c=="dog-sit"?56:88,88,c]}const q=SP[n];return q?["art/"+q[0]+".webp",q[1],q[2],q[3],q[4]]:null};
+ if(typeof BKA=="object"&&BKA.scene){const sc0=BKA.scene;let u=0;BKA.scene=function(spec,cls){try{const[bg,...it]=spec.split("|");const keep=[],extra=[];
+  for(const t of it){const[n,x,y,sc,a="none",...rr]=t.split(" "),o=rr.join(""),q=SPS(n,o);if(!q){keep.push(t);continue}const f=o.includes("f");
+   extra.push(`<g transform="translate(${x} ${y}) scale(${f?-sc:sc} ${sc})"><g class="bk-a bk-${a=="spin"?"none":a}"><image ${q[5]?`data-ch="${q[5]}" `:""}href="${q[0]}" x="${q[1]}" y="${q[2]}" width="${q[3]}" height="${q[4]}" preserveAspectRatio="xMidYMax meet"/></g></g>`)}
+  let h=sc0.call(this,[bg,...keep].join("|"),cls);if(extra.length)h=h.replace(/<\/svg>$/,extra.join("")+"</svg>");return h}catch(e){return sc0.call(this,spec,cls)}}}
+ /* pictures recoloured after they were first drawn get the finished colours */
+ setInterval(()=>{document.querySelectorAll('image[data-ch]').forEach(e=>{const h=e.getAttribute("href")||"";if(h.startsWith("data:"))return;const n=e.dataset.ch,c=chHref(n);if(c&&c.startsWith("data:"))e.setAttribute("href",c)})},700);
+})();
 /* the lesson's big "listen" picture is painted, and labels on the painted screens drop their leading emoji (pictures do that job now) */
 (function(){const BIG=[["\u{1F442}","icons/listen"],["\u{1F4D6}","book-open"],["\u{1F3B5}","icons/music"]],EP=/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\u{1F3FB}-\u{1F3FF})+\s+(?=\S)/u;
  const run=()=>{document.querySelectorAll("#app .lsn .big").forEach(b=>{if(b.querySelector("img.bigi"))return;const t=b.textContent.trim();const m=BIG.find(([e])=>t.endsWith(e));if(m&&t.length<=4){b.innerHTML=`<img class="bigi" src="art/${m[1]}.webp" alt="">`}});
