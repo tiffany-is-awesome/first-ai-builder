@@ -4570,7 +4570,7 @@ let AMBK="";function ambSet(k){if(k===AMBK)return;AMBK=k;let a=document.getEleme
 function bgApply(){try{const c=document.body.classList,app=document.getElementById("app");let b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";
  if(app&&app.querySelector(".banner h1")&&app.querySelector(".nkc"))b="welcome";
  const les=app&&app.querySelector(".lsn");if(les){document.body.style.setProperty("--lbg",`url(art/bg-${L&&L.daily?"today":"lessons"}.webp)`)}
- ambSet(les?(L&&L.daily?"today":"lessons"):b);if(les)b="";["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b);if(b)document.body.style.setProperty("--pbg",`url(art/bg-${b}.webp)`)}catch(e){}}
+ ambSet(les?(L&&L.daily?"today":"lessons"):b);if(les)b="";["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b);if(b)document.body.style.setProperty("--pbg",`url(art/bg-${b}.webp)`);document.body.dataset.bg=b}catch(e){}}
 {let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;bgApply()})}).observe(document.getElementById("app")||document.body,{childList:true})}
 /* the Reading Trail map: the painted trail shows through as its sky; the drawn ground gets a soft watercolour edge */
 {const ms0=mapSVG;mapSVG=function(W){const r=ms0.apply(this,arguments);try{if(document.body&&document.documentElement.dataset.look!="classic"){let v=r.svg;
@@ -4953,6 +4953,13 @@ body.pbg::before,body:has(#app .lsn)::before{animation:kenB 46s ease-in-out infi
 @keyframes amTw{from{opacity:.15;transform:scale(.6) rotate(0)}to{opacity:1;transform:scale(1) rotate(25deg)}}
 .am-ds{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,236,190,.9);box-shadow:0 0 6px rgba(255,220,150,.8);animation:amWander ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){#amb{display:none}body.pbg::before,body:has(#app .lsn)::before{animation:none!important}}
+
+/* Awards: keep the whole ribbon tree in view (it stands on the left of the painting) */
+body[data-bg=awards]::before{background-position:0% 40%!important;transform-origin:0% 50%!important}
+@media (max-aspect-ratio:1/1){body[data-bg=awards]::before{background-position:16% 40%!important}}
+
+/* Awards on narrow or tall screens: the painting is sized so the whole ribbon tree fits across, the grass carries on below */
+@media (max-aspect-ratio:6/5){body[data-bg=awards]::before{background:url(art/bg-awards.webp) 0 0/max(100vw,calc(200vw)) auto no-repeat,linear-gradient(#9e8825,#9e8825)!important;transform-origin:25% 30%!important}}
 </style>
 
 </body></html>
