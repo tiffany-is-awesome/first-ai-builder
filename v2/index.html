@@ -4550,9 +4550,28 @@ function yardSVG(){dSt();return `<div class="yardbg" aria-hidden="true"><svg id=
 function yardFit(){const s=document.getElementById("yardsvg");if(!s)return;const W=innerWidth,H=innerHeight,k=Math.max(W/867,H/871),w=W/k,h=H/k,x0=(867-w)*.62,y0=(871-h)*.34;s.setAttribute("viewBox",`${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)}
 
 /* ===== Painted backgrounds behind the Trail, Games, Stories and Pet care screens ===== */
-const PBG={map:"trail",pmap:"trail",games:"games",lgames:"games",books:"stories",care:"care",shop:"games",set:"stories",awards:"trail",quizzes:"stories",athome:"stories"};
-{const r0=render;render=function(){if(scr=="camp"){scr="shop";setTimeout(()=>decorOpen(),0)}const out=r0.apply(this,arguments);try{const b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";const c=document.body.classList;
- ["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b)}catch(e){}return out}}
+const PBG={map:"trail",pmap:"trail",games:"games",lgames:"lgames",books:"stories",care:"care",shop:"market",set:"settings",awards:"awards",quizzes:"quizzes",athome:"athome",lgplay:"lgplay",done:"finish",cards:"cards",parentarea:"grownups",recsnd:"grownups"};
+{const r0=render;render=function(){if(scr=="camp"){scr="shop";setTimeout(()=>decorOpen(),0)}const out=r0.apply(this,arguments);try{bgApply()}catch(e){}return out}}
+/* which painting sits behind the screen: by screen, plus the welcome screen and lessons (Today's adventure has its own sunrise) */
+/* living backgrounds: a few slow things move in each painting (clouds, birds, fireflies, butterflies, bubbles, twinkles) */
+let AMBK="";function ambSet(k){if(k===AMBK)return;AMBK=k;let a=document.getElementById("amb");if(!a){a=document.createElement("div");a.id="amb";a.setAttribute("aria-hidden","true");document.body.prepend(a)}
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){a.innerHTML="";return}
+ const R=(x,y)=>x+Math.random()*(y-x),h=[];
+ const cloud=n=>{for(let i=0;i<n;i++){const d=R(80,130);h.push(`<img class="am-cl" src="art/decor/cloud.webp" alt="" style="top:${R(4,22)}%;width:${R(120,210)}px;animation-duration:${d}s;animation-delay:-${R(0,d)}s;opacity:${R(.7,.95)}">`)}};
+ const birds=n=>{for(let i=0;i<n;i++){const d=R(38,60);h.push(`<img class="am-bd" src="art/decor/birds.webp" alt="" style="top:${R(10,30)}%;width:${R(60,90)}px;animation-duration:${d}s;animation-delay:-${R(0,d)}s">`)}};
+ const ff=(n,o=1)=>{for(let i=0;i<n;i++)h.push(`<span class="am-ff" style="left:${R(3,97)}%;top:${R(35,92)}%;animation-duration:${R(5,9)}s,${R(1.6,3.2)}s;animation-delay:-${R(0,8)}s,-${R(0,3)}s;opacity:${o}"></span>`)};
+ const bf=n=>{for(let i=0;i<n;i++)h.push(`<img class="am-bf" src="art/decor/butterflies.webp" alt="" style="left:${R(5,85)}%;top:${R(45,80)}%;width:${R(50,70)}px;animation-duration:${R(14,22)}s;animation-delay:-${R(0,14)}s">`)};
+ const bub=n=>{for(let i=0;i<n;i++){const z=R(14,34);h.push(`<span class="am-bb" style="left:${R(3,95)}%;width:${z}px;height:${z}px;animation-duration:${R(14,24)}s;animation-delay:-${R(0,20)}s"></span>`)}};
+ const tw=n=>{for(let i=0;i<n;i++)h.push(`<img class="am-tw" src="art/star.webp" alt="" style="left:${R(4,96)}%;top:${R(4,40)}%;width:${R(14,24)}px;animation-duration:${R(2.4,4.2)}s;animation-delay:-${R(0,4)}s">`)};
+ const dust=n=>{for(let i=0;i<n;i++)h.push(`<span class="am-ds" style="left:${R(5,95)}%;top:${R(30,90)}%;animation-duration:${R(9,16)}s;animation-delay:-${R(0,14)}s"></span>`)};
+ ({lessons:()=>cloud(2),today:()=>{cloud(2);birds(1)},welcome:()=>{cloud(2);birds(1)},trail:()=>{cloud(2);birds(1)},lgplay:()=>{bub(8);cloud(1)},lgames:()=>{bf(3);bub(4)},
+  games:()=>ff(16),awards:()=>{ff(8);tw(6)},cards:()=>ff(8,.8),finish:()=>tw(12),market:()=>dust(12),quizzes:()=>{bf(1);cloud(1)},athome:()=>cloud(1),settings:()=>{birds(1);cloud(1)},
+  grownups:()=>ff(5,.6),stories:()=>ff(7),care:()=>bf(2)}[k]||(()=>{}))();a.innerHTML=h.join("")}
+function bgApply(){try{const c=document.body.classList,app=document.getElementById("app");let b=PBG[scr]&&!(scr=="books"&&BK)?PBG[scr]:"";
+ if(app&&app.querySelector(".banner h1")&&app.querySelector(".nkc"))b="welcome";
+ const les=app&&app.querySelector(".lsn");if(les){document.body.style.setProperty("--lbg",`url(art/bg-${L&&L.daily?"today":"lessons"}.webp)`)}
+ ambSet(les?(L&&L.daily?"today":"lessons"):b);if(les)b="";["trail","games","stories","care"].forEach(n=>c.toggle("pbg-"+n,n==b));c.toggle("pbg",!!b);if(b)document.body.style.setProperty("--pbg",`url(art/bg-${b}.webp)`)}catch(e){}}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;bgApply()})}).observe(document.getElementById("app")||document.body,{childList:true})}
 /* the Reading Trail map: the painted trail shows through as its sky; the drawn ground gets a soft watercolour edge */
 {const ms0=mapSVG;mapSVG=function(W){const r=ms0.apply(this,arguments);try{if(document.body&&document.documentElement.dataset.look!="classic"){let v=r.svg;
  v=v.replace(/<rect width="[\d.]+" height="[\d.]+" fill="url\(#mS\)"\/>/,"").replace(/<rect width="[\d.]+" height="[\d.]+" fill="url\(#gTop\)"\/>/,"")
@@ -4910,6 +4929,30 @@ button:active:not(:disabled),.opt:active,.cgcard:active,.mk-pic:active,.dec-th:a
 .bpop{animation:bpopIn .55s cubic-bezier(.3,1.5,.5,1)}
 @keyframes bpopIn{0%{scale:.6;opacity:0}100%{scale:1;opacity:1}}
 @media (prefers-reduced-motion:reduce){.fxp,.cbump,#app .opt.ok,#app .opt.no,.ditem.dnew,.mk-tab.on img,.mk-w.on img,.bpop{animation:none!important}button:active,.opt:active{scale:1}}
+
+/* one painting per screen (Tiffany's set) */
+body.pbg::before{background-image:var(--pbg)!important}
+body:has(#app .lsn)::before{background-image:var(--lbg,url(art/bg-lessons.webp))!important;background-position:center 60%!important}
+
+/* living backgrounds */
+#amb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+body.pbg::before,body:has(#app .lsn)::before{animation:kenB 46s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes kenB{from{transform:scale(1)}to{transform:scale(1.06)}}
+.am-cl,.am-bd{position:absolute;left:0;animation:amDrift linear infinite;filter:drop-shadow(0 4px 6px rgba(80,90,120,.12))}
+@keyframes amDrift{from{transform:translateX(-260px)}to{transform:translateX(calc(100vw + 260px))}}
+.am-bd{animation-name:amFly}
+@keyframes amFly{0%{transform:translate(-120px,0)}25%{transform:translate(25vw,-18px)}50%{transform:translate(50vw,6px)}75%{transform:translate(75vw,-12px)}100%{transform:translate(calc(100vw + 120px),0)}}
+.am-ff{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(#fff9c4,#ffd54a 45%,rgba(255,200,60,0) 70%);box-shadow:0 0 10px 4px rgba(255,214,90,.55);animation:amWander ease-in-out infinite alternate,amGlow ease-in-out infinite alternate}
+@keyframes amWander{0%{translate:0 0}50%{translate:18px -26px}100%{translate:-14px -8px}}
+@keyframes amGlow{from{opacity:.25}to{opacity:1}}
+.am-bf{position:absolute;animation:amFlutter ease-in-out infinite}
+@keyframes amFlutter{0%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(60px,-40px) rotate(6deg) scaleX(.85)}50%{transform:translate(120px,-10px) rotate(-4deg)}75%{transform:translate(50px,30px) rotate(5deg) scaleX(.85)}100%{transform:translate(0,0) rotate(-6deg)}}
+.am-bb{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.25) 30%,rgba(180,220,255,.18) 60%,rgba(255,190,230,.35) 100%);border:1px solid rgba(255,255,255,.7);animation:amRise linear infinite}
+@keyframes amRise{0%{transform:translate(0,0)}50%{transform:translate(22px,-55vh)}100%{transform:translate(-10px,-115vh)}}
+.am-tw{position:absolute;animation:amTw ease-in-out infinite alternate}
+@keyframes amTw{from{opacity:.15;transform:scale(.6) rotate(0)}to{opacity:1;transform:scale(1) rotate(25deg)}}
+.am-ds{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,236,190,.9);box-shadow:0 0 6px rgba(255,220,150,.8);animation:amWander ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){#amb{display:none}body.pbg::before,body:has(#app .lsn)::before{animation:none!important}}
 </style>
 
 </body></html>
