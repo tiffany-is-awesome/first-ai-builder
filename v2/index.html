@@ -4566,9 +4566,22 @@ try{if(window.CHR&&ART&&ART.dog)Object.defineProperty(ART,"dog",{get(){return `<
  const run=()=>{document.querySelectorAll("#app .lsn .big").forEach(b=>{if(b.querySelector("img.bigi"))return;const t=b.textContent.trim();const m=BIG.find(([e])=>t.endsWith(e));if(m&&t.length<=4){b.innerHTML=`<img class="bigi" src="art/${m[1]}.webp" alt="">`}});
   if(!document.body.classList.contains("pbg"))return;document.querySelectorAll("body.pbg #app h2, body.pbg #app .chips button, body.pbg #app .bk-tabs button, body.pbg #app .tabs button").forEach(el=>{for(const n of el.childNodes){if(n.nodeType==3&&EP.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(EP,"");break}if(n.nodeType==3&&n.nodeValue.trim())break}})};
  let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})}).observe(document.body,{childList:true,subtree:true});run()})();
-/* mangoes: the painted mango instead of the emoji, everywhere text shows a price or a count */
-(function(){const M="\u{1F96D}",fix=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes(M)&&!n.parentElement.closest("script,style,textarea,title,option")?1:2});const L=[];while(w.nextNode())L.push(w.currentNode);
- for(const n of L){const parts=n.nodeValue.split(M),f=document.createDocumentFragment();parts.forEach((t,i)=>{if(t)f.appendChild(document.createTextNode(t));if(i<parts.length-1){const im=document.createElement("img");im.src="art/icons/mango.webp";im.alt="mangoes";im.className="mgi";f.appendChild(im)}});n.replaceWith(f)}};
+/* painted pictures instead of emoji: the mango everywhere; on the painted screens every emoji that has a painting gets it, and purely decorative ones go */
+(function(){const P={"\u{1F96D}":"icons/mango","⭐":"star","\u{1F43E}":"@dog-icon","\u{1F466}":"kids-boy","\u{1F467}":"kids-girl","\u{1F4DA}":"book-open","\u{1F4D6}":"book-open","\u{1F50A}":"icons/listen",
+ "\u{1F3A4}":"icons/mic","\u{1F3C6}":"icons/trophy","\u{1F392}":"shop/k_pack","\u{1F418}":"decor/elephants","\u{1F992}":"decor/giraffes","\u{1F333}":"decor/mango-tree","⛺":"decor/tent","\u{1F525}":"icons/campfire",
+ "\u{1F526}":"shop/k_lamp","\u{1F361}":"decor/mandazi","✨":"decor/sparkles","\u{1F64B}":"@wave","\u{1F320}":"decor/shooting-star","\u{1F9FA}":"yard/toy-basket","\u{1F3EE}":"yard/lantern","\u{1F9E9}":"icons/little-games",
+ "\u{1F3B5}":"icons/music","\u{1F3B6}":"icons/music","\u{1F436}":"@dog-icon","\u{1F415}":"@dog-icon","\u{1F981}":"decor/lions","\u{1F410}":"decor/goats","\u{1F993}":"decor/giraffes","\u{1F31F}":"star","\u{1F3C5}":"medal","\u{1F5FA}":"map"};
+ const DROP=new Set(["\u{1F3B2}","\u{1F5A8}","\u{1F3A8}","⬅","\u{1F4DD}","▶"]);
+ const RX=/(\p{Extended_Pictographic})️?/gu,MG="\u{1F96D}";
+ const src=v=>v=="@dog-icon"?chHref("dog-icon"):v=="@wave"?chHref((S&&S.girl?"girl-":"boy-")+"wave"):"art/"+v+".webp";
+ const ok=el=>{if(el.closest("script,style,textarea,title,option,canvas,svg"))return 0;if(el.closest(".lsn"))return 0;return !!(el.closest("#dec")||document.body.classList.contains("pbg"))};
+ const fix=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\p{Extended_Pictographic}/u.test(n.nodeValue)?1:2});const L=[];while(w.nextNode())L.push(w.currentNode);
+  for(const n of L){const el=n.parentElement;if(!el)continue;const all=ok(el);if(!all&&!n.nodeValue.includes(MG))continue;
+   const v=n.nodeValue;let last=0,f=document.createDocumentFragment(),ch=0;v.replace(RX,(m,e,off)=>{const key=e;const pic=key==MG?P[MG]:all?P[key]:null;const drop=all&&DROP.has(key);
+     if(!pic&&!drop)return m;f.appendChild(document.createTextNode(v.slice(last,off)));last=off+m.length;ch=1;
+     if(pic){const im=document.createElement("img");im.src=src(pic);im.alt="";im.className="mgi emi";if(pic[0]=="@")im.dataset.ch=pic=="@wave"?(S.girl?"girl-":"boy-")+"wave":"dog-icon";f.appendChild(im)}
+     else if(v[last]==" ")last++;return m});
+   if(!ch)continue;f.appendChild(document.createTextNode(v.slice(last)));n.replaceWith(f)}};
  let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fix(document.body)})}).observe(document.body,{childList:true,subtree:true,characterData:true});fix(document.body)})();
 /* Pet care: Biscuit stands in his painted yard (the whole screen), the care buttons float above him like on the campfire screen */
 {const care0=care;const PCC=["#d96a3b","#4f97c2","#6f9c47","#8b6597","#f2a634","#e0457a"];
@@ -4576,7 +4589,12 @@ care=function(){if(!(window.CHR&&CHR["dog-sit"]))return care0.apply(this,argumen
  const meter=([k,ic,lb])=>`<div class="pcb" aria-label="${lb}"><span>${RTA("care/"+({clean:"bath",fun:"happy"}[k]||k),"rtb")}<b>${lb}</b></span><div class="bar"><i style="width:${Math.round(p[k])}%;background:${p[k]<35?"linear-gradient(90deg,#e0453a,#ff7a1a)":"linear-gradient(90deg,#22b573,#7ed957)"}"></i></div></div>`;
  app(bar(1)+yardSVG()+`<div class="pcsc" id="pcsc"><div class="pcmeters">${PCN.map(meter).join("")}</div>
 <div class="pcfl">${PCA.map((a,i)=>`<button class="pcfb" style="--c:${PCC[i%6]};--d:${(i*.45%2.6).toFixed(2)}s" onclick="pcDo(${i})" aria-label="${a[2]}${a[3]?", "+a[3]+" mangoes":", free"}"><span class="pcfi">${RTA("care/"+a[0],"pci")}</span><b>${a[2]}</b><small>${a[3]?a[3]+" 🥭":"Free"}</small></button>`).join("")}</div>
-<div class="say pcsay" id="pcs">${pcMood()}</div>${pcPaint()}</div><button class="ghost pcdeco" onclick="decorOpen(null,'yard')" aria-label="Decorate the yard">${RTA("yard/kennel","rtb")} Decorate the yard</button><div class="card" id="pck" style="text-align:center"></div>`);pcKind();yardFit()}}
+<div class="say pcsay" id="pcs">${pcMood()}</div>${pcPaint()}</div>
+<button class="pcfab pcfab-l" onclick="decorOpen(null,'yard')" aria-label="Decorate the yard"><span class="pcfi" style="--c:#6f9c47">${RTA("yard/kennel","pci")}</span><b style="--c:#5f9e34">Decorate</b></button>
+<button class="pcfab pcfab-r" onclick="pcKindOpen()" aria-label="Kind or not?"><span class="pcfi" style="--c:#e0457a">${RTA("care/happy","pci")}</span><b style="--c:#e0457a">Kind or not?</b></button>
+<div id="pckm" class="pckm" hidden onclick="if(event.target==this)pcKindClose()"><div class="pckc"><button class="ghost pckx" onclick="pcKindClose()" aria-label="Close">✕</button><div id="pck" style="text-align:center"></div></div></div>`);yardFit()}}
+function pcKindOpen(){const m=document.getElementById("pckm");if(!m)return;m.hidden=false;sfx.click();pcKind()}
+function pcKindClose(){const m=document.getElementById("pckm");if(m)m.hidden=true;try{speechSynthesis.cancel()}catch(e){}}
 /* one look only in the painted version: no day / night / sunset switch, and only the painted moon (Word of the day sits on it) */
 {const r1=render;render=function(){if(S&&S.theme!="night")S.theme="night";return r1.apply(this,arguments)}}
 {const cm=campMoon;campMoon=function(){cm.apply(this,arguments);const mb=document.getElementById("moonb");if(mb&&document.getElementById("bgmoon"))mb.style.display=mb.classList.contains("onpaint")?"":"none"}}
@@ -4814,6 +4832,25 @@ body.pbg .cgbd:not(.on) span img{opacity:.8!important;filter:grayscale(1) bright
 body.pbg .say{border:0!important;background:rgba(255,250,240,.97)!important;box-shadow:0 4px 14px rgba(60,40,20,.14)!important;color:#2e1d0e!important}
 body.pbg .bk-book{box-shadow:0 14px 40px rgba(60,40,20,.25)!important}
 body.pbg .bk-tag{background:rgba(255,250,240,.92)!important;color:#2e1d0e!important;border:0!important}
+
+img.emi{height:1.25em;width:auto;vertical-align:-.28em;margin:0 .12em}
+.cghs img.emi{height:56px;margin:0 4px;vertical-align:middle}
+.cgi img.emi{height:58px;width:58px;object-fit:contain}
+#bkb ~ * img.emi,.bk-ctl img.emi{height:1.5em}
+
+/* Pet care: one still screen. Biscuit stays put; Decorate and Kind-or-not float in the bottom corners; the kindness quiz opens on top */
+body.pbg-care{overflow:hidden!important;height:100dvh}
+body.pbg-care #app{height:100dvh;overflow:hidden}
+.pcsc{height:calc(100dvh - 86px)!important}
+.pcfab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:5;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:#fff;animation:pcBob 3.4s ease-in-out infinite}
+.pcfab-l{left:14px}.pcfab-r{right:14px;animation-delay:1.2s}
+.pcfab .pcfi{width:78px;height:78px}.pcfab b{margin-top:-10px;background:var(--c);font-size:14px;padding:3px 10px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.pckm{position:fixed;inset:0;z-index:50;background:rgba(40,25,10,.35);display:flex;align-items:center;justify-content:center;padding:16px}
+.pckm[hidden]{display:none}
+.pckc{position:relative;background:#fffaf0;border-radius:28px;padding:22px 18px 16px;max-width:560px;width:100%;box-shadow:0 20px 50px rgba(40,25,10,.35);animation:rtIn .3s ease-out both;color:#2e1d0e}
+.pckx{position:absolute;top:10px;right:10px}
+@media(max-width:600px){.pcfab .pcfi{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.pcfab{animation:none}}
 </style>
 
 </body></html>
