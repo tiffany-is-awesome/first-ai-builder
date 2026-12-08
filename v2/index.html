@@ -2281,6 +2281,22 @@ function cgHop(){cgStop();const s=cgS(),w=cgWordFor("hop"),T=cgTier("hop"),L=w.l
 /* ---------- 2. Falling Stars Word Catcher ---------- */
 const CGCW=["sun","owl","fox","log","map","bug","camp","tent","fire","moon","star","tree","lake","fish"];
 function cgStarS(x,cx,cy,r,rot){x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.5:r,a=i*Math.PI/5-Math.PI/2;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}x.closePath();x.shadowColor="#ffe27a";x.shadowBlur=18;x.fillStyle="#ffd34d";x.fill();x.shadowBlur=0;x.strokeStyle="#e09a00";x.lineWidth=2;x.stroke();x.restore()}
+/* a comet tail behind each falling star: a soft glowing streak that tapers upward */
+function cgTail(x,q,t){const L=95+Math.sin(t*6+q.x)*6,g=x.createLinearGradient(q.x,q.y-L,q.x,q.y);g.addColorStop(0,"rgba(255,236,170,0)");g.addColorStop(.6,"rgba(255,226,140,.35)");g.addColorStop(1,"rgba(255,250,220,.85)");
+ x.save();x.fillStyle=g;x.shadowColor="#ffe27a";x.shadowBlur=14;x.beginPath();x.moveTo(q.x-16,q.y-4);x.quadraticCurveTo(q.x-6,q.y-L*.5,q.x,q.y-L);x.quadraticCurveTo(q.x+6,q.y-L*.5,q.x+16,q.y-4);x.closePath();x.fill();
+ x.globalAlpha=.6;x.fillStyle="rgba(255,255,255,.7)";x.beginPath();x.moveTo(q.x-5,q.y-6);x.lineTo(q.x,q.y-L*.8);x.lineTo(q.x+5,q.y-6);x.closePath();x.fill();x.restore()}
+/* a real woven basket: wicker rows, a braided rim and a woven handle */
+function cgBasket(x,bx,by,t,sh){x.save();x.translate(bx+(sh>0?Math.sin(t*50)*6:0),by);
+ x.fillStyle="rgba(20,12,4,.35)";x.beginPath();x.ellipse(0,54,52,8,0,0,7);x.fill();
+ x.lineCap="round";x.strokeStyle="#7a4a1c";x.lineWidth=9;x.beginPath();x.arc(0,2,44,Math.PI*1.05,Math.PI*1.95);x.stroke();x.strokeStyle="#c58a45";x.lineWidth=4;x.setLineDash([7,5]);x.beginPath();x.arc(0,2,44,Math.PI*1.05,Math.PI*1.95);x.stroke();x.setLineDash([]);
+ x.fillStyle="#3a2210";x.beginPath();x.ellipse(0,0,56,10,0,0,7);x.fill();
+ x.save();x.beginPath();x.moveTo(-56,0);x.quadraticCurveTo(-54,46,-40,52);x.lineTo(40,52);x.quadraticCurveTo(54,46,56,0);x.closePath();x.clip();
+ const g=x.createLinearGradient(0,0,0,52);g.addColorStop(0,"#d9a05a");g.addColorStop(1,"#a8692e");x.fillStyle=g;x.fillRect(-60,0,120,56);
+ for(let r=0;r<5;r++){const y=6+r*10;for(let c=-7;c<=7;c++){const xx=c*8+(r%2?4:0);x.fillStyle=r%2?"#e8b878":"#c9874a";x.beginPath();x.ellipse(xx,y,4.6,4.2,0,0,7);x.fill();x.strokeStyle="rgba(90,50,18,.55)";x.lineWidth=1;x.stroke()}}
+ x.strokeStyle="rgba(90,50,18,.6)";x.lineWidth=2;for(let c=-6;c<=6;c++){x.beginPath();x.moveTo(c*9,0);x.lineTo(c*7.6,52);x.stroke()}
+ x.restore();
+ x.lineWidth=7;x.strokeStyle="#8a5426";x.beginPath();x.ellipse(0,0,57,8,0,0,7);x.stroke();x.lineWidth=3;x.strokeStyle="#e3b06d";x.setLineDash([6,6]);x.lineDashOffset=0;x.beginPath();x.ellipse(0,0,57,8,0,0,7);x.stroke();x.setLineDash([]);
+ x.restore()}
 function cgBucket(x,bx,by,t,sh){x.save();x.translate(bx+(sh>0?Math.sin(t*50)*6:0),by);
  const g=x.createRadialGradient(0,0,4,0,0,80);g.addColorStop(0,"rgba(255,170,60,.5)");g.addColorStop(1,"rgba(255,170,60,0)");x.fillStyle=g;x.fillRect(-90,-70,180,110);
  for(let i=-1;i<=1;i++){const h=20+Math.sin(t*9+i*2)*5;cgFl(x,i*16,2,h,10,"#ff8a1f");cgFl(x,i*16,2,h*.6,6,"#ffe08a")}
@@ -2289,7 +2305,7 @@ function cgBucket(x,bx,by,t,sh){x.save();x.translate(bx+(sh>0?Math.sin(t*50)*6:0
  x.fillStyle="#b9c7d4";x.beginPath();x.ellipse(0,0,57,7,0,0,7);x.fill();x.fillStyle="#3a1a10";x.beginPath();x.ellipse(0,0,50,4.5,0,0,7);x.fill();
  x.fillStyle="#7a8b9c";x.fillRect(-50,18,100,5);x.fillRect(-46,34,92,5);x.restore()}
 function cgCatch(){cgStop();const s=cgS(),w=cgWordFor("catch"),T=cgTier("catch"),L=w.length,W=800,H=450,AL="abcdefghiklmnoprstuw";
- app(cgShell("Falling Stars","🌠",cgLv("catch")+"<br>Move your campfire bucket to catch the star letters in order. Wrong stars go boing!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="cgwd cgsign" id="cgwd"></div>${cgPad(0)}<p class="cgtip">Move with your mouse, drag on the sky, or use ← →.</p>`));
+ app(cgShell("Falling Stars","🌠",cgLv("catch")+"<br>Move your basket to catch the star letters in order. Wrong stars go boing!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="cgwd cgsign" id="cgwd"></div>${cgPad(0)}<p class="cgtip">Move with your mouse, drag on the sky, or use ← →.</p>`));
  const[c,x]=cgCanvas(cq("#cgst"),W,H);cgPadWire();cgWordUI(w,0);
  const G={run:1,keys:1,el:c,bx:400,tx:null,idx:0,st:[],sp:.8,rs:3,parts:[],win:0,last:0,shake:0,msg:"",mt:0};CG=G;
  const mv=e=>{G.tx=cgPt(c,e,W,H)[0]};c.addEventListener("pointerdown",e=>{e.preventDefault();mv(e);try{c.setPointerCapture(e.pointerId)}catch(_){}});c.addEventListener("pointermove",e=>{if(e.pointerType=="mouse"||e.buttons)mv(e)});
@@ -2310,9 +2326,9 @@ function cgCatch(){cgStop();const s=cgS(),w=cgWordFor("catch"),T=cgTier("catch")
     else if(q.y>H+30)G.st.splice(i,1)}}
   G.shake=Math.max(0,G.shake-dt);G.mt=Math.max(0,G.mt-dt);
   cgSky(x,W,H,t,0);cgPines(x,W,H-28,0,0,"#122a3f",40,1.9);x.fillStyle="#1d3b2b";x.fillRect(0,H-30,W,30);
-  for(const q of G.st){x.globalAlpha=.25;x.strokeStyle="#ffe9a0";x.lineWidth=4;x.beginPath();x.moveTo(q.x,q.y-30);x.lineTo(q.x,q.y-60);x.stroke();x.globalAlpha=1;
+  for(const q of G.st){cgTail(x,q,t);if(Math.random()<.18)G.parts.push({x:q.x+(Math.random()-.5)*18,y:q.y-26-Math.random()*30,vx:(Math.random()-.5)*20,vy:-10,l:.7,c:pp(["#fff6c8","#ffe27a","#ffffff"]),r:1.2+Math.random()*1.8});
    cgStarS(x,q.x,q.y,30,q.r);x.fillStyle="#14284b";x.font="700 26px Fredoka, 'Baloo 2', sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(q.c.toUpperCase(),q.x,q.y+2)}
-  cgBucket(x,G.bx,H-92,t,G.shake);cgParts(x,G.parts,dt);
+  cgBasket(x,G.bx,H-92,t,G.shake);cgParts(x,G.parts,dt);
   x.font="26px sans-serif";x.textAlign="left";x.textBaseline="top";x.fillStyle="#ffd34d";x.fillText("⭐".repeat(G.rs)+"☆".repeat(3-G.rs),14,12);
   if(G.mt>0)cgPill(x,W,G.msg)})}
 
@@ -2326,14 +2342,19 @@ const CGSR=[["Naming words","nouns: things","Action words","verbs: things you do
  ["Just one","one thing","More than one","plurals: many things",["tent","canoe","leaf","fox","berry","mouse","goose"],["tents","canoes","leaves","foxes","berries","mice","geese"],"Is it one thing, or more than one?"]];
 const CGSRT=[[0,1,2],[0,1,2,3],[1,2,3,4],[3,4,5,6],[4,5,6]];
 function cgSort(){cgStop();const s=cgS(),T=cgTier("sort"),ls=CGSRT[T],r=CGSR[ls[(s.w.sort||0)%ls.length]],n=[3,3,4,4,5][T],items=shuf(shuf(r[4]).slice(0,n).map(w=>[w,0]).concat(shuf(r[5]).slice(0,n).map(w=>[w,1])));
- const G={run:1,left:n*2,sel:null};CG=G;
- app(cgShell("Mandazi Sort","🧺",cgLv("sort")+"<br>Drop each mandazi into the right basket. Tap a mandazi to hear it.",`<div class="smw" id="smw">${[0,1].map(i=>`<div class="gc" data-b="${i}"><div class="gch"><b>${r[i*2]}</b><span>${r[i*2+1]}</span></div><div class="gcs" id="gcs${i}"></div></div>`).join("")}<div class="cgov" id="cgov"></div></div><div class="mpile" id="mpile">${items.map(([w,b])=>`<button class="mm" data-w="${w}" data-b="${b}">${w}</button>`).join("")}</div><p class="cgtip">${r[6]}</p>`));
+ const G={run:1,left:n*2,sel:null,bonus:0,streak:0,visits:0};CG=G;const gold=R(items.length);
+ app(cgShell("Mandazi Sort","🧺",cgLv("sort")+"<br>Drop each mandazi into the right basket. Tap a mandazi to hear it.",`<div class="smw" id="smw">${[0,1].map(i=>`<div class="gc" data-b="${i}"><div class="gch"><b>${r[i*2]}</b><span>${r[i*2+1]}</span></div><div class="gcs" id="gcs${i}"></div></div>`).join("")}<div class="cgov" id="cgov"></div></div><div class="mpile" id="mpile">${items.map(([w,b],i)=>`<button class="mm${i==gold?" gold":""}" data-w="${w}" data-b="${b}"><span>${w}</span></button>`).join("")}</div><div class="smbis" id="smbis" hidden><button class="smdog" id="smdog" aria-label="Pat Biscuit"><img data-ch="dog-sit" alt=""></button><span class="smsay">A mandazi? Pat me!</span></div><p class="cgtip">${r[6]}</p>`));
+ const bis=cq("#smbis");bis.querySelector("img").src=chHref("dog-sit");
+ const visit=()=>{if(CG!==G||!G.run||G.left<=0||G.visits>=2)return;G.visits++;bis.hidden=false;bis.classList.remove("go");void bis.offsetWidth;bis.classList.add("in");talk(`${S.pet} smells the mandazi! Give ${S.pet} a pat!`);G.vt=setTimeout(()=>{bis.classList.add("go");setTimeout(()=>{bis.hidden=true},600);G.vn=setTimeout(visit,9000+R(5000))},5000)};
+ G.vn=setTimeout(visit,7000+R(4000));
+ cq("#smdog").onclick=()=>{if(bis.hidden||bis.classList.contains("go"))return;clearTimeout(G.vt);G.bonus++;cgSnd.star();rtBurst&&rtBurst(cq("#smdog"),6);bis.querySelector(".smsay").textContent="Thank you! +1 ⭐";talk(`${S.pet} loves the pat! Bonus star!`);setTimeout(()=>{bis.classList.add("go");setTimeout(()=>{bis.hidden=true;bis.querySelector(".smsay").textContent="A mandazi? Pat me!"},600)},1200);G.vn=setTimeout(visit,9000+R(5000))};
+ const _st=G.stop;
  const boxes=[...document.querySelectorAll(".gc")],boxAt=ev=>boxes.find(g=>{const q=g.getBoundingClientRect();return ev.clientX>=q.left&&ev.clientX<=q.right&&ev.clientY>=q.top&&ev.clientY<=q.bottom});
  const reset=m=>{m.classList.remove("drag");["position","left","top","zIndex","width"].forEach(k=>m.style[k]="")};
  const drop=(m,g)=>{G.sel=null;m.classList.remove("sel");
-  if(m.dataset.b==g.dataset.b){cgSnd.pop();setTimeout(cgSnd.star,140);m.remove();const sm=document.createElement("div");sm.className="smo";sm.innerHTML=`<i class="ck"></i><span class="mr">${m.dataset.w}</span><i class="ch"></i><i class="ck"></i>`;cq("#gcs"+g.dataset.b).appendChild(sm);g.classList.add("good");setTimeout(()=>g.classList.remove("good"),700);talk(m.dataset.w);
-   if(!--G.left){cgWin("sort",3);talk("All the mandazi are packed! Yum!");setTimeout(()=>{if(CG===G)cgOver(`<div class="cgbig">🧺 Yum!</div><div>Every mandazi is in the right basket. <b>+3 ⭐</b></div>`+cgEnd("cgSort()","Next round ▶"))},900)}}
-  else{cgSnd.boing();m.classList.add("shake");g.classList.add("bad");setTimeout(()=>{m.classList.remove("shake");g.classList.remove("bad")},450);talk(`Hmm, not that one. ${r[6]}`)}};
+  if(m.dataset.b==g.dataset.b){cgSnd.pop();setTimeout(cgSnd.star,140);G.streak++;const wasGold=m.classList.contains("gold");if(wasGold){G.bonus++;rtBurst&&rtBurst(g,10);talk("A golden mandazi! Bonus star!")}if(G.streak==3)cgToast("🔥 3 in a row! Hot mandazi!");m.remove();const sm=document.createElement("div");sm.className="smo"+(wasGold?" gold":"");sm.innerHTML=`<i class="ck"></i><span class="mr">${m.dataset.w}</span><i class="ch"></i><i class="ck"></i>`;cq("#gcs"+g.dataset.b).appendChild(sm);g.classList.add("good");setTimeout(()=>g.classList.remove("good"),700);talk(m.dataset.w);
+   if(!--G.left){clearTimeout(G.vn);clearTimeout(G.vt);bis.hidden=true;const tot=3+G.bonus;cgWin("sort",tot);talk("All the mandazi are packed! Yum!");setTimeout(()=>{if(CG===G)cgOver(`<div class="cgbig">🧺 Yum!</div><div>Every mandazi is in the right basket. <b>+${tot} ⭐</b>${G.bonus?` (${G.bonus} bonus)`:""}</div>`+cgEnd("cgSort()","Next round ▶"))},900)}}
+  else{G.streak=0;cgSnd.boing();m.classList.add("shake");g.classList.add("bad");setTimeout(()=>{m.classList.remove("shake");g.classList.remove("bad")},450);talk(`Hmm, not that one. ${r[6]}`)}};
  boxes.forEach(g=>{g.tabIndex=0;g.setAttribute("role","button");g.setAttribute("aria-label","Put it here: "+g.querySelector("b").textContent);g.addEventListener("click",()=>{if(G.sel)drop(G.sel,g)});g.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&G.sel){e.preventDefault();drop(G.sel,g)}})});
  document.querySelectorAll(".mm").forEach(m=>m.addEventListener("click",e=>{if(e.detail!==0)return;talk(m.dataset.w);const on=G.sel!==m;document.querySelectorAll(".mm").forEach(o=>o.classList.remove("sel"));G.sel=on?m:null;if(on){m.classList.add("sel");boxes[0].focus()}}));
  document.querySelectorAll(".mm").forEach(m=>m.addEventListener("pointerdown",e=>{e.preventDefault();const r0=m.getBoundingClientRect(),ox=e.clientX-r0.left,oy=e.clientY-r0.top,sx=e.clientX,sy=e.clientY;let drag=0;try{m.setPointerCapture(e.pointerId)}catch(_){}
@@ -2559,7 +2580,7 @@ function sgSling(){cgStop();const W=800,H=450,R0=[140,300],GR=900,K=6.2,GY=418;
  app(cgShell("Slingshot Rhymes","🥭","Pull back the mango and let go. Hit the mug with the word that rhymes!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><p class="cgtip">Drag the mango back, aim, and let go. Keys: ← → aim, ↑ ↓ power, Space to launch.</p>`));
  const[c,x]=cgCanvas(cq("#cgst"),W,H),G=sgNew({st:"ready",m:{x:R0[0],y:R0[1],vx:0,vy:0,rot:0},pull:null,drag:0,round:0,ka:42,kp:95,kb:0,t:0});CG=G;
  const home=()=>{G.st="ready";G.m={x:R0[0],y:R0[1],vx:0,vy:0,rot:0};G.pull=null};
- const round=()=>{const k=pp(RK),g=shuf(RG[k]),ds=shuf(RW.filter(w=>rime(w)!=k&&w.length<=5)).slice(0,2),xs=shuf([470,600,730]);G.base=g[0];G.ans=g[1];G.mugs=shuf([g[1],...ds]).map((w,i)=>({w,x:xs[i],y:160+R(140),ph:Math.random()*6,hit:0,wob:0,cd:0}));G.msg=`Which word rhymes with ${G.base.toUpperCase()}?`;G.mt=99;talk(`Find the word that rhymes with ${G.base}.`)};
+ const round=()=>{const k=pp(RK),g=shuf(RG[k]),ds=shuf(RW.filter(w=>rime(w)!=k&&w.length<=5)).slice(0,2),xs=[470,600,730],ys=[318+R(16),238+R(24),158+R(24)];G.base=g[0];G.ans=g[1];G.mugs=shuf([g[1],...ds]).map((w,i)=>({w,x:xs[i],y:ys[i],ph:Math.random()*6,hit:0,wob:0,cd:0}));G.msg=`Which word rhymes with ${G.base.toUpperCase()}?`;G.mt=99;talk(`Find the word that rhymes with ${G.base}.`)};
  const mx=mg=>mg.x+Math.sin(G.t*1.4+mg.ph)*8;
  const kPull=()=>{const a=G.ka*Math.PI/180;return[Math.cos(a)*G.kp,-Math.sin(a)*G.kp]};
  const fire=()=>{const p=G.pull;G.drag=0;G.kb=0;if(!p||Math.hypot(p[0],p[1])<15){home();return}G.st="fly";G.m={x:R0[0],y:R0[1],vx:p[0]*K,vy:p[1]*K,rot:0};G.pull=null;sgSnd.twang()};
@@ -2571,7 +2592,7 @@ function sgSling(){cgStop();const W=800,H=450,R0=[140,300],GR=900,K=6.2,GY=418;
  cgLoop(G,(dt,t)=>{G.t=t;const m=G.m;
   if(G.st=="ready"&&!G.drag){const a=(CGK.ArrowLeft?1:0)-(CGK.ArrowRight?1:0),p=(CGK.ArrowUp?1:0)-(CGK.ArrowDown?1:0);if(a||p){G.kb=1;G.ka=Math.max(8,Math.min(80,G.ka+a*45*dt));G.kp=Math.max(30,Math.min(120,G.kp+p*70*dt))}if(G.kb){G.pull=kPull();m.x=R0[0]-G.pull[0];m.y=R0[1]-G.pull[1]}}
   if(G.st=="fly"){m.vy+=GR*dt;m.x+=m.vx*dt;m.y+=m.vy*dt;m.rot+=m.vx*dt*.02;
-   for(const mg of G.mugs){mg.cd=Math.max(0,mg.cd-dt);if(mg.hit||mg.cd)continue;const X=mx(mg);const near=mg.w==G.ans?66:46;if(Math.abs(m.x-X)<near&&Math.abs(m.y-mg.y)<near-4){
+   for(const mg of G.mugs){mg.cd=Math.max(0,mg.cd-dt);if(mg.hit||mg.cd)continue;const X=mx(mg);const near=mg.w==G.ans?66:40;if(Math.abs(m.x-X)<near&&Math.abs(m.y-mg.y)<near-4){
     if(mg.w==G.ans){mg.hit=1;G.st="hit";sgSnd.splat();cgBurst(G.parts,m.x,m.y,"#fffaf0",28);cgBurst(G.parts,m.x,m.y,"#8a5a32",14);const n=sgGood(G);G.msg=`Splat! ${G.base.toUpperCase()} and ${mg.w.toUpperCase()} rhyme! +${n} ⭐`;G.mt=99;talk(`Splat! ${G.base} and ${mg.w} rhyme!`);
      setTimeout(()=>{if(CG!==G)return;G.round++;if(G.round>=5)sgEnd(G,"sling","🍡 Splat-tastic!","sgSling()");else{home();round()}},2000)}
     else{mg.wob=1;mg.cd=.8;sgBad(G);cgSnd.boing();m.vx*=-.35;m.vy=-140;G.msg=`${G.base.toUpperCase()} and ${mg.w.toUpperCase()} don't rhyme. Try again!`;G.mt=99;talk(`${G.base} and ${mg.w} do not rhyme. Try again!`)}break}}
@@ -2594,7 +2615,7 @@ function sgSling(){cgStop();const W=800,H=450,R0=[140,300],GR=900,K=6.2,GY=418;
 /* ---------- 3. Firefly Sky-Writer (tracing) ---------- */
 function sgFly(){cgStop();const W=800,H=450,lv=S.level||1,ix=Math.max(0,Math.min(9,lv-11)),lets=LS.slice(0,Math.max(6,Math.min(LS.length,rpCov("s3_snd")+3))),cw=CV.filter(w=>w.length==3&&[...w].every(ch=>TG[ch]));
  app(cgShell("Firefly Sky-Writer","✨","Watch the fireflies write in the sky. Then trace their glowing path before it fades!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="cgrow"><button class="cgk cgsm" id="sgfr">🔁 Show me again</button><button class="cgk cgsm" id="sgfs">⏭ Skip</button></div><p class="cgtip">Trace with your finger or mouse. The path fades slower while you are tracing.</p>`));
- const[c,x]=cgCanvas(cq("#cgst"),W,H),seq=[0,1,0,1,0].map(k=>k?pp(cw):pp(lets.filter(ch=>TG[ch]))),G=sgNew({i:0,down:0,trail:[],lp:null});CG=G;
+ const[c,x]=cgCanvas(cq("#cgst"),W,H),seq=[0,0,1,0,1,0,1].map(k=>k?pp(cw):pp(lets.filter(ch=>TG[ch]))),G=sgNew({i:0,down:0,trail:[],lp:null,sky:[],bon:[],bt:0});CG=G;
  const build=it=>{const ch=[...it],gl=ch.map(k=>TG[k]),wd=gl.map(g=>{let a=1e9,b=-1e9;g.forEach(s=>s.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0])}));return[a,Math.max(b-a,8)]}),gap=20,tot=wd.reduce((a,b)=>a+b[1],0)+gap*(ch.length-1),hh=ch.some(k=>"gjpqy".includes(k))?115:80,s=Math.min(3.4,640/tot,320/hh),ox=(W-tot*s)/2,oy=(H-hh*s)/2+6;
   let cx=0,si=0;const P=[];gl.forEach((g,li)=>{g.forEach(st=>{si++;const r=trRes(st);r.forEach((p,pi)=>P.push({x:(p[0]-wd[li][0]+cx)*s+ox,y:p[1]*s+oy,c:0,si,fs:pi==0,ls:pi==r.length-1}))});cx+=wd[li][1]+gap});return P};
  const start=keep=>{const it=seq[G.i];G.it=it;G.P=build(it);G.ss={};G.se={};G.ph="swarm";G.sw=0;G.glow=1;G.fade=it.length>1?26:18;G.ff=Array.from({length:12},()=>({x:Math.random()*W,y:Math.random()*H}));
@@ -2605,25 +2626,33 @@ function sgFly(){cgStop();const W=800,H=450,lv=S.level||1,ix=Math.max(0,Math.min
  const sgDone=P=>{const m={};P.forEach(q=>{const a=m[q.si]||(m[q.si]=[0,0]);a[1]++;if(q.c)a[0]++});return Object.entries(m).every(([si,[c,n]])=>c/n>=(n<=3?1:.95)&&G.ss[si]&&G.se[si])};
  const tol=26,cover=(px,py)=>{let on=0;for(const p of G.P){const d=Math.hypot(p.x-px,p.y-py);if(d<tol){if(!p.c)p.c=1;on=1}if(d<22){if(p.fs)G.ss[p.si]=1;if(p.ls)G.se[p.si]=1}}return on};
  const at=e=>cgPt(c,e,W,H);
- c.addEventListener("pointerdown",e=>{e.preventDefault();if(G.ph!="trace")return;G.down=1;try{c.setPointerCapture(e.pointerId)}catch(_){}G.lp=at(e);cover(...G.lp)});
+ c.addEventListener("pointerdown",e=>{e.preventDefault();if(G.ph=="bonus"){const[px,py]=at(e);for(const b of G.bon)if(!b.got&&Math.hypot(b.x-px,b.y-py)<38){b.got=1;G.pts++;cgSnd.star();for(let k=0;k<14;k++)G.parts.push({x:b.x,y:b.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,l:.7,c:pp(["#fff6a8","#ffd34d","#fff"]),r:2+Math.random()*2});G.msg=`Caught one! +1 ⭐`;G.mt=99;break}return}if(G.ph!="trace")return;G.down=1;try{c.setPointerCapture(e.pointerId)}catch(_){}G.lp=at(e);cover(...G.lp)});
  c.addEventListener("pointermove",e=>{if(!G.down||G.ph!="trace")return;const p=at(e),a=G.lp||p,n=Math.max(1,Math.ceil(Math.hypot(p[0]-a[0],p[1]-a[1])/8));let on=0;for(let k=1;k<=n;k++)on=cover(a[0]+(p[0]-a[0])*k/n,a[1]+(p[1]-a[1])*k/n)||on;G.lp=p;G.hue=(G.hue||0)+12;
   G.trail.push({x:p[0],y:p[1],l:.7,on});if(on&&Math.random()<.7)G.parts.push({x:p[0],y:p[1],vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80,l:.6,c:`hsl(${G.hue%360},100%,65%)`,r:2+Math.random()*3});
   if(sgDone(G.P))win()});
  const up=()=>{G.down=0;G.lp=null};c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
  const win=()=>{if(G.ph!="trace")return;G.ph="done";G.down=0;const n=sgGood(G);cgSnd.chime();sgSnd.sparkle();G.P.forEach((p,i)=>{if(i%4==0)G.parts.push({x:p.x,y:p.y,vx:(Math.random()-.5)*160,vy:-60-Math.random()*120,l:1,c:`hsl(${(i*9)%360},100%,65%)`,r:2+Math.random()*3})});
-  const it=G.it;G.msg=`Beautiful! +${n} ⭐`;G.mt=99;talk(it.length>1?`You wrote ${it}! ${it}.`:`${it.toUpperCase()}! ${it.toUpperCase()} says ${PH[it][0]}, like ${PH[it][1]}.`);setTimeout(()=>{if(CG===G)next()},2600)};
+  const it=G.it;G.msg=`Beautiful! +${n} ⭐`;G.mt=99;talk(it.length>1?`You wrote ${it}! ${it}.`:`${it.toUpperCase()}! ${it.toUpperCase()} says ${PH[it][0]}, like ${PH[it][1]}.`);
+  /* what you traced becomes a glowing word in the sky that stays for the whole game */
+  G.sky.push({t:it,x:0});const tot=G.sky.reduce((a,q)=>a+q.t.length*16+26,0);let sx=(W-tot)/2;G.sky.forEach(q=>{q.x=sx+q.t.length*8;sx+=q.t.length*16+26});
+  setTimeout(()=>{if(CG!==G)return;G.ph="bonus";G.bt=4.5;G.bon=Array.from({length:5},()=>({x:120+Math.random()*(W-240),y:140+Math.random()*(H-240),a:Math.random()*6,s:.6+Math.random()*.8,got:0}));G.msg="Bonus! Tap the golden fireflies!";G.mt=99;talk("Bonus! Tap the golden fireflies!")},2200)};
  start();
  cgLoop(G,(dt,t)=>{const N=G.P.length;
   if(G.ph=="swarm"){G.sw=Math.min(1,G.sw+dt/(G.it.length>1?3.2:2.2));if(G.sw>=1){G.ph="trace";G.msg=`Your turn! Trace the ${G.it.length>1?"word":"letter"} ${G.it}.`;G.mt=99}}
+  else if(G.ph=="bonus"){G.bt-=dt;if(G.bt<=0||G.bon.every(b=>b.got)){G.ph="done";if(G.bon.every(b=>b.got)){cgSnd.chime();G.msg="You caught them all!";G.mt=99}setTimeout(()=>{if(CG===G)next()},700)}}
   else if(G.ph=="trace"){G.glow-=dt/G.fade*(G.down?.3:1);if(G.glow<=0){G.ph="gone";sgBad(G);cgSnd.boing();G.msg="The fireflies flew away! Let’s watch again.";G.mt=99;talk("The fireflies flew away! Let's watch again.");setTimeout(()=>{if(CG===G&&G.ph=="gone")start(1)},1800)}}
   cgSky(x,W,H,t,0);cgPines(x,W,H-4,0,0,"#10284a",34,1.5);
+  if(G.sky.length){x.save();x.font="700 22px Fredoka, sans-serif";x.textAlign="center";x.textBaseline="middle";x.shadowColor="#f4ff9a";x.shadowBlur=12;G.sky.forEach((q,k)=>{x.globalAlpha=.75+.25*Math.sin(t*2+k);x.fillStyle="#fffbd0";x.fillText(q.t,q.x,72)});x.restore()}
+  if(G.ph=="bonus")for(const b of G.bon){if(b.got)continue;b.a+=dt*b.s*2;b.x+=Math.cos(b.a)*70*dt;b.y+=Math.sin(b.a*1.3)*55*dt;b.x=Math.max(40,Math.min(W-40,b.x));b.y=Math.max(110,Math.min(H-40,b.y));
+   const gg=x.createRadialGradient(b.x,b.y,1,b.x,b.y,26);gg.addColorStop(0,"rgba(255,230,90,1)");gg.addColorStop(1,"rgba(255,200,40,0)");x.fillStyle=gg;x.fillRect(b.x-26,b.y-26,52,52);x.fillStyle="#fff7b0";x.beginPath();x.arc(b.x,b.y,6,0,7);x.fill()}
+  if(G.ph=="bonus"){x.fillStyle="rgba(255,255,255,.2)";cgRR(x,W/2-150,H-34,300,12,6);x.fill();x.fillStyle="#ffd34d";cgRR(x,W/2-150,H-34,300*Math.max(0,G.bt/4.5),12,6);x.fill()}
   const lit=G.ph=="swarm"?Math.floor(G.sw*N):N,ga=G.ph=="trace"?Math.max(0,G.glow):G.ph=="gone"?0:1;
   x.shadowColor="#f4ff9a";x.shadowBlur=14;for(let i=0;i<lit;i++){const p=G.P[i];if(p.c&&G.ph!="swarm"){x.fillStyle=`hsl(${(i*6+t*90)%360},100%,66%)`;x.globalAlpha=1;x.beginPath();x.arc(p.x,p.y,6.5,0,7);x.fill()}else if(ga>0){x.globalAlpha=ga*(.55+.45*Math.sin(t*4+i*.3)**2);x.fillStyle="#f4ff9a";x.beginPath();x.arc(p.x,p.y,5.5,0,7);x.fill()}}x.globalAlpha=1;x.shadowBlur=0;
   for(const[k,f]of G.ff.entries()){let tx,ty;if(G.ph=="swarm"){const j=Math.max(0,Math.min(N-1,lit-k*Math.ceil(N/30)));tx=G.P[j].x;ty=G.P[j].y}else{tx=W/2+Math.cos(t*.7+k)*300;ty=60+Math.sin(t*.9+k*2)*30}f.x+=(tx-f.x)*Math.min(1,dt*6);f.y+=(ty-f.y)*Math.min(1,dt*6);
    const gg=x.createRadialGradient(f.x,f.y,1,f.x,f.y,14);gg.addColorStop(0,"rgba(255,250,170,.95)");gg.addColorStop(1,"rgba(255,250,170,0)");x.fillStyle=gg;x.fillRect(f.x-14,f.y-14,28,28);x.fillStyle="rgba(220,240,255,.7)";x.beginPath();x.ellipse(f.x-4,f.y-4,4,2.4,-.6+Math.sin(t*30)*.4,0,7);x.ellipse(f.x+4,f.y-4,4,2.4,.6-Math.sin(t*30)*.4,0,7);x.fill()}
   for(let i=G.trail.length-1;i>=0;i--){const q=G.trail[i];q.l-=dt;if(q.l<=0){G.trail.splice(i,1);continue}x.globalAlpha=q.l;x.fillStyle=q.on?"#ffffff":"#8aa0c0";x.beginPath();x.arc(q.x,q.y,q.on?5:3,0,7);x.fill()}x.globalAlpha=1;
   if(G.ph=="trace"){x.fillStyle="rgba(255,255,255,.2)";cgRR(x,W/2-150,H-34,300,12,6);x.fill();x.fillStyle="#f4ff9a";cgRR(x,W/2-150,H-34,300*Math.max(0,G.glow),12,6);x.fill()}
-  cgParts(x,G.parts,dt);sgHud(x,G,W,`${G.i+1} of ${seq.length}`);if(G.mt>0&&G.ph!="trace")sgPill(x,W,H-30,G.msg);else if(G.ph=="trace"){x.font="600 19px Fredoka, sans-serif";x.fillStyle="#fff3c4";x.textAlign="center";x.textBaseline="top";x.fillText(G.msg,W/2,40)}})}
+  cgParts(x,G.parts,dt);sgHud(x,G,W,`${G.i+1} of ${seq.length}`);if(G.mt>0&&G.ph!="trace"&&G.ph!="bonus")sgPill(x,W,H-30,G.msg);else if(G.ph=="bonus"){x.font="600 19px Fredoka, sans-serif";x.fillStyle="#fff3c4";x.textAlign="center";x.textBaseline="top";x.fillText(G.msg,W/2,40)}else if(G.ph=="trace"){x.font="600 19px Fredoka, sans-serif";x.fillStyle="#fff3c4";x.textAlign="center";x.textBaseline="top";x.fillText(G.msg,W/2,40)}})}
 
 /* ---------- 4. Campfire Echo (read aloud to Ember) ---------- */
 const SGE=[["ch","chick","🐤"],["ch","cheese","🧀"],["ch","chair","🪑"],["sh","ship","🚢"],["sh","shell","🐚"],["sh","sheep","🐑"],["sh","fish","🐟"],["th","thumb","👍"],["th","bath","🛁"],["wh","whale","🐳"],["ck","duck","🦆"],["ck","rock","🪨"],["st","star","⭐"],["fr","frog","🐸"],["","camp","🏕️"],["","tent","⛺"],["","fire","🔥"],["","moon","🌙"],["","tree","🌳"],["","lion","🦁"]];
@@ -2634,13 +2663,17 @@ function sgEmber(x,cx,by,sz,t,dance,listen,sad){x.save();x.translate(cx,by);cons
  const ey=-58;x.fillStyle="#fff";x.beginPath();x.ellipse(-16,ey,10,listen?13:11,0,0,7);x.ellipse(16,ey,10,listen?13:11,0,0,7);x.fill();x.fillStyle="#3a1a05";x.beginPath();x.arc(-14,ey+2,5,0,7);x.arc(18,ey+2,5,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(-12,ey,1.8,0,7);x.arc(20,ey,1.8,0,7);x.fill();
  x.strokeStyle="#7a2a05";x.lineWidth=4;x.lineCap="round";x.beginPath();if(sad)x.arc(0,-24,12,-2.6,-.5);else if(dance>0){x.fillStyle="#7a2a05";x.arc(0,-34,13,.1,3.04);x.fill()}else x.arc(0,-36,11,.4,2.74);x.stroke();
  x.fillStyle="rgba(255,120,120,.45)";x.beginPath();x.arc(-30,-42,7,0,7);x.arc(30,-42,7,0,7);x.fill();x.restore()}
-function sgEcho(){cgStop();const W=800,H=330,list=shuf([...shuf(SGE.filter(e=>e[0])).slice(0,3),...shuf(SGE.filter(e=>!e[0])).slice(0,2)]),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- app(cgShell("Campfire Echo","🔥","Read the word out loud to Ember the campfire. Ember dances when it hears you!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="sgec"><div class="sgblend" id="sgbl"></div><div class="sgword" id="sgwd"></div><div class="cgrow"><button class="btn" id="sgmic">🎤 Say it</button><button class="cgk cgsm" id="sghear">🔊 Hear it</button></div><p class="sgheard" id="sghd" aria-live="polite"></p><p class="cgtip"><button class="cgk cgsm" id="sgok">✅ I said it out loud</button><br><small>No microphone? Read the word to a grown-up, then tap the green button.</small></p></div>`));
- const[c,x]=cgCanvas(cq("#cgst"),W,H),G=sgNew({i:0,size:1,dance:0,sad:0,listen:0,busy:0,rec:null});CG=G;
+function sgEcho(){cgStop();const W=800,H=330,list=shuf([...shuf(SGE.filter(e=>e[0])).slice(0,3),...shuf(SGE.filter(e=>!e[0])).slice(0,3)]),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ app(cgShell("Campfire Echo","🔥","Read the word out loud to Ember the campfire. Ember dances when it hears you!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="sgec"><div class="sgblend" id="sgbl"></div><div class="sgword" id="sgwd"></div><div class="cgrow"><button class="btn" id="sgmic">🎤 Say it</button><button class="cgk cgsm" id="sghear">🔊 Hear it</button></div><div class="cgrow sgjudge" id="sgjd" hidden><button class="btn sgyes" id="sgyes">👍 Ember is right</button><button class="btn sgno" id="sgno">👎 Ember is wrong</button></div><p class="sgheard" id="sghd" aria-live="polite"></p><p class="cgtip" id="sgoktip"><button class="cgk cgsm" id="sgok">✅ I said it out loud</button><br><small>No microphone? Read the word to a grown-up, then tap the green button.</small></p></div>`));
+ const[c,x]=cgCanvas(cq("#cgst"),W,H),G=sgNew({i:0,size:1,dance:0,sad:0,listen:0,busy:0,rec:null,logs:0,sky:[],mode:"say",said:""});CG=G;
  const hd=m=>{const e=cq("#sghd");if(e)e.textContent=m},btn=cq("#sgmic");
- const show=()=>{const[p,w]=list[G.i];cq("#sgbl").innerHTML=p?`Sound team: <b>${p.toUpperCase()}-</b>`:"Camp word";cq("#sgwd").innerHTML=p?esc(w).replace(p,`<span class="sghl">${p}</span>`):esc(w);hd(SR?"Tap 🎤, then read the word out loud.":"Read the word out loud to a grown-up, then tap ✅.");talk(p?`Read this word. It has the sound team ${p}.`:"Read this word out loud.")};
- const good=how=>{if(G.busy||G.done)return;G.busy=1;const[p,w,e]=list[G.i],n=sgGood(G);G.size=Math.min(1.75,G.size+.15);G.dance=2.6;cgSnd.chime();sgSnd.crackle();for(let k=0;k<40;k++)G.parts.push({x:W/2+(Math.random()-.5)*80,y:H-90,vx:(Math.random()-.5)*260,vy:-200-Math.random()*260,l:1.2,c:pp(["#ffb020","#ff6a00","#fff2a8","#ffd34d"]),r:2+Math.random()*3,g:1});
-  cq("#sgwd").innerHTML=`${esc(w)} <span>${e}</span>`;hd(how?`Ember heard “${how}”! +${n} ⭐`:`Great reading! +${n} ⭐`);talk(`Yes! ${w}!`);setTimeout(()=>{if(CG!==G)return;G.busy=0;G.i++;if(G.i>=list.length)sgEnd(G,"echo","🔥 Ember is dancing!","sgEcho()");else show()},2600)};
+ const show=()=>{const[p,w]=list[G.i];G.mode=G.i%2?"judge":"say";cq("#sgbl").innerHTML=G.mode=="judge"?"Listen to Ember! Is Ember right?":p?`Sound team: <b>${p.toUpperCase()}-</b>`:"Camp word";cq("#sgwd").innerHTML=p?esc(w).replace(p,`<span class="sghl">${p}</span>`):esc(w);
+  const J=G.mode=="judge";cq("#sgjd").hidden=!J;cq("#sgmic").hidden=J;cq("#sgoktip").hidden=J;
+  if(J){const others=SGE.map(e=>e[1]).filter(v=>v!=w);G.said=Math.random()<.5?w:pp(others);hd("Read the word yourself, then listen to Ember. Tap 👍 or 👎.");talk("Read the word. Now listen to Ember.");setTimeout(()=>{if(CG===G&&G.mode=="judge")talk(G.said)},1900)}
+  else{hd(SR?"Tap 🎤, then read the word out loud.":"Read the word out loud to a grown-up, then tap ✅.");talk(p?`Read this word. It has the sound team ${p}.`:"Read this word out loud.")}};
+ const judge=yes=>{if(G.busy||G.done||G.mode!="judge")return;const w=list[G.i][1],right=(G.said==w)==yes;if(right)good(G.said==w?"":`not ${G.said}`);else{sgBad(G);G.sad=1.4;cgSnd.boing();hd(G.said==w?`Ember did say “${w}”. Look again and listen!`:`Look closely: the word is not “${G.said}”. Listen again!`);talk(G.said==w?`Ember said ${w}. That matches!`:`Ember said ${G.said}. Does that match the word?`)}};
+ const good=how=>{if(G.busy||G.done)return;G.busy=1;const[p,w,e]=list[G.i],n=sgGood(G);G.logs++;G.sky.push({x:60+Math.random()*(W-120),y:24+Math.random()*120,r:6+Math.random()*5,ph:Math.random()*6,born:0});if(G.streak==3)hd("Magic flames! 🔥");G.size=Math.min(1.75,G.size+.15);G.dance=2.6;cgSnd.chime();sgSnd.crackle();for(let k=0;k<40;k++)G.parts.push({x:W/2+(Math.random()-.5)*80,y:H-90,vx:(Math.random()-.5)*260,vy:-200-Math.random()*260,l:1.2,c:pp(["#ffb020","#ff6a00","#fff2a8","#ffd34d"]),r:2+Math.random()*3,g:1});
+  cq("#sgwd").innerHTML=`${esc(w)} <span>${e}</span>`;hd(G.mode=="judge"?(how?`Right! Ember said it wrong. The word is ${w}. +${n} ⭐`:`Right! Ember read it well. +${n} ⭐`):how?`Ember heard “${how}”! +${n} ⭐`:`Great reading! +${n} ⭐`);talk(G.mode=="judge"&&how?`Yes, good listening! The word is ${w}.`:`Yes! ${w}!`);setTimeout(()=>{if(CG!==G)return;G.busy=0;G.i++;if(G.i>=list.length)sgEnd(G,"echo","🔥 Ember is dancing!","sgEcho()");else show()},2600)};
  const check=alts=>{const w=list[G.i][1],nm=s=>s.toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean),ok=alts.some(a=>nm(a).some(v=>v==w||v==w+"s"||v==w+"es"||(w.length>=4&&sgLev(v,w)<=1)));
   if(ok)good(alts[0]);else{sgBad(G);G.sad=1.4;cgSnd.boing();hd(`Ember heard “${alts[0]||"…"}”. Try again!`);}};
  const stopRec=()=>{if(G.rec){try{G.rec.stop()}catch(e){}}};
@@ -2650,29 +2683,31 @@ function sgEcho(){cgStop();const W=800,H=330,list=shuf([...shuf(SGE.filter(e=>e[
   r.onerror=e=>{got=1;hd(e.error=="not-allowed"||e.error=="service-not-allowed"?"Ember needs permission to use the microphone. Allow it, or read to a grown-up and tap ✅.":e.error=="no-speech"?"Ember didn’t hear anything. Tap 🎤 and read a little louder!":e.error=="network"?"Ember’s ears need the internet. Read to a grown-up and tap ✅.":"Ember couldn’t hear you. Try again!")};
   r.onend=()=>{G.rec=null;G.listen=0;const b=cq("#sgmic");if(b)b.textContent="🎤 Say it";try{if(S.music)music()}catch(e){}if(!got&&CG===G)hd("Ember didn’t catch that. Tap 🎤 and try again!")};
   try{r.start()}catch(e){G.rec=null;G.listen=0;btn.textContent="🎤 Say it";hd("Ember’s ears are busy. Try again in a second!")}};
- cq("#sghear").onclick=()=>{if(!G.busy)talk(list[G.i][1])};cq("#sgok").onclick=()=>good("");
+ cq("#sghear").onclick=()=>{if(!G.busy)talk(G.mode=="judge"?G.said:list[G.i][1])};cq("#sgok").onclick=()=>good("");cq("#sgyes").onclick=()=>judge(true);cq("#sgno").onclick=()=>judge(false);
  G.off=()=>stopRec();show();
  cgLoop(G,(dt,t)=>{G.dance=Math.max(0,G.dance-dt);G.sad=Math.max(0,G.sad-dt);
-  cgSky(x,W,H,t,0);cgPines(x,W,H-40,0,0,"#122a3f",36,1.8);x.fillStyle="#2a4a35";x.fillRect(0,H-42,W,42);
+  cgSky(x,W,H,t,0);for(const st of G.sky){st.born=Math.min(1,st.born+dt*1.5);cgStarS(x,st.x,st.y,st.r*st.born*(1+.15*Math.sin(t*3+st.ph)),t*.3+st.ph)}
+  cgPines(x,W,H-40,0,0,"#122a3f",36,1.8);x.fillStyle="#2a4a35";x.fillRect(0,H-42,W,42);
   x.strokeStyle="#6b3e1e";x.lineWidth=14;x.lineCap="round";x.beginPath();x.moveTo(W/2-60,H-30);x.lineTo(W/2+60,H-50);x.moveTo(W/2+60,H-30);x.lineTo(W/2-60,H-50);x.stroke();
+  for(let k=0;k<Math.min(G.logs,6);k++){const sx=(k%2?1:-1)*(78+Math.floor(k/2)*22),sy=H-30-Math.floor(k/2)*4;x.strokeStyle="#7a4722";x.lineWidth=12;x.beginPath();x.moveTo(W/2+sx-22,sy);x.lineTo(W/2+sx+22,sy-6);x.stroke();x.fillStyle="#c9925a";x.beginPath();x.ellipse(W/2+sx+(sx>0?22:-22),sy-(sx>0?6:0),5,6,0,0,7);x.fill()}
   x.fillStyle="#7d8794";for(let i=-3;i<=3;i++){x.beginPath();x.ellipse(W/2+i*24,H-24,13,8,0,0,7);x.fill()}
   if(Math.random()<.25+G.dance*.4)G.parts.push({x:W/2+(Math.random()-.5)*40,y:H-120*G.size,vx:(Math.random()-.5)*50,vy:-40-Math.random()*60,l:1,c:pp(["#ffb020","#fff2a8"]),r:1.5});
-  sgEmber(x,W/2,H-44,G.size*(G.sad>0?.9:1),t,G.dance,G.listen,G.sad>0);cgParts(x,G.parts,dt);
+  if(G.streak>=3)x.filter=`hue-rotate(${(t*60)%360}deg) saturate(1.3)`;sgEmber(x,W/2,H-44,G.size*(G.sad>0?.9:1),t,G.dance,G.listen,G.sad>0);x.filter="none";cgParts(x,G.parts,dt);
   if(G.listen){x.font="34px serif";x.textAlign="center";x.fillText("👂",W/2+110,H-170+Math.sin(t*6)*4)}
   sgHud(x,G,W,`Word ${Math.min(G.i+1,list.length)} of ${list.length}`)})}
 
-/* ---------- 5. Tembo's Backpack Balance (categories) ---------- */
+/* ---------- 5. Kibo's Backpack Balance (categories) ---------- */
 const SGB=[[["Things you WEAR","WEAR","👕"],["Things you EAT","EAT","🍎"],[["hat","🧢"],["boots","🥾"],["socks","🧦"],["coat","🧥"],["scarf","🧣"],["gloves","🧤"]],[["mango","🥭"],["maize","🌽"],["bread","🍞"],["carrot","🥕"],["banana","🍌"],["egg","🥚"]]],
  [["CAMP GEAR","GEAR","🎒"],["ANIMALS","ANIMALS","🐾"],[["tent","⛺"],["map","🗺️"],["compass","🧭"],["flashlight","🔦"],["lantern","🏮"],["rope","🪢"]],[["zebra","🦓"],["fox","🦊"],["owl","🦉"],["frog","🐸"],["rabbit","🐰"],["duck","🦆"]]],
  [["Things in the SKY","SKY","☁️"],["Things in the WATER","WATER","💧"],[["sun","☀️"],["moon","🌙"],["star","⭐"],["cloud","☁️"],["bird","🐦"],["kite","🪁"]],[["fish","🐟"],["boat","⛵"],["whale","🐳"],["crab","🦀"],["seal","🦭"],["octopus","🐙"]]]];
 function sgBear(){cgStop();const W=800,H=450,BX=400,s=cgS(),set=SGB[(s.w.bear||0)%SGB.length],L0=shuf(set[2]).slice(0,4),R0=shuf(set[3]).slice(0,4),q=[];for(let i=0;i<4;i++)q.push(...shuf([[...L0[i],0],[...R0[i],1]]));
- app(cgShell("Tembo's Backpack Balance","🐘","Read each word. Drag it into the right side of Tembo's backpack to keep Tembo balanced!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="cgpad"><button class="cgk sgside" id="sgl">◀ ${set[0][1]}</button><button class="cgk sgside" id="sgr">${set[1][1]} ▶</button></div><p class="cgtip">Drag a falling item onto a side of the backpack. Or tap an item, then tap a side button. Keys: ← and →.</p>`));
+ app(cgShell("Kibo's Backpack Balance","🐘","Read each word. Drag it into the right side of Kibo's backpack to keep Kibo balanced!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="cgpad"><button class="cgk sgside" id="sgl">◀ ${set[0][1]}</button><button class="cgk sgside" id="sgr">${set[1][1]} ▶</button></div><p class="cgtip">Drag a falling item onto a side of the backpack. Or tap an item, then tap a side button. Keys: ← and →.</p>`));
  const[c,x]=cgCanvas(cq("#cgst"),W,H),G=sgNew({q,act:[],cnt:[0,0],stack:[[],[]],done8:0,ang:0,av:0,spawn:.6,drag:null,sel:null,oops:0,fly:[]});CG=G;
  const tilt=()=>(G.cnt[1]-G.cnt[0])*.09;
  const lowest=()=>G.act.filter(a=>!a.drag).sort((a,b)=>b.y-a.y)[0];
  const send=(it,side)=>{if(!it||G.done)return;G.act=G.act.filter(a=>a!==it);G.sel=null;
   if(it[2]==side){const n=sgGood(G);G.cnt[side]++;G.done8++;G.fly.push({it,side,x:it.x,y:it.y,t:0});cgSnd.pop();setTimeout(sgSnd.sparkle,120);G.msg=`Yes! ${it[0]} goes with ${set[side][0].toLowerCase()}. +${n} ⭐`;G.mt=2.5;talk(`${it[0]}!`);
-   const d=G.cnt[0]-G.cnt[1];if(Math.abs(d)>=3){G.msg="Whoa! Tembo is tipping! Fill the other side!";G.mt=2.5}
+   const d=G.cnt[0]-G.cnt[1];if(Math.abs(d)>=3){G.msg="Whoa! Kibo is tipping! Fill the other side!";G.mt=2.5}
    if(G.done8>=8)setTimeout(()=>{if(CG===G)sgEnd(G,"bear","🐘 Perfect balance!","sgBear()")},900)}
   else{sgBad(G);G.av+=(side?1:-1)*2.6;G.oops=1.2;sgSnd.wobble();it.y=Math.min(it.y,140);it.vy=-160;G.act.push(it);G.msg=`Hmm, ${it[0]} is not in ${set[side][0].toLowerCase()}.`;G.mt=2.5;talk(`Hmm. ${it[0]} does not go with ${set[side][0].toLowerCase()}.`)}};
  const zone=(px,py)=>py>130&&px>BX-310&&px<BX-8?0:py>130&&px>BX+8&&px<BX+310?1:-1;
@@ -2683,7 +2718,7 @@ function sgBear(){cgStop();const W=800,H=450,BX=400,s=cgS(),set=SGB[(s.w.bear||0
  c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
  cq("#sgl").onclick=()=>send(G.sel||lowest(),0);cq("#sgr").onclick=()=>send(G.sel||lowest(),1);
  G.press=k=>{if(k=="ArrowLeft")send(G.sel||lowest(),0);if(k=="ArrowRight")send(G.sel||lowest(),1)};
- G.msg=`Left: ${set[0][0]}. Right: ${set[1][0]}.`;G.mt=4;talk(`Help Tembo the elephant pack! On the left, ${set[0][0].toLowerCase()}. On the right, ${set[1][0].toLowerCase()}.`);
+ G.msg=`Left: ${set[0][0]}. Right: ${set[1][0]}.`;G.mt=4;talk(`Help Kibo the elephant pack! On the left, ${set[0][0].toLowerCase()}. On the right, ${set[1][0].toLowerCase()}.`);
  const slot=(side,i)=>[BX+(side?1:-1)*(58+(i%2)*52),330-Math.floor(i/2)*48];
  cgLoop(G,(dt,t)=>{
   G.spawn-=dt;if(G.spawn<=0&&G.q.length&&G.act.length<2&&!G.done){const it=G.q.shift();it.x=110+R(W-220);it.y=-30;it.vy=38+G.done8*3;G.act.push(it);G.spawn=2.6}
@@ -2710,8 +2745,8 @@ function sgBear(){cgStop();const W=800,H=450,BX=400,s=cgS(),set=SGB[(s.w.bear||0
   cgParts(x,G.parts,dt);sgHud(x,G,W,`Packed ${G.done8} of 8`);if(G.mt>0){G.mt-=dt;sgPill(x,W,H,G.msg)}})}
 
 /* ---------- Super Games menu, reset and printable badges ---------- */
-const SGL=[["flash","🔦","Flashlight Search","Shine your light in the dark forest to find sight words.","#3f78b8","sgFlash"],["sling","🥭","Slingshot Rhymes","Launch mangoes at the mug with the rhyming word.","#e0654a","sgSling"],["fly","✨","Firefly Sky-Writer","Trace the letters and words the fireflies draw.","#d9a82a","sgFly"],["echo","🔥","Campfire Echo","Read words out loud to make Ember the campfire dance.","#c2512f","sgEcho"],["bear","🐘","Tembo's Backpack Balance","Sort camp items by group to keep Tembo balanced.","#2f7048","sgBear"]];
-CGB.push(["cg8","Night Owl","Win Flashlight Search","You found every word in the dark!","🔦",s=>(s.w.flash||0)>=1],["cg9","Sharp Shooter","Win Slingshot Rhymes","You splatted every rhyme!","🎯",s=>(s.w.sling||0)>=1],["cg10","Sky Writer","Win Firefly Sky-Writer","You wrote in the sky with fireflies!","✨",s=>(s.w.fly||0)>=1],["cg11","Echo Champion","Win Campfire Echo","Ember danced for your reading voice!","🎤",s=>(s.w.echo||0)>=1],["cg12","Balance Master","Win Tembo's Backpack Balance","You kept Tembo perfectly balanced!","🐘",s=>(s.w.bear||0)>=1],["cg13","Super Camper","Win all 5 Super Games","You won all five Super Games!","🏆",s=>SGL.every(g=>(s.w[g[0]]||0)>=1)]);
+const SGL=[["flash","🔦","Flashlight Search","Shine your light in the dark forest to find sight words.","#3f78b8","sgFlash"],["sling","🥭","Slingshot Rhymes","Launch mangoes at the mug with the rhyming word.","#e0654a","sgSling"],["fly","✨","Firefly Sky-Writer","Trace the letters and words the fireflies draw.","#d9a82a","sgFly"],["echo","🔥","Campfire Echo","Read words out loud to make Ember the campfire dance.","#c2512f","sgEcho"],["bear","🐘","Kibo's Backpack Balance","Sort camp items by group to keep Kibo balanced.","#2f7048","sgBear"]];
+CGB.push(["cg8","Night Owl","Win Flashlight Search","You found every word in the dark!","🔦",s=>(s.w.flash||0)>=1],["cg9","Sharp Shooter","Win Slingshot Rhymes","You splatted every rhyme!","🎯",s=>(s.w.sling||0)>=1],["cg10","Sky Writer","Win Firefly Sky-Writer","You wrote in the sky with fireflies!","✨",s=>(s.w.fly||0)>=1],["cg11","Echo Champion","Win Campfire Echo","Ember danced for your reading voice!","🎤",s=>(s.w.echo||0)>=1],["cg12","Balance Master","Win Kibo's Backpack Balance","You kept Kibo perfectly balanced!","🐘",s=>(s.w.bear||0)>=1],["cg13","Super Camper","Win all 5 Super Games","You won all five Super Games!","🏆",s=>SGL.every(g=>(s.w[g[0]]||0)>=1)]);
 const sgMenu=s=>`<div class="cghero sgh"><div class="cghs">🔦🍡✨🔥🐻</div><h2>Super Games</h2><p>Five new camp challenges. Get answers right in a row for bonus stars!</p></div><div class="cgm sgm">${SGL.map(q=>`<button class="cgcard" style="--c:${q[4]}" onclick="${q[5]}()"><span class="cgi">${q[1]}</span><span><b>${q[2]}</b><small>${q[3]}</small><em>${s.w[q[0]]?"Won "+s.w[q[0]]+"×":"New!"}</em></span></button>`).join("")}</div><div class="cgrow"><button class="cgk cgsm" onclick="sgPrint()">🖨️ See and print my camp badges</button><button class="cgk cgsm" onclick="sgReset()">↺ Reset camp stars</button></div>`;
 function sgReset(){if(!confirm("Reset your camp stars to 0? Badges you already earned will stay."))return;S.cg={stars:0,w:{}};save();games()}
 function sgPrint(){cgStop();const s=cgV(),bs=CGB.map(b=>[b,BG.find(x=>x.id==b[0])]).filter(z=>z[1]),got=bs.filter(([b,g])=>S.bd&&S.bd[g.id]).length,d=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
@@ -4618,6 +4653,23 @@ try{if(window.CHR&&ART&&ART.dog)Object.defineProperty(ART,"dog",{get(){return `<
   if(d>0){for(let i=0;i<Math.min(d,5);i++)fx("art/icons/mango.webp",tx,ty+30,{dx:(i-2)*10,dy:-46,s:28,d:900,dl:i*90})}
   else fx("art/icons/mango.webp",lx,ly,{dx:tx-lx,dy:ty-ly,s:36,d:650})},120);
 })();
+/* ===== Reading Trail: the stops sit on the path in Tiffany's trail painting, one stage at a time ===== */
+let TSTG=0;
+const TRP=[[70,825],[190,785],[320,745],[420,700],[468,655],[448,615],[410,585],[390,540],[395,495],[420,455],[500,410],[585,370],[520,335],[430,315],[470,292],[575,278],[560,250],[535,222],[548,196]];
+function trAt(t){const L=[0];for(let i=1;i<TRP.length;i++)L.push(L[i-1]+Math.hypot(TRP[i][0]-TRP[i-1][0],TRP[i][1]-TRP[i-1][1]));const d=t*L[L.length-1];
+ for(let i=1;i<TRP.length;i++)if(d<=L[i]){const u=(d-L[i-1])/(L[i]-L[i-1]);return[TRP[i-1][0]+(TRP[i][0]-TRP[i-1][0])*u,TRP[i-1][1]+(TRP[i][1]-TRP[i-1][1])*u]}return TRP[TRP.length-1]}
+map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TSTG)TSTG=cs;const st=STAGES[TSTG-1],ids=SKILLS.filter(s=>s.st==TSTG),n=ids.length;
+ const nodes=ids.map((s,k)=>{const[x,y]=trAt(n<2?.5:.04+k*(.92/(n-1))),sc=Math.max(.42,Math.min(1,(y-180)/650)),r=34*sc+8,i=SKI[s.id].ix,stt=rpSt(s.id),open=rpOpen(s.id)||stt>0,dn=stt>=3,m=rpDone(s.id)&&stt>=4,cur=s.id==nx.id;
+  const lab=`${s.n}: ${open?RPN[stt]:"locked until the steps before it are ready"}`;
+  return {x,y,r,cur,svg:`<g class="tn${dn?" done":""}${cur?" cur":""}${open?"":" lock"}${m?" m3":""}" style="--nc:${st[3]}" ${open?`role="button" tabindex="0" onclick="rpGoTo('${s.id}')" onkeydown="if(event.key=='Enter'||event.key==' ')rpGoTo('${s.id}')"`:'aria-disabled="true"'} aria-label="${esc(lab)}"><title>${esc(lab)}</title>
+<ellipse cx="${x}" cy="${y+r*.85}" rx="${r*.9}" ry="${r*.28}" fill="rgba(60,35,10,.28)"/>${cur?`<circle class="tnp" cx="${x}" cy="${y}" r="${r+6}"/>`:""}<circle class="tnc" cx="${x}" cy="${y}" r="${r}"/>${m||dn?`<image href="art/star.webp" x="${x-r*.62}" y="${y-r*.62}" width="${r*1.24}" height="${r*1.24}"/>`:open?`<text x="${x}" y="${y}" font-size="${r*.95}">${k+1}</text>`:`<text x="${x}" y="${y}" font-size="${r*.8}">🔒</text>`}</g>`}});
+ const cur=nodes.find(o=>o.cur);let walker="";if(cur){const h=cur.r*3.2,kn=(S.girl?"girl-":"boy-")+"walk";walker=`<g class="trw" pointer-events="none"><image data-ch="${kn}" href="${chHref(kn)}" x="${cur.x-cur.r*2.6-h*.3}" y="${cur.y+cur.r*.9-h}" width="${h*.6}" height="${h}" preserveAspectRatio="xMidYMax meet"/><image data-ch="dog-walk" href="${chHref("dog-walk")}" x="${cur.x-cur.r*2.2}" y="${cur.y+cur.r*.9-h*.6}" width="${h*.72}" height="${h*.6}" preserveAspectRatio="xMidYMax meet"/></g>`}
+ const pathD="M"+TRP.map(p=>p.join(" ")).join(" L");
+ const stOpen=i=>{const f=SKILLS.find(s=>s.st==i+1);return f&&(rpOpen(f.id)||rpSt(f.id)>0)};
+ app(bar(1)+`<div class="trh"><h2>Reading Trail</h2><span class="trsn" style="--nc:${st[3]}">Stage ${TSTG}: ${esc(STSH[TSTG-1]||st[1])}</span></div>
+<div class="trl"><svg id="trsvg" viewBox="0 0 815 872" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Stage ${TSTG} stops"><image href="art/bg-trail.webp" width="815" height="872"/><path d="${pathD}" class="trglow"/>${nodes.map(o=>o.svg).reverse().join("")}${walker}</svg></div>
+<div class="trst" role="tablist" aria-label="Stages">${STAGES.map((s,i)=>{const o=stOpen(i);return `<button role="tab" aria-selected="${i+1==TSTG}" class="trsb${i+1==TSTG?" on":""}${o?"":" lock"}" style="--nc:${s[3]}" ${o?`onclick="TSTG=${i+1};sfx.click();map()"`:"disabled"} aria-label="Stage ${s[0]}: ${esc(s[1])}${o?"":" (locked)"}"><img src="art/trail/stage-${String(s[0]).padStart(2,"0")}.webp" alt=""><b>${s[0]}</b></button>`}).join("")}</div>
+<button class="ghost trag" onclick="placeIntro()">Play the starting games again</button>`)};
 /* the lesson's big "listen" picture is painted, and labels on the painted screens drop their leading emoji (pictures do that job now) */
 (function(){const BIG=[["\u{1F442}","icons/listen"],["\u{1F4D6}","book-open"],["\u{1F3B5}","icons/music"]],EP=/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\u{1F3FB}-\u{1F3FF})+\s+(?=\S)/u;
  const run=()=>{document.querySelectorAll("#app .lsn .big").forEach(b=>{if(b.querySelector("img.bigi"))return;const t=b.textContent.trim();const m=BIG.find(([e])=>t.endsWith(e));if(m&&t.length<=4){b.innerHTML=`<img class="bigi" src="art/${m[1]}.webp" alt="">`}});
@@ -4960,6 +5012,63 @@ body[data-bg=awards]::before{background-position:0% 40%!important;transform-orig
 
 /* Awards on narrow or tall screens: the painting is sized so the whole ribbon tree fits across, the grass carries on below */
 @media (max-aspect-ratio:6/5){body[data-bg=awards]::before{background:url(art/bg-awards.webp) 0 0/max(100vw,calc(200vw)) auto no-repeat,linear-gradient(#9e8825,#9e8825)!important;transform-origin:25% 30%!important}}
+
+/* ===== Reading Trail on the painting ===== */
+body[data-bg=trail]::before{filter:blur(16px) saturate(1.05) brightness(.92)!important;animation:none!important;transform:scale(1.12)!important}
+.trh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.trh h2{margin:0!important}
+.trsn{background:var(--nc);color:#fff;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.18);font-size:16px}
+.trl{position:fixed;left:0;right:0;top:118px;bottom:84px;z-index:1;display:flex;justify-content:center;pointer-events:none}
+.trl svg{height:100%;width:auto;max-width:100%;pointer-events:auto;border-radius:24px;box-shadow:0 18px 50px rgba(30,20,10,.35);overflow:hidden}
+.trglow{fill:none;stroke:rgba(255,240,190,.35);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 16;filter:blur(.5px)}
+.tn{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:50% 50%}
+.tn:hover,.tn:focus-visible{transform:scale(1.12);outline:none}
+.tnc{fill:#fffaf0;stroke:var(--nc);stroke-width:5}
+.tn text{text-anchor:middle;dominant-baseline:central;font-family:Fredoka,'Baloo 2',sans-serif;font-weight:700;fill:#3d2b1f}
+.tn.done .tnc{fill:#fff2c2;stroke:#e0a21a}
+.tn.lock{cursor:default}.tn.lock .tnc{fill:#e9e2d3;stroke:#b8ab92}.tn.lock text{opacity:.7}
+.tnp{fill:none;stroke:#ffd45a;stroke-width:5;animation:tnPulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes tnPulse{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
+.trw{animation:trBob 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes trBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.trst{position:fixed;left:0;right:0;bottom:8px;z-index:3;display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:4px 10px;scrollbar-width:none}
+.trsb{flex:0 0 auto;width:62px;height:66px;border:0;border-radius:18px;background:rgba(255,250,240,.94);box-shadow:0 3px 10px rgba(40,25,10,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px;position:relative}
+.trsb img{width:44px;height:40px;object-fit:contain}.trsb b{font-size:13px;color:#3d2b1f;line-height:1}
+.trsb.on{background:var(--nc);box-shadow:0 3px 0 rgba(0,0,0,.25);translate:0 -4px}.trsb.on b{color:#fff}
+.trsb.lock{opacity:.55;filter:grayscale(1);cursor:default}
+.trag{position:fixed;right:12px;bottom:84px;z-index:3;font-size:14px!important;padding:6px 12px!important}
+@media (min-aspect-ratio:5/4){.trst{left:12px;right:auto;top:130px;bottom:auto;flex-direction:column;justify-content:flex-start}.trl{bottom:12px}.trag{bottom:12px}}
+@media (max-width:600px){.trl{top:108px;bottom:80px}.trl svg{border-radius:16px}.trsn{font-size:14px}.trag{display:none}}
+@media (prefers-reduced-motion:reduce){.tnp,.trw{animation:none}}
+
+.trst{justify-content:flex-start!important}.trst>:first-child{margin-left:auto}.trst>:last-child{margin-right:auto}
+@media (min-aspect-ratio:5/4){.trst>:first-child,.trst>:last-child{margin:0}}
+/* badge lock: a small chip tucked inside the badge's edge instead of sticking out */
+.bimg i{right:6%!important;bottom:4%!important;font-size:0!important;width:26%;height:26%;min-width:18px;min-height:18px;border-radius:50%;background:rgba(255,250,240,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5' fill='%23b07a2a'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3' fill='none' stroke='%23b07a2a' stroke-width='2.4'/%3E%3C/svg%3E") center/62% no-repeat;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+
+/* ===== Mandazi Sort: real mandazi, woven baskets, a golden mandazi and Biscuit popping by ===== */
+.mm{position:relative;min-width:104px!important;height:92px;padding:26px 12px 8px!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 5px 6px rgba(60,30,5,.35))}
+.mm::before{content:"";position:absolute;inset:0;clip-path:polygon(50% 2%,62% 12%,98% 84%,94% 96%,6% 96%,2% 84%,38% 12%);background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.75) 0 1.5px,transparent 2px) 0 0/14px 13px,radial-gradient(ellipse at 50% 35%,#ffd98f,#e9a24a 55%,#b9702c);z-index:-1}
+.mm span{position:relative;font:700 21px Fredoka,sans-serif;color:#3a1f08;display:block;margin-top:14px}
+.mm.gold::before{background:radial-gradient(circle at 30% 70%,rgba(255,255,255,.9) 0 1.5px,transparent 2px) 0 0/14px 13px,linear-gradient(120deg,#fff3b0,#ffcf3a 40%,#fff6c8 50%,#f2b415 60%,#ffe27a);background-size:14px 13px,300% 100%;animation:goldSh 2.4s linear infinite}
+.mm.gold{filter:drop-shadow(0 0 10px rgba(255,214,60,.9)) drop-shadow(0 5px 6px rgba(60,30,5,.35))}
+@keyframes goldSh{to{background-position:0 0,-300% 0}}
+.mm.sel{outline:0!important;filter:drop-shadow(0 0 0 #ffd34d) drop-shadow(0 0 8px #ffd34d) drop-shadow(0 6px 8px rgba(60,30,5,.4))!important;translate:0 -6px}
+.mpile{background:rgba(255,250,240,.5)!important;border:0!important;min-height:110px}
+.gc{position:relative;min-height:210px;border:0!important;border-radius:20px 20px 70px 70px/20px 20px 50px 50px!important;margin-top:44px;
+ background:repeating-linear-gradient(90deg,rgba(90,50,15,.28) 0 3px,transparent 3px 22px),repeating-linear-gradient(0deg,#d59a55 0 11px,#c58640 11px 22px)!important;box-shadow:inset 0 -10px 0 rgba(90,50,15,.25),0 8px 0 #7a4a1c!important}
+.gc::before{content:"";position:absolute;left:12%;right:12%;top:-44px;height:70px;border:9px solid #8a5426;border-bottom:0;border-radius:120px 120px 0 0;pointer-events:none}
+.gc::after{content:"";position:absolute;left:-4px;right:-4px;top:-6px;height:16px;border-radius:12px;background:repeating-linear-gradient(60deg,#8a5426 0 8px,#b87a3a 8px 16px);pointer-events:none}
+.gch{background:#fff3d6!important;border-radius:10px!important;box-shadow:0 3px 0 #b9864a;margin:14px 18% 0!important;position:relative;z-index:1}
+.gc.ov,.gc.good{transform:translateY(-4px) scale(1.02)}
+.smo.gold .mr{background:#ffe27a!important}
+.smbis{position:fixed;left:0;bottom:12px;z-index:70;display:flex;align-items:flex-end;gap:8px;translate:-110% 0}
+.smbis.in{animation:bisIn .7s cubic-bezier(.3,1.4,.5,1) forwards}.smbis.go{animation:bisOut .6s ease-in forwards}
+@keyframes bisIn{to{translate:8px 0}}@keyframes bisOut{from{translate:8px 0}to{translate:-110% 0}}
+.smdog{border:0;background:none;cursor:pointer;padding:0}.smdog img{height:150px;animation:pcBob 1.6s ease-in-out infinite}
+.smsay{background:#fffaf0;border-radius:18px;padding:8px 14px;font:600 17px Fredoka,sans-serif;color:#3a1f08;box-shadow:0 4px 12px rgba(0,0,0,.2);margin-bottom:90px}
+@media (prefers-reduced-motion:reduce){.mm.gold::before{animation:none}.smdog img{animation:none}}
+.mm{isolation:isolate}
 </style>
 
 </body></html>
