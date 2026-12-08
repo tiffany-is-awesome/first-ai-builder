@@ -2706,7 +2706,7 @@ function sgBear(){cgStop();const W=800,H=450,BX=400,s=cgS(),set=SGB[(s.w.bear||0
  const tilt=()=>(G.cnt[1]-G.cnt[0])*.09;
  const lowest=()=>G.act.filter(a=>!a.drag).sort((a,b)=>b.y-a.y)[0];
  const send=(it,side)=>{if(!it||G.done)return;G.act=G.act.filter(a=>a!==it);G.sel=null;
-  if(it[2]==side){const n=sgGood(G);G.cnt[side]++;G.done8++;G.fly.push({it,side,x:it.x,y:it.y,t:0});cgSnd.pop();setTimeout(sgSnd.sparkle,120);G.msg=`Yes! ${it[0]} goes with ${set[side][0].toLowerCase()}. +${n} ⭐`;G.mt=2.5;talk(`${it[0]}!`);
+  if(it[2]==side){const n=sgGood(G)+(it.gold?2:0);if(it.gold){G.pts+=2;cgToast&&cgToast('✨ Golden item! +2')}G.cnt[side]++;G.done8++;try{bearPup(G)}catch(e){}G.fly.push({it,side,x:it.x,y:it.y,t:0});cgSnd.pop();setTimeout(sgSnd.sparkle,120);G.msg=`Yes! ${it[0]} goes with ${set[side][0].toLowerCase()}. +${n} ⭐`;G.mt=2.5;talk(`${it[0]}!`);
    const d=G.cnt[0]-G.cnt[1];if(Math.abs(d)>=3){G.msg="Whoa! Kibo is tipping! Fill the other side!";G.mt=2.5}
    if(G.done8>=8)setTimeout(()=>{if(CG===G)sgEnd(G,"bear","🐘 Perfect balance!","sgBear()")},900)}
   else{sgBad(G);G.av+=(side?1:-1)*2.6;G.oops=1.2;sgSnd.wobble();it.y=Math.min(it.y,140);it.vy=-160;G.act.push(it);G.msg=`Hmm, ${it[0]} is not in ${set[side][0].toLowerCase()}.`;G.mt=2.5;talk(`Hmm. ${it[0]} does not go with ${set[side][0].toLowerCase()}.`)}};
@@ -2721,7 +2721,7 @@ function sgBear(){cgStop();const W=800,H=450,BX=400,s=cgS(),set=SGB[(s.w.bear||0
  G.msg=`Left: ${set[0][0]}. Right: ${set[1][0]}.`;G.mt=4;talk(`Help Kibo the elephant pack! On the left, ${set[0][0].toLowerCase()}. On the right, ${set[1][0].toLowerCase()}.`);
  const slot=(side,i)=>[BX+(side?1:-1)*(58+(i%2)*52),330-Math.floor(i/2)*48];
  cgLoop(G,(dt,t)=>{
-  G.spawn-=dt;if(G.spawn<=0&&G.q.length&&G.act.length<2&&!G.done){const it=G.q.shift();it.x=110+R(W-220);it.y=-30;it.vy=38+G.done8*3;G.act.push(it);G.spawn=2.6}
+  G.spawn-=dt;if(G.spawn<=0&&G.q.length&&G.act.length<2&&!G.done){const it=G.q.shift();if(G.goldLeft==null)G.goldLeft=1+R(2);if(!it.gold&&G.goldLeft>0&&G.done8>=2&&!R(3)){it.gold=1;G.goldLeft--}it.x=110+R(W-220);it.y=-30;it.vy=38+G.done8*3;G.act.push(it);G.spawn=2.6}
   for(let i=G.act.length-1;i>=0;i--){const a=G.act[i];if(a.drag)continue;a.vy=Math.min(a.vy+(a.vy<38?220*dt:0),60);a.y+=a.vy*dt;if(a.y>H-26){G.act.splice(i,1);if(G.sel===a)G.sel=null;G.q.push(a);G.msg=`Oops! The ${a[0]} fell. It will come back.`;G.mt=2.2;sgSnd.whoosh()}}
   const d=G.cnt[0]-G.cnt[1];G.av+=((tilt()-G.ang)*26-G.av*3.2)*dt+(Math.abs(d)>=3?Math.sin(t*9)*dt*2.4:0);G.ang+=G.av*dt;G.oops=Math.max(0,G.oops-dt);
   cgSky(x,W,H,t,0);cgPines(x,W,H-46,0,0,"#122a3f",40,1.7);x.fillStyle="#2f6b4a";x.fillRect(0,H-48,W,48);
@@ -2741,7 +2741,7 @@ function sgBear(){cgStop();const W=800,H=450,BX=400,s=cgS(),set=SGB[(s.w.bear||0
   if(Math.abs(d)>=3){x.fillStyle="#9fd4ff";x.beginPath();x.ellipse(40,-250+((t*40)%20),4,7,0,0,7);x.fill()}
   x.strokeStyle="#9aa6b2";x.lineWidth=16;x.lineCap="round";x.beginPath();x.moveTo(-70,-130);x.lineTo(-130+Math.sin(t*3)*6,-70);x.moveTo(70,-130);x.lineTo(130-Math.sin(t*3)*6,-70);x.stroke();x.restore();
   for(let i=G.fly.length-1;i>=0;i--){const f=G.fly[i],[tx,ty]=slot(f.side,G.stack[f.side].length);f.t+=dt*3;f.x+=(tx-f.x)*Math.min(1,dt*8);f.y+=(ty-f.y)*Math.min(1,dt*8);x.font="34px serif";x.textAlign="center";x.fillText(f.it[1],f.x,f.y);if(f.t>=1){G.stack[f.side].push(f.it[1]);G.fly.splice(i,1)}}
-  for(const a of G.act){const sel=G.sel===a;x.save();x.translate(a.x,a.y);x.rotate(Math.sin(t*2+a.x)*.08);x.fillStyle=sel?"#ffd34d":"#fffaf0";cgRR(x,-56,-44,112,88,16);x.fill();x.strokeStyle=sel?"#e09a00":"#a8761a";x.lineWidth=3;x.stroke();x.font="40px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(a[1],0,-12);x.fillStyle="#14284b";x.font="700 21px Fredoka, sans-serif";x.fillText(a[0],0,26);x.restore()}
+  for(const a of G.act){const sel=G.sel===a;x.save();x.translate(a.x,a.y);x.rotate(Math.sin(t*2+a.x)*.08);if(a.gold){x.shadowColor="#ffd34d";x.shadowBlur=26+Math.sin(t*6)*10}x.fillStyle=sel?"#ffd34d":a.gold?"#fff0b0":"#fffaf0";cgRR(x,-56,-44,112,88,16);x.fill();x.shadowBlur=0;x.strokeStyle=sel||a.gold?"#e09a00":"#a8761a";if(a.gold){for(let k=0;k<4;k++){const an=t*2+k*1.57;x.fillStyle="#ffe680";x.beginPath();x.arc(Math.cos(an)*66,Math.sin(an)*52,3.5,0,7);x.fill()}}x.lineWidth=3;x.stroke();x.font="40px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(a[1],0,-12);x.fillStyle="#14284b";x.font="700 21px Fredoka, sans-serif";x.fillText(a[0],0,26);x.restore()}
   cgParts(x,G.parts,dt);sgHud(x,G,W,`Packed ${G.done8} of 8`);if(G.mt>0){G.mt-=dt;sgPill(x,W,H,G.msg)}})}
 
 /* ---------- Super Games menu, reset and printable badges ---------- */
@@ -4670,6 +4670,24 @@ map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TS
 <div class="trl"><svg id="trsvg" viewBox="0 0 815 872" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Stage ${TSTG} stops"><image href="art/bg-trail.webp" width="815" height="872"/><path d="${pathD}" class="trglow"/>${nodes.map(o=>o.svg).reverse().join("")}${walker}</svg></div>
 <div class="trst" role="tablist" aria-label="Stages">${STAGES.map((s,i)=>{const o=stOpen(i);return `<button role="tab" aria-selected="${i+1==TSTG}" class="trsb${i+1==TSTG?" on":""}${o?"":" lock"}" style="--nc:${s[3]}" ${o?`onclick="TSTG=${i+1};sfx.click();map()"`:"disabled"} aria-label="Stage ${s[0]}: ${esc(s[1])}${o?"":" (locked)"}"><img src="art/trail/stage-${String(s[0]).padStart(2,"0")}.webp" alt=""><b>${s[0]}</b></button>`}).join("")}</div>
 <button class="ghost trag" onclick="placeIntro()">Play the starting games again</button>`)};
+/* ===== Little Games: a painted sticker for every right answer, choices that float and sway, and a bubble bonus at the end ===== */
+const LGSTK=["balloon","butterflies","kite","owl","hare","tortoise","giraffes","elephants","lions","hippo","flamingos","meerkats","drum","football","sunbirds","rainbow","mango-tree","telescope","firefly-jar","paper-boats"];
+{const lgd0=lgDraw;lgDraw=function(){lgd0.apply(this,arguments);try{const G=LG,m=document.querySelector(".lgm");if(!G||!m)return;G.stk=G.stk||[];
+  m.insertAdjacentHTML("beforeend",`<div class="lgstk" aria-label="Stickers: ${G.stk.length} of ${G.n}">${Array.from({length:G.n},(_,i)=>G.stk[i]?`<span class="s${i==G.stk.length-1&&G.stnew?" new":""}"><img src="art/decor/${G.stk[i]}.webp" alt=""></span>`:`<span class="e"></span>`).join("")}</div>`);G.stnew=0;
+  document.querySelectorAll("#lgch .lgc").forEach((b,i)=>{b.style.setProperty("--fd",(i*.37%1.4).toFixed(2)+"s");b.classList.add("lgfl","lgfl-"+G.k)})}catch(e){}}}
+{const lgg0=lgGood;lgGood=function(b){const G=LG,had=G&&!G.done;const out=lgg0.apply(this,arguments);try{if(had&&G.done){G.stk=G.stk||[];const k=pp(LGSTK.filter(x=>!G.stk.includes(x)));G.stk.push(k);G.stnew=1;
+  const sh=document.querySelector(".lgstk");if(sh){const sp=sh.children[G.stk.length-1];if(sp){sp.className="s new";sp.innerHTML=`<img src="art/decor/${k}.webp" alt="">`}}}}catch(e){}return out}}
+{const lge0=lgEnd;lgEnd=function(){const G=LG;if(!G||G.bonusDone||matchMedia("(prefers-reduced-motion: reduce)").matches)return lge0.apply(this,arguments);G.bonusDone=1;
+ const ov=document.createElement("div");ov.className="lgbub";ov.innerHTML=`<div class="lgbt">Bubble bonus! Pop the bubbles!</div>`;document.body.appendChild(ov);let got=0,left=8;talk("Bubble bonus! Pop the bubbles!");
+ for(let i=0;i<8;i++){const b=document.createElement("button");b.className="lgbb";b.setAttribute("aria-label","Bubble");const z=70+Math.random()*40;b.style.cssText=`left:${6+Math.random()*80}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*3}s;animation-delay:${i*.45}s`;
+  b.innerHTML=`<img src="art/${pp(["star","icons/mango","decor/sparkles"])}.webp" alt="">`;b.onclick=()=>{if(b.classList.contains("pp"))return;b.classList.add("pp");got++;try{sgNoise(.08,2400,.1)}catch(e){}sfx.ok&&sfx.ok();rtBurst&&rtBurst(b,6)};
+  b.addEventListener("animationend",()=>{if(!b.classList.contains("pp"))b.remove();if(--left<=0)done()});ov.appendChild(b)}
+ let fin=0;const done=()=>{if(fin)return;fin=1;const bonus=Math.min(3,Math.floor(got/2));if(bonus){S.coins+=bonus;S.earned+=bonus;save()}ov.querySelector(".lgbt").textContent=got?`You popped ${got}! +${bonus} bonus`:"Pop!";setTimeout(()=>{ov.remove();lge0.apply(this)},bonus?1200:300)};
+ setTimeout(done,10000)}}
+/* Kibo's game: at 3 and 6 in a row Biscuit dashes across with a bonus bone; golden items shine and count double */
+function bearPup(G){if(G.streak!=3&&G.streak!=6)return;const ov=cq("#cgst");if(!ov)return;const d=document.createElement("div");d.className="bpup";
+ let src="art/characters/dog-walk.webp";try{src=chHref("dog-walk")||src}catch(e){}
+ d.innerHTML=`<img src="${src}" alt=""><i><img src="art/bone.webp" alt=""></i>`;ov.appendChild(d);G.pts+=1;talk(`${S.pet||"Biscuit"} brings a bonus bone!`);setTimeout(()=>d.remove(),3200)}
 /* the lesson's big "listen" picture is painted, and labels on the painted screens drop their leading emoji (pictures do that job now) */
 (function(){const BIG=[["\u{1F442}","icons/listen"],["\u{1F4D6}","book-open"],["\u{1F3B5}","icons/music"]],EP=/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\u{1F3FB}-\u{1F3FF})+\s+(?=\S)/u;
  const run=()=>{document.querySelectorAll("#app .lsn .big").forEach(b=>{if(b.querySelector("img.bigi"))return;const t=b.textContent.trim();const m=BIG.find(([e])=>t.endsWith(e));if(m&&t.length<=4){b.innerHTML=`<img class="bigi" src="art/${m[1]}.webp" alt="">`}});
@@ -5069,6 +5087,38 @@ body[data-bg=trail]::before{filter:blur(16px) saturate(1.05) brightness(.92)!imp
 .smsay{background:#fffaf0;border-radius:18px;padding:8px 14px;font:600 17px Fredoka,sans-serif;color:#3a1f08;box-shadow:0 4px 12px rgba(0,0,0,.2);margin-bottom:90px}
 @media (prefers-reduced-motion:reduce){.mm.gold::before{animation:none}.smdog img{animation:none}}
 .mm{isolation:isolate}
+
+/* Little Games: sticker shelf, lively choices, bubble bonus */
+.lgstk{display:flex;gap:8px;justify-content:center;margin:12px auto 4px}
+.lgstk span{width:54px;height:54px;border-radius:50%;background:rgba(255,250,240,.85);box-shadow:inset 0 2px 6px rgba(60,40,20,.18);display:grid;place-items:center}
+.lgstk span.e{border:2px dashed rgba(140,100,60,.4);background:rgba(255,250,240,.5)}
+.lgstk img{width:84%;height:84%;object-fit:contain}
+.lgstk span.new{animation:stkIn .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stkIn{0%{transform:translateY(-120px) scale(1.8) rotate(-20deg);opacity:0}60%{opacity:1}100%{transform:none}}
+.lgfl{animation:lgFloat 3.2s ease-in-out infinite;animation-delay:calc(-1*var(--fd,0s))}
+@keyframes lgFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.lgfl-pop{animation:lgBob 2.6s ease-in-out infinite;animation-delay:calc(-1*var(--fd,0s))}
+@keyframes lgBob{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -12px;rotate:2deg}}
+.lgfl-garden{animation:lgSway 3s ease-in-out infinite;transform-origin:50% 100%;animation-delay:calc(-1*var(--fd,0s))}
+@keyframes lgSway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.lgch.done .lgfl{animation-play-state:paused}
+.lgbub{position:fixed;inset:0;z-index:80;background:rgba(30,60,90,.25);overflow:hidden}
+.lgbt{position:absolute;top:14%;left:50%;translate:-50% 0;background:#fffaf0;color:#2e1d0e;font:700 24px Fredoka,sans-serif;padding:10px 22px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.lgbb{position:absolute;bottom:-140px;border-radius:50%;border:2px solid rgba(255,255,255,.85);cursor:pointer;padding:0;
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.3) 22%,rgba(170,215,255,.25) 60%,rgba(255,180,230,.45));animation:bbUp linear forwards}
+.lgbb img{width:55%;height:55%;object-fit:contain}
+@keyframes bbUp{0%{transform:translate(0,0)}50%{transform:translate(24px,-60vh)}100%{transform:translate(-16px,-125vh)}}
+.lgbb.pp{animation:bbPop .3s ease-out forwards!important}
+@keyframes bbPop{to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lgfl,.lgfl-pop,.lgfl-garden{animation:none}}
+
+.bpup{position:absolute;bottom:4%;left:-18%;width:16%;animation:bpRun 3s linear forwards;pointer-events:none;z-index:3}
+.bpup>img{width:100%;display:block;animation:bpHop .3s ease-in-out infinite alternate}
+.bpup i{position:absolute;top:-30%;left:30%;width:45%;animation:bpBone 3s ease-out forwards}
+.bpup i img{width:100%}
+@keyframes bpRun{to{left:104%}}
+@keyframes bpHop{to{translate:0 -6%}}
+@keyframes bpBone{0%,40%{translate:0 0;opacity:1}100%{translate:0 -260%;opacity:0}}
 </style>
 
 </body></html>
