@@ -4618,7 +4618,7 @@ try{if(window.CHR&&ART&&ART.dog)Object.defineProperty(ART,"dog",{get(){return `<
 /* lesson pictures and story pictures: Tiffany's paintings wherever one exists (the rest wait for the word-picture sheets) */
 (function(){if(!window.CHR||typeof ART!="object")return;
  const pv=(href,ch,x=6,y=6,w=88,h=88,al="xMidYMid meet")=>`<svg class="pv" viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true"><image ${ch?`data-ch="${ch}" `:""}href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${al}"/></svg>`;
- const W={elephant:"decor/elephants",giraffe:"decor/giraffes",lion:"decor/lions",hippo:"decor/hippo",owl:"decor/owl",goat:"decor/goats",hen:"yard/hens",hare:"decor/hare",mango:"icons/mango",star:"star",ball:"yard/beach-ball",bone:"yard/chew-bone",map:"map",tree:"decor/mango-tree",house:"decor/hut",butterfly:"decor/butterflies"};
+ const W={elephant:"decor/elephants",giraffe:"decor/giraffes",lion:"words/lion",cow:"words/cow",cat:"words/cat",duck:"words/duck",pig:"words/pig",sheep:"words/sheep",frog:"words/frog",bee:"words/bee",snake:"words/snake",horse:"words/horse",bat:"words/bat",hippo:"decor/hippo",owl:"decor/owl",goat:"decor/goats",hen:"words/hen",hare:"decor/hare",mango:"icons/mango",star:"star",ball:"yard/beach-ball",bone:"yard/chew-bone",map:"map",tree:"decor/mango-tree",house:"decor/hut",butterfly:"decor/butterflies"};
  const set=(k,v)=>{try{Object.defineProperty(ART,k,{value:v,writable:true,configurable:true,enumerable:true})}catch(e){ART[k]=v}NAMES[v]=k};
  for(const k in W)set(k,pv("art/"+W[k]+".webp"));
  set("dog",pv("art/characters/dog-front.webp","dog-front"));
@@ -4689,11 +4689,11 @@ function bearPup(G){if(G.streak!=3&&G.streak!=6)return;const ov=cq("#cgst");if(!
  let src="art/characters/dog-walk.webp";try{src=chHref("dog-walk")||src}catch(e){}
  d.innerHTML=`<img src="${src}" alt=""><i><img src="art/bone.webp" alt=""></i>`;ov.appendChild(d);G.pts+=1;talk(`${S.pet||"Biscuit"} brings a bonus bone!`);setTimeout(()=>d.remove(),3200)}
 /* ===== Wire Car Rally: race your wire car down the savanna road. Steer through the gate with the word you hear. Right word = boost, wrong word = mud. Biscuit rides along. ===== */
-function sgRace(){cgStop();const W=800,H=450,T=cgTier("race"),LN=[262,330,398],PX=170,NG=8,GAP=1000,FIN=NG*GAP+700,V0=[190,210,230,250,270][T];
+function sgRace(){cgStop();const W=800,H=450,T=cgTier("race"),LN=[287,344,401],PX=170,NG=8,GAP=1000,FIN=NG*GAP+700,V0=[190,210,230,250,270][T];
  const pool=Object.keys(CGP).filter(w=>T<1?w.length==3:T<2?w.length<=4&&w.length>=3:T<3?w.length==4:T<4?w.length>=4&&w.length<=5:w.length>=5);
  const targ=shuf(pool).slice(0,NG),gates=targ.map((w,i)=>{let ds=pool.filter(d=>d!=w&&d.length==w.length&&(T<2||d[0]==w[0]));if(ds.length<2)ds=pool.filter(d=>d!=w);ds=shuf(ds).slice(0,2);return{d:(i+1)*GAP,w,ws:shuf([w,...ds]),hit:-1}});
  app(cgShell("Wire Car Rally","🏁",cgLv("race")+"<br>Listen to the word, then steer your wire car through the gate with that word. Right words give you a boost!",`<div class="cgst" id="cgst"><div class="cgov" id="cgov"></div></div><div class="cgpad"><button class="cgk" id="rcU" aria-label="Steer up">▲ Up</button><button class="cgk" id="rcS" aria-label="Hear the word again">🔊</button><button class="cgk" id="rcD" aria-label="Steer down">▼ Down</button></div><p class="cgtip">Tap the road to steer into a lane, or use ▲ ▼. Keys: ↑ ↓. Grab mangoes for bonus stars!</p>`));
- const[c,x]=cgCanvas(cq("#cgst"),W,H),im=s=>{const i=new Image();i.src=s;return i},car=im("art/decor/wire-car.webp"),mg=im("art/icons/mango.webp");let dsrc="art/characters/dog-sit.webp";try{dsrc=chHref("dog-sit")||dsrc}catch(e){}const dog=im(dsrc);
+ const[c,x]=cgCanvas(cq("#cgst"),W,H),im=s=>{const i=new Image();i.src=s;return i},car=im("art/decor/wire-car.webp"),pano=im("art/games/race-pano.webp"),road=im("art/games/race-road.webp"),grass=im("art/games/race-grass.webp"),mg=im("art/icons/mango.webp");let dsrc="art/characters/dog-sit.webp";try{dsrc=chHref("dog-sit")||dsrc}catch(e){}const dog=im(dsrc);
  const G=sgNew({d:0,ln:1,y:LN[1],v:V0,boost:0,mud:0,gi:0,t:0,bonus:0,mangos:gates.map((g,i)=>({d:g.d+GAP/2,l:R(3),got:0})),riv:[{n:"Zuri",c:"#e0654a",d:-40,ln:0,y:LN[0],k:1.0},{n:"Juma",c:"#8a5fb0",d:20,ln:2,y:LN[2],k:.97}],dust:[],fin:0});CG=G;
  const say=()=>{const g=gates[G.gi];if(g){talk(g.w);G.msg=`Drive through: ${g.w.toUpperCase()}`;G.mt=99}};
  const steer=l=>{if(G.done||G.fin)return;l=Math.max(0,Math.min(2,l));if(l!=G.ln){G.ln=l;cgSnd.blip()}};
@@ -4716,18 +4716,15 @@ function sgRace(){cgStop();const W=800,H=450,T=cgTier("race"),LN=[262,330,398],P
   for(const m of G.mangos)if(!m.got&&Math.abs(G.d-m.d)<30&&m.l==G.ln){m.got=1;G.bonus++;G.pts++;cgSnd.star();cgBurst(G.parts,PX+30,LN[m.l]-30,"#f2a52a",12)}
   if(!G.fin&&G.d>=FIN){G.fin=1;const pl=place(),b=[3,2,1][pl-1];G.pts+=b;G.place=pl;cgSnd.chime();G.msg=pl==1?"You won the race! 🏆":`You came ${["","first","second","third"][pl]}! Great driving!`;G.mt=99;talk(pl==1?`You won the race, ${S.name}!`:`Great driving! You came ${["","first","second","third"][pl]}.`);
    setTimeout(()=>{if(CG===G)sgEnd(G,"race",pl==1?"🏆 First place!":pl==2?"🥈 Second place!":"🥉 Third place!","sgRace()")},1800)}
-  /* the savanna */
-  const sky=x.createLinearGradient(0,0,0,220);sky.addColorStop(0,"#7cc3e8");sky.addColorStop(1,"#fde7b0");x.fillStyle=sky;x.fillRect(0,0,W,230);
-  x.fillStyle="#fff6d8";x.beginPath();x.arc(650,70,34,0,7);x.fill();
-  const par=(k,f)=>{const o=(G.d*k)%W;f(-o);f(W-o)};
-  par(.05,o=>{x.fillStyle="#b9c98a";x.beginPath();x.moveTo(o,200);for(let i=0;i<=8;i++)x.quadraticCurveTo(o+i*100+50,150+(i%3)*14,o+i*100+100,190);x.lineTo(o+W,230);x.lineTo(o,230);x.fill()});
-  par(.2,o=>{for(let i=0;i<4;i++){const tx=o+i*210+60;x.fillStyle="#6b4a2a";x.fillRect(tx-4,170,8,52);x.fillStyle="#5f8a3a";x.beginPath();x.ellipse(tx,168,56,14,0,0,7);x.fill();x.fillStyle="#6f9a44";x.beginPath();x.ellipse(tx+8,162,40,9,0,0,7);x.fill()}});
-  x.fillStyle="#c9a65a";x.fillRect(0,222,W,H-222);x.fillStyle="#8fae4a";x.fillRect(0,222,W,14);
-  x.fillStyle="#d8b46a";x.fillRect(0,232,W,196);x.fillStyle="#7c9e3e";x.fillRect(0,428,W,22);
-  x.strokeStyle="rgba(255,250,230,.7)";x.lineWidth=4;x.setLineDash([34,30]);x.lineDashOffset=G.d%64;[296,364].forEach(y=>{x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()});x.setLineDash([]);
-  par(1,o=>{for(let i=0;i<10;i++){x.fillStyle="#6f9a3a";x.beginPath();x.ellipse(o+i*84+20,440,14,6,0,0,7);x.fill()}});
+  /* Tiffany's savanna panorama: a slow journey from the signpost to the mountain flag, with the painted road below */
+  const rdy=im2=>im2.complete&&im2.naturalWidth;
+  if(rdy(pano)&&rdy(road)&&rdy(grass)){const ph=244,pw=pano.naturalWidth*ph/pano.naturalHeight,po=Math.min(pw-W,G.d*(pw-W)/(FIN+300));x.drawImage(pano,po*pano.naturalWidth/pw,0,W*pano.naturalWidth/pw,pano.naturalHeight,0,0,W,ph);
+   const tile=(img,y,h,sp)=>{const tw=img.naturalWidth*h/img.naturalHeight,off=(G.d*sp)%(tw*2);for(let k=-1;k<3;k++){const tx=k*tw-off+tw;x.save();if(((k%2)+2)%2){x.translate(tx+tw,0);x.scale(-1,1);x.drawImage(img,0,y,tw,h)}else x.drawImage(img,tx,y,tw,h);x.restore()}};
+   [0,1,2].forEach(l=>{x.save();if(l==1){x.translate(0,2*297+57);x.scale(1,-1);tile(road,297,57,1)}else tile(road,240+l*57,57,1);x.restore()});tile(grass,411,40,1)}
+  else{x.fillStyle="#bfe0ef";x.fillRect(0,0,W,240);x.fillStyle="#d8b46a";x.fillRect(0,240,W,171);x.fillStyle="#7c9e3e";x.fillRect(0,411,W,39)}
+  x.strokeStyle="rgba(255,250,230,.75)";x.lineWidth=4;x.setLineDash([34,30]);x.lineDashOffset=G.d%64;[297,354].forEach(y=>{x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()});x.setLineDash([]);
   /* finish line */
-  const fx=PX+(FIN-G.d);if(fx<W+40&&fx>-40){for(let r=0;r<12;r++)for(let k=0;k<2;k++){x.fillStyle=(r+k)%2?"#222":"#fff";x.fillRect(fx+k*12,232+r*16.3,12,16.3)}x.fillStyle="#8a5a32";x.fillRect(fx-6,150,6,82);x.fillStyle="#e0654a";x.fillRect(fx,150,70,30);x.fillStyle="#fff";x.font="700 18px Fredoka, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("FINISH",fx+35,166)}
+  const fx=PX+(FIN-G.d);if(fx<W+40&&fx>-40){for(let r=0;r<12;r++)for(let k=0;k<2;k++){x.fillStyle=(r+k)%2?"#222":"#fff";x.fillRect(fx+k*12,240+r*14.25,12,14.25)}x.fillStyle="#8a5a32";x.fillRect(fx-6,160,6,80);x.fillStyle="#e0654a";x.fillRect(fx,160,70,30);x.fillStyle="#fff";x.font="700 18px Fredoka, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("FINISH",fx+35,176)}
   /* mangoes */
   for(const m of G.mangos){if(m.got)continue;const mx=PX+(m.d-G.d)+30;if(mx<-40||mx>W+40)continue;const bob=Math.sin(t*4+m.d)*4;if(mg.complete&&mg.naturalWidth)x.drawImage(mg,mx-18,LN[m.l]-52+bob,36,36)}
   /* gates */
@@ -4753,7 +4750,7 @@ function sgRace(){cgStop();const W=800,H=450,T=cgTier("race"),LN=[262,330,398],P
 (function(){const P={"\u{1F96D}":"icons/mango","⭐":"star","\u{1F43E}":"@dog-icon","\u{1F466}":"kids-boy","\u{1F467}":"kids-girl","\u{1F4DA}":"book-open","\u{1F4D6}":"book-open","\u{1F50A}":"icons/listen",
  "\u{1F3A4}":"icons/mic","\u{1F3C6}":"icons/trophy","\u{1F392}":"shop/k_pack","\u{1F418}":"decor/elephants","\u{1F992}":"decor/giraffes","\u{1F333}":"decor/mango-tree","⛺":"decor/tent","\u{1F525}":"icons/campfire",
  "\u{1F526}":"shop/k_lamp","\u{1F361}":"decor/mandazi","✨":"decor/sparkles","\u{1F64B}":"@wave","\u{1F320}":"decor/shooting-star","\u{1F9FA}":"yard/toy-basket","\u{1F3EE}":"yard/lantern","\u{1F9E9}":"icons/little-games",
- "\u{1F3B5}":"icons/music","\u{1F3B6}":"icons/music","\u{1F436}":"@dog-icon","\u{1F415}":"@dog-icon","\u{1F981}":"decor/lions","\u{1F410}":"decor/goats","\u{1F993}":"decor/giraffes","\u{1F31F}":"star","\u{1F3C5}":"medal","\u{1F5FA}":"map"};
+ "\u{1F3B5}":"icons/music","\u{1F3B6}":"icons/music","\u{1F436}":"@dog-icon","\u{1F415}":"@dog-icon","\u{1F404}":"words/cow","\u{1F42E}":"words/cow","\u{1F431}":"words/cat","\u{1F408}":"words/cat","\u{1F986}":"words/duck","\u{1F437}":"words/pig","\u{1F416}":"words/pig","\u{1F411}":"words/sheep","\u{1F981}":"words/lion","\u{1F414}":"words/hen","\u{1F413}":"words/hen","\u{1F438}":"words/frog","\u{1F41D}":"words/bee","\u{1F40D}":"words/snake","\u{1F434}":"words/horse","\u{1F40E}":"words/horse","\u{1F987}":"words/bat","\u{1F410}":"decor/goats","\u{1F993}":"decor/giraffes","\u{1F31F}":"star","\u{1F3C5}":"medal","\u{1F5FA}":"map"};
  const DROP=new Set(["\u{1F3B2}","\u{1F5A8}","\u{1F3A8}","⬅","\u{1F4DD}","▶"]);
  const RX=/(\p{Extended_Pictographic})️?/gu,MG="\u{1F96D}";
  const src=v=>v=="@dog-icon"?chHref("dog-icon"):v=="@wave"?chHref((S&&S.girl?"girl-":"boy-")+"wave"):"art/"+v+".webp";
