@@ -4658,7 +4658,7 @@ let TSTG=0;
 const TRP=[[70,825],[190,785],[320,745],[420,700],[468,655],[448,615],[410,585],[390,540],[395,495],[420,455],[500,410],[585,370],[520,335],[430,315],[470,292],[575,278],[560,250],[535,222],[548,196]];
 function trAt(t){const L=[0];for(let i=1;i<TRP.length;i++)L.push(L[i-1]+Math.hypot(TRP[i][0]-TRP[i-1][0],TRP[i][1]-TRP[i-1][1]));const d=t*L[L.length-1];
  for(let i=1;i<TRP.length;i++)if(d<=L[i]){const u=(d-L[i-1])/(L[i]-L[i-1]);return[TRP[i-1][0]+(TRP[i][0]-TRP[i-1][0])*u,TRP[i-1][1]+(TRP[i][1]-TRP[i-1][1])*u]}return TRP[TRP.length-1]}
-map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TSTG)TSTG=cs;const N=SKILLS.length,PW=11825,PH=632;
+map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TSTG)TSTG=cs;const N=SKILLS.length,PW=11675,PH=632;
  const lock=`<svg viewBox="0 0 24 24" width="46%" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#9a8b70"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#9a8b70" stroke-width="2.6"/></svg>`;
  let cur=null,firsts={};
  const stops=SKILLS.map((s,k)=>{const X=(2.6+k*(94.6/(N-1))),Y=80.4+Math.sin(k*1.7)*1.3,stt=rpSt(s.id),open=rpOpen(s.id)||stt>0,dn=stt>=3,m=rpDone(s.id)&&stt>=4,isc=s.id==nx.id,st=STAGES[s.st-1];if(isc)cur={X,Y};if(!firsts[s.st])firsts[s.st]=X;
