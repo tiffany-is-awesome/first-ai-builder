@@ -4667,11 +4667,22 @@ map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TS
  const flags=STAGES.map(st=>firsts[st[0]]==null?"":`<div class="tlf" style="left:${firsts[st[0]]}%;--nc:${st[3]}"><span>${st[0]}</span>${esc(STSH[st[0]-1]||st[1])}</div>`).join("");
  let walker="";if(cur){const kn=(S.girl?"girl-":"boy-")+"walk";walker=`<div class="tlw" style="left:${cur.X}%;top:${cur.Y}%"><img data-ch="${kn}" src="${chHref(kn)}" alt=""><img data-ch="dog-walk" src="${chHref("dog-walk")}" alt=""></div>`}
  app(bar(1)+`<div class="trh"><h2>Reading Trail</h2></div>
-<div class="tlx" id="tlx"><div class="tlin" style="aspect-ratio:${PW}/${PH}"><img class="tlbg" src="art/trail-long.webp" alt="">${flags}${stops}${walker}</div></div>
+<div class="tlx" id="tlx"><div class="tlin" style="aspect-ratio:${PW}/${PH}"><img class="tlbg" src="art/trail-long.webp" alt="" draggable="false">${flags}${stops}${walker}</div></div>
 <button class="ghost trag" onclick="placeIntro()">Play the starting games again</button>`);
  const sc=document.getElementById("tlx");if(sc){sc.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
-  let tk=0;sc.addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const w=sc.firstElementChild.offsetWidth,c=(sc.scrollLeft+sc.clientWidth/2)/w*100;let n=1;for(const k in firsts)if(firsts[k]<=c+2)n=+k;if(n!=TSTG){TSTG=n;document.querySelectorAll(".trsb").forEach((b,i)=>{b.classList.toggle("on",i+1==n);b.setAttribute("aria-selected",i+1==n)})}})});
+  tlDrag(sc);let tk=0;sc.addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const w=sc.firstElementChild.offsetWidth,c=(sc.scrollLeft+sc.clientWidth/2)/w*100;let n=1;for(const k in firsts)if(firsts[k]<=c+2)n=+k;if(n!=TSTG){TSTG=n;document.querySelectorAll(".trsb").forEach((b,i)=>{b.classList.toggle("on",i+1==n);b.setAttribute("aria-selected",i+1==n)})}})});
   requestAnimationFrame(()=>tlTo(cur?cur.X:firsts[TSTG]||0,0))}};
+/* drag the trail with a mouse (touch already swipes natively): follows the pointer exactly, then glides to a stop */
+function tlDrag(sc){let down=0,x0=0,l0=0,lx=0,lt=0,v=0,moved=0,raf=0;
+ const stop=()=>{cancelAnimationFrame(raf);raf=0};
+ sc.addEventListener("pointerdown",e=>{if(e.pointerType=="touch"||e.button!==0)return;stop();down=1;moved=0;x0=lx=e.clientX;l0=sc.scrollLeft;lt=performance.now();v=0},{passive:true});
+ addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>5){moved=1;sc.classList.add("drag");try{sc.setPointerCapture(e.pointerId)}catch(_){}}
+  if(moved){sc.scrollLeft=l0-dx;const t=performance.now(),dt=Math.max(1,t-lt);v=.8*((lx-e.clientX)/dt)+.2*v;lx=e.clientX;lt=t}},{passive:true});
+ const up=()=>{if(!down)return;down=0;sc.classList.remove("drag");if(!moved)return;
+  let vel=v*16;const glide=()=>{if(Math.abs(vel)<.4){raf=0;return}sc.scrollLeft+=vel;vel*=.94;raf=requestAnimationFrame(glide)};if(performance.now()-lt<80)raf=requestAnimationFrame(glide)};
+ addEventListener("pointerup",up);addEventListener("pointercancel",up);
+ sc.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
+ sc.addEventListener("wheel",stop,{passive:true})}
 function tlTo(X,smooth){const sc=document.getElementById("tlx");if(!sc)return;const w=sc.firstElementChild.offsetWidth;sc.scrollTo({left:Math.max(0,w*X/100-sc.clientWidth/2),behavior:smooth?"smooth":"auto"})}
 /* ===== Little Games: a painted sticker for every right answer, choices that float and sway, and a bubble bonus at the end ===== */
 const LGSTK=["balloon","butterflies","kite","owl","hare","tortoise","giraffes","elephants","lions","hippo","flamingos","meerkats","drum","football","sunbirds","rainbow","mango-tree","telescope","firefly-jar","paper-boats"];
@@ -5220,6 +5231,11 @@ body[data-bg=trail]::before{filter:blur(16px) saturate(1.05) brightness(.92)!imp
 @keyframes kpIn{from{transform:translateY(14px) scale(.85);opacity:0}}
 @keyframes kpHop{0%,100%{transform:none}40%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.kidpal,.kidpal.party{animation:none}}
+
+.tlx{cursor:grab;scroll-behavior:auto}
+.tlx.drag{cursor:grabbing;user-select:none}
+.tlx.drag .tls{pointer-events:none}
+.tlbg{will-change:transform;transform:translateZ(0)}
 </style>
 
 </body></html>
