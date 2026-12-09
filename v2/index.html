@@ -4658,7 +4658,7 @@ let TSTG=0;
 const TRP=[[70,825],[190,785],[320,745],[420,700],[468,655],[448,615],[410,585],[390,540],[395,495],[420,455],[500,410],[585,370],[520,335],[430,315],[470,292],[575,278],[560,250],[535,222],[548,196]];
 function trAt(t){const L=[0];for(let i=1;i<TRP.length;i++)L.push(L[i-1]+Math.hypot(TRP[i][0]-TRP[i-1][0],TRP[i][1]-TRP[i-1][1]));const d=t*L[L.length-1];
  for(let i=1;i<TRP.length;i++)if(d<=L[i]){const u=(d-L[i-1])/(L[i]-L[i-1]);return[TRP[i-1][0]+(TRP[i][0]-TRP[i-1][0])*u,TRP[i-1][1]+(TRP[i][1]-TRP[i-1][1])*u]}return TRP[TRP.length-1]}
-map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TSTG)TSTG=cs;const N=SKILLS.length,PW=11675,PH=632;
+map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TSTG)TSTG=cs;const N=SKILLS.length,PW=11045,PH=632,MS=[12.087,22.997,33.907,44.817,55.727,66.636,77.546];
  const lock=`<svg viewBox="0 0 24 24" width="46%" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#9a8b70"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#9a8b70" stroke-width="2.6"/></svg>`;
  let cur=null,firsts={};
  const stops=SKILLS.map((s,k)=>{const X=(2.6+k*(94.6/(N-1))),Y=80.4+Math.sin(k*1.7)*1.3,stt=rpSt(s.id),open=rpOpen(s.id)||stt>0,dn=stt>=3,m=rpDone(s.id)&&stt>=4,isc=s.id==nx.id,st=STAGES[s.st-1];if(isc)cur={X,Y};if(!firsts[s.st])firsts[s.st]=X;
@@ -4667,7 +4667,7 @@ map=function(){const nx=rpNext(),cs=SKI[nx.id]?SKILLS[SKI[nx.id].ix].st:1;if(!TS
  const flags=STAGES.map(st=>firsts[st[0]]==null?"":`<div class="tlf" style="left:${firsts[st[0]]}%;--nc:${st[3]}"><span>${st[0]}</span>${esc(STSH[st[0]-1]||st[1])}</div>`).join("");
  let walker="";if(cur){const kn=(S.girl?"girl-":"boy-")+"walk";walker=`<div class="tlw" style="left:${cur.X}%;top:${cur.Y}%"><img data-ch="${kn}" src="${chHref(kn)}" alt=""><img data-ch="dog-walk" src="${chHref("dog-walk")}" alt=""></div>`}
  app(bar(1)+`<div class="trh"><h2>Reading Trail</h2></div>
-<div class="tlx" id="tlx"><div class="tlin" style="aspect-ratio:${PW}/${PH}"><img class="tlbg" src="art/trail-long.webp" alt="">${flags}${stops}${walker}</div></div>
+<div class="tlx" id="tlx"><div class="tlin" style="aspect-ratio:${PW}/${PH}"><img class="tlbg" src="art/trail-long.webp" alt="">${MS.map((m,i)=>`<i class="tlm" style="left:${m}%;animation-delay:-${i*3.1}s"></i><i class="tlm b" style="left:${m}%;animation-delay:-${i*2.3+5}s"></i>`).join("")}${flags}${stops}${walker}</div></div>
 <button class="ghost trag" onclick="placeIntro()">Play the starting games again</button>`);
  const sc=document.getElementById("tlx");if(sc){sc.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
   let tk=0;sc.addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const w=sc.firstElementChild.offsetWidth,c=(sc.scrollLeft+sc.clientWidth/2)/w*100;let n=1;for(const k in firsts)if(firsts[k]<=c+2)n=+k;if(n!=TSTG){TSTG=n;document.querySelectorAll(".trsb").forEach((b,i)=>{b.classList.toggle("on",i+1==n);b.setAttribute("aria-selected",i+1==n)})}})});
@@ -5200,6 +5200,12 @@ body[data-bg=trail]::before{filter:blur(16px) saturate(1.05) brightness(.92)!imp
 #app:has(.tlx) .trag{bottom:12px!important;top:auto}
 @media (max-height:560px){#app:has(.tlx) .trst{display:none}}
 @media (prefers-reduced-motion:reduce){.tls.cur::after,.tlw{animation:none}}
+
+.tlm{position:absolute;top:30%;height:66%;width:clamp(260px,46vh,440px);translate:-50% 0;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 60%,rgba(255,252,246,.75),rgba(255,252,246,.35) 45%,rgba(255,252,246,0) 70%);filter:blur(6px);animation:tlMist 14s ease-in-out infinite alternate}
+.tlm.b{top:52%;height:40%;width:clamp(320px,60vh,560px);opacity:.8;animation-duration:19s}
+@keyframes tlMist{0%{transform:translateX(-14%) scaleX(1)}100%{transform:translateX(14%) scaleX(1.15)}}
+@media (prefers-reduced-motion:reduce){.tlm{animation:none}}
 </style>
 
 </body></html>
